@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f14">
+<title>Hinchvs</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--a:#ffffff;--b:#1d3f8f;--bg:#0d0f14;--card:#171a22;--card2:#1f2330;--tx:#eef0f5;--mut:#9aa1b2;--line:#2a2f3d;--ok:#3ecf8e;--warn:#ffb020}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 70%,transparent);padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
+.top{display:flex;align-items:center;gap:10px}
+.logo{font-weight:900;letter-spacing:.5px;font-size:20px}
+.logo b{color:var(--b);filter:brightness(1.6)}
+.clubbtn{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:6px 10px 6px 6px;border-radius:999px;font-weight:700}
+.esc{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:10px;font-weight:900;letter-spacing:-.3px;border:2px solid rgba(255,255,255,.15);text-shadow:0 1px 2px rgba(0,0,0,.6);color:#fff}
+.esc.big{width:54px;height:54px;font-size:14px}
+nav.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:1;min-width:max-content;padding:9px 12px;border-radius:12px;background:var(--card);color:var(--mut);font-weight:700;font-size:14px;border:1px solid var(--line)}
+nav.tabs button.on{background:var(--b);color:#fff;border-color:transparent}
+main{padding:4px 14px 140px;max-width:760px;margin:0 auto}
+h2{font-size:17px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.mut{color:var(--mut)}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.col{display:flex;gap:12px;align-items:center}
+.col .ico{font-size:26px;width:40px;text-align:center;flex:none}
+.col .txt{flex:1;min-width:0}
+.col .tt{font-weight:800}
+.col .q{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.go{background:var(--b);color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;flex:none}
+.btn{background:var(--card2);border:1px solid var(--line);padding:9px 13px;border-radius:12px;font-weight:700}
+.btn.pri{background:var(--b);border-color:transparent;color:#fff}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600}
+.chip.on{background:var(--b);color:#fff;border-color:transparent}
+.chip x{margin-left:6px;opacity:.6}
+input[type=text],input[type=url],input[type=search],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--b)}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.club{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;text-align:center;position:relative}
+.club.sel{outline:2px solid var(--b)}
+.club .star{position:absolute;top:4px;right:6px;font-size:14px;opacity:.35}
+.club .star.on{opacity:1}
+.vid{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.vid:last-child{border:0}
+.vid img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;background:var(--card2)}
+.vid .tt{font-weight:700;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vid.leido .tt{color:var(--mut)}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:4px}
+.tag.ok{background:rgba(62,207,142,.15);color:var(--ok)}
+.tag.no{background:rgba(255,176,32,.15);color:var(--warn)}
+.empty{text-align:center;padding:26px 10px;color:var(--mut)}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{background:var(--card);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 6px}
+#lector{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}
+#lector.on{display:flex}
+#lector .bar{padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line);background:var(--card)}
+#lector .body{flex:1;overflow:auto;padding:14px 16px 120px;max-width:760px;margin:0 auto;width:100%}
+#lector p{margin:0 0 14px}
+#lector .ts{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;color:var(--b);filter:brightness(1.7);text-decoration:none;margin-right:6px;font-weight:700}
+mark{background:#ffd400;color:#000;border-radius:3px;padding:0 2px}
+mark.cur{background:#ff7a00}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none}
+#player.on{display:block}
+#player .row{flex-wrap:nowrap}
+#player .nm{font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ytbox iframe{width:100%;height:150px;border:0;border-radius:10px;margin-top:8px}
+.live{width:9px;height:9px;border-radius:50%;background:#ff3b3b;display:inline-block;animation:p 1.2s infinite;flex:none}
+@keyframes p{50%{opacity:.25}}
+.delay{font-family:ui-monospace,monospace;font-weight:800;min-width:56px;text-align:center}
+.vs{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 4px}
+.vs .n{font-weight:900;font-size:13px;text-align:center;max-width:110px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:12px;font-weight:700;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.sw input{width:22px;height:22px;accent-color:var(--b)}
+input[type=range]{width:100%;accent-color:var(--b)}
+pre.code{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;white-space:pre-wrap;word-break:break-all}
+.res{padding:10px 0;border-bottom:1px solid var(--line)}
+.res .s{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">Hinch<b>vs</b></div>
+    <button class="clubbtn" id="clubbtn"><span class="esc" id="escTop"></span><span id="clubName"></span> ▾</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-t="tribuna" class="on">🗣️ Tribuna</button>
+    <button data-t="programas">📺 Programas</button>
+    <button data-t="radio">📻 Radio</button>
+    <button data-t="partido">⚽ Partido</button>
+  </nav>
+</header>
+<main id="main"></main>
+
+<div id="lector">
+  <div class="bar">
+    <div class="row" style="flex-wrap:nowrap">
+      <button class="btn sm" id="lcClose">← Volver</button>
+      <div style="flex:1"></div>
+      <button class="btn sm" id="lcMinus">A−</button>
+      <button class="btn sm" id="lcPlus">A+</button>
+      <a class="btn sm" id="lcYt" target="_blank" rel="noopener">▶ YouTube</a>
+    </div>
+    <div style="font-weight:800;margin-top:8px" id="lcTitle"></div>
+    <div class="small mut" id="lcMeta"></div>
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap">
+      <input type="search" id="lcQ" placeholder="Buscar en lo que dijeron…">
+      <span class="small mut" id="lcCount" style="min-width:44px;text-align:center"></span>
+      <button class="btn sm" id="lcNext">↓</button>
+    </div>
+  </div>
+  <div class="body" id="lcBody"></div>
+</div>
+
+<div id="player">
+  <div class="row">
+    <span class="live"></span>
+    <div class="nm" id="plName"></div>
+    <button class="btn sm" id="plStop">■ Cortar</button>
+  </div>
+  <div id="plAudio" style="display:none">
+    <div class="row" style="margin-top:8px">
+      <span class="small mut">Retraso</span>
+      <button class="btn sm" data-d="-5">−5</button>
+      <button class="btn sm" data-d="-1">−1</button>
+      <span class="delay" id="plDelay">0 s</span>
+      <button class="btn sm" data-d="1">+1</button>
+      <button class="btn sm" data-d="5">+5</button>
+      <button class="btn sm" id="plSync">🎯 Sincro</button>
+    </div>
+    <div class="small mut" id="plNote" style="margin-top:4px"></div>
+  </div>
+  <div id="ytbox"></div>
+</div>
+
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ====== CLUBES LPF 2026 ======
+// q: palabras que usan los hinchas (se buscan con OR). ex: palabras a excluir para no mezclar clubes.
+const CLUBES = [
+ {id:'velez',n:'Vélez Sarsfield',c:'VEL',a:'#ffffff',b:'#1d3f8f',q:['Vélez','Velez','Fortín','Fortin','#Velez'],ex:['Nazarena']},
+ {id:'boca',n:'Boca Juniors',c:'BOC',a:'#0b3d91',b:'#f2b705',q:['Boca Juniors','Xeneize','Bostero','Boquita','#Boca','"de Boca"'],ex:[]},
+ {id:'river',n:'River Plate',c:'RIV',a:'#ffffff',b:'#e30613',q:['River Plate','Millonario','Gallina','"de River"','#River','Monumental'],ex:[]},
+ {id:'racing',n:'Racing Club',c:'RAC',a:'#75aadb',b:'#ffffff',q:['Racing','"la Academia"','Academia','#Racing'],ex:['Montevideo']},
+ {id:'independiente',n:'Independiente',c:'IND',a:'#e30613',b:'#b5000f',q:['Independiente','"el Rojo"','#Independiente'],ex:['Rivadavia','"del Valle"','Medellín']},
+ {id:'sanlorenzo',n:'San Lorenzo',c:'SLO',a:'#003a80',b:'#c8102e',q:['San Lorenzo','Cuervo','Ciclón','#SanLorenzo'],ex:[]},
+ {id:'huracan',n:'Huracán',c:'HUR',a:'#ffffff',b:'#d71920',q:['Huracán','Huracan','Quemero','"el Globo"','#Huracan'],ex:['Melissa','categoría']},
+ {id:'estudiantes',n:'Estudiantes (LP)',c:'EST',a:'#ffffff',b:'#d71920',q:['Estudiantes','Pincha','Pincharrata','#Estudiantes'],ex:['"Río Cuarto"','Caseros']},
+ {id:'gimnasia',n:'Gimnasia (LP)',c:'GEL',a:'#ffffff',b:'#0b2a6f',q:['Gimnasia','Tripero','"el Lobo"','#Gimnasia'],ex:['Mendoza','Jujuy']},
+ {id:'lanus',n:'Lanús',c:'LAN',a:'#7a1f2b',b:'#5a1420',q:['Lanús','Lanus','Granate','#Lanus'],ex:[]},
+ {id:'banfield',n:'Banfield',c:'BAN',a:'#00843d',b:'#ffffff',q:['Banfield','Taladro','#Banfield'],ex:[]},
+ {id:'argentinos',n:'Argentinos Juniors',c:'ARG',a:'#d71920',b:'#ffffff',q:['Argentinos Juniors','Bicho','"el Bicho"','#Argentinos'],ex:[]},
+ {id:'platense',n:'Platense',c:'PLA',a:'#5a3a1e',b:'#ffffff',q:['Platense','Calamar','#Platense'],ex:[]},
+ {id:'tigre',n:'Tigre',c:'TIG',a:'#003da5',b:'#e30613',q:['"Club Tigre"','"de Tigre"','Matador','#Tigre'],ex:['Córdoba','Talleres']},
+ {id:'defensa',n:'Defensa y Justicia',c:'DYJ',a:'#ffd400',b:'#00843d',q:['"Defensa y Justicia"','Halcón','#DefensayJusticia'],ex:[]},
+ {id:'barracas',n:'Barracas Central',c:'BAR',a:'#d71920',b:'#ffffff',q:['"Barracas Central"','Barracas','Guapo','#Barracas'],ex:[]},
+ {id:'riestra',n:'Deportivo Riestra',c:'RIE',a:'#111111',b:'#ffffff',q:['Riestra','Malevo','#Riestra'],ex:[]},
+ {id:'sarmiento',n:'Sarmiento (Junín)',c:'SAR',a:'#00843d',b:'#ffffff',q:['"Sarmiento de Junín"','"Verde de Junín"','#Sarmiento'],ex:[]},
+ {id:'aldosivi',n:'Aldosivi',c:'ALD',a:'#00843d',b:'#ffd400',q:['Aldosivi','Tiburón','#Aldosivi'],ex:[]},
+ {id:'newells',n:"Newell's Old Boys",c:'NOB',a:'#d71920',b:'#111111',q:["Newell's",'Newells','Ñuls','Leproso','"la Lepra"','#Newells'],ex:['mendocina','Rivadavia']},
+ {id:'central',n:'Rosario Central',c:'CAR',a:'#003da5',b:'#ffd400',q:['"Rosario Central"','Canalla','#RosarioCentral'],ex:[]},
+ {id:'talleres',n:'Talleres',c:'TAL',a:'#0b2a6f',b:'#ffffff',q:['Talleres','"la T"','Tallarines','#Talleres'],ex:[]},
+ {id:'belgrano',n:'Belgrano',c:'BEL',a:'#75aadb',b:'#ffffff',q:['Belgrano','Pirata','#Belgrano'],ex:['barrio','"General Belgrano"']},
+ {id:'instituto',n:'Instituto',c:'INS',a:'#d71920',b:'#ffffff',q:['"Instituto de Córdoba"','"la Gloria"','Albirrojo','#Instituto'],ex:[]},
+ {id:'union',n:'Unión (Santa Fe)',c:'UNI',a:'#d71920',b:'#ffffff',q:['Tatengue','"Unión de Santa Fe"','#Union'],ex:[]},
+ {id:'atucuman',n:'Atlético Tucumán',c:'ATU',a:'#75aadb',b:'#ffffff',q:['"Atlético Tucumán"','Decano','#AtleticoTucuman'],ex:[]},
+ {id:'ccordoba',n:'Central Córdoba (SdE)',c:'CCO',a:'#111111',b:'#ffffff',q:['"Central Córdoba"','Ferroviario','#CentralCordoba'],ex:['Rosario']},
+ {id:'indriv',n:'Independiente Rivadavia',c:'CSI',a:'#003da5',b:'#0b2a6f',q:['"Independiente Rivadavia"','"la Lepra mendocina"','"Azul del Parque"','#IndependienteRivadavia'],ex:[]},
+ {id:'gimmza',n:'Gimnasia (Mendoza)',c:'GYE',a:'#111111',b:'#ffffff',q:['"Gimnasia de Mendoza"','"Gimnasia y Esgrima de Mendoza"','"Lobo mendocino"','#GimnasiaMendoza'],ex:[]},
+ {id:'estrc',n:'Estudiantes (Río Cuarto)',c:'ERC',a:'#75aadb',b:'#ffffff',q:['"Estudiantes de Río Cuarto"','"Estudiantes RC"','"el Celeste"','#EstudiantesRC'],ex:[]},
+];
+const RADIOS_BASE = [
+ {club:'todos',nombre:'Radio La Red (AM 910)',tipo:'web',url:'https://www.lared.am'},
+ {club:'todos',nombre:'Radio Rivadavia (AM 630)',tipo:'web',url:'https://www.rivadavia.com.ar'},
+ {club:'todos',nombre:'Radio Mitre (AM 790)',tipo:'web',url:'https://radiomitre.cienradios.com'},
+ {club:'todos',nombre:'Radio Continental (AM 590)',tipo:'web',url:'https://www.continental.com.ar'},
+ {club:'todos',nombre:'Radio 10 (AM 710)',tipo:'web',url:'https://www.radio10.com.ar'},
+];
+
+// ====== ESTADO ======
+const KEY='tribunvs-v1';
+const S = Object.assign({club:'velez',tab:'tribuna',favs:['velez'],por:{},aj:{likes:2,sinResp:false,sinLinks:true,silenciar:'apuesta apuestas casino bet sorteo'},leidos:{},radios:[],rival:null,font:17}, load());
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function club(id){return CLUBES.find(c=>c.id===id)||CLUBES[0]}
+function cfg(id){const c=club(id);const p=S.por[id]||{};return {q:p.q||c.q,ex:p.ex||c.ex,cuentas:p.cuentas||[],periodistas:p.periodistas||[]}}
+function setCfg(id,k,v){S.por[id]=S.por[id]||{};S.por[id][k]=v;save()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function escudo(c,big){return `<span class="esc${big?' big':''}" style="background:linear-gradient(135deg,${c.a} 0 50%,${c.b} 50% 100%)">${c.c}</span>`}
+// repo de GitHub deducido de la URL (usuario.github.io/repo)
+const REPO=(()=>{const m=location.hostname.match(/^([\w-]+)\.github\.io$/);if(!m)return null;const r=location.pathname.split('/').filter(Boolean)[0];return r?{u:m[1],r}:null})();
+
+// ====== BÚSQUEDAS DE X ======
+function hoy(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function grupo(list){return '('+list.map(t=>{t=t.trim();if(/^[#@"(]/.test(t)||t.startsWith('-'))return t;return /\s/.test(t)?`"${t}"`:t}).join(' OR ')+')'}
+function T(id){return grupo(cfg(id).q)}
+function EX(id){return cfg(id).ex.map(e=>'-'+(/\s/.test(e)&&!e.startsWith('"')?`"${e}"`:e)).join(' ')}
+function mute(){return S.aj.silenciar.split(/[\s,]+/).filter(Boolean).map(w=>'-'+w).join(' ')}
+function base(o={}){const a=['lang:es','-filter:retweets'];if(o.resp!==false&&S.aj.sinResp)a.push('-filter:replies');if(o.links!==false&&S.aj.sinLinks)a.push('-filter:links');a.push(mute());return a.join(' ')}
+function fromQ(list){return list.length?'('+list.map(h=>'from:'+h.replace(/^@/,'')).join(' OR ')+')':''}
+function trozos(list,n=18){const r=[];for(let i=0;i<list.length;i+=n)r.push(list.slice(i,i+n));return r}
+function xUrl(q,top){return 'https://x.com/search?q='+encodeURIComponent(q.replace(/\s+/g,' ').trim())+'&src=typed_query&f='+(top?'top':'live')}
+function columnas(id){
+  const c=cfg(id),L=S.aj.likes,cols=[];
+  cols.push({ico:'🔥',t:'Tribuna en vivo',d:`Todo lo que dicen ahora (≥${L} like${L==1?'':'s'}, sin noticias)`,q:`${T(id)} ${EX(id)} ${base()} min_faves:${L}`});
+  trozos(c.cuentas).forEach((g,i,arr)=>cols.push({ico:'📣',t:'Mis hinchas'+(arr.length>1?' '+(i+1):''),d:`${g.length} cuenta${g.length==1?'':'s'} que elegiste (reemplaza a las listas)`,q:`${fromQ(g)} -filter:retweets`}));
+  trozos(c.periodistas).forEach((g,i,arr)=>cols.push({ico:'🎙️',t:'Periodistas partidarios'+(arr.length>1?' '+(i+1):''),d:`${g.length} cuenta${g.length==1?'':'s'}`,q:`${fromQ(g)} -filter:retweets`}));
+  cols.push({ico:'👏',t:'Lo más bancado de hoy',d:'Los tuits con más likes del día',q:`${T(id)} ${EX(id)} lang:es -filter:retweets ${mute()} since:${hoy()} min_faves:50`,top:true});
+  cols.push({ico:'😤',t:'Bronca',d:'Calientes, quejas y "que se vayan"',q:`${T(id)} ${EX(id)} (bronca OR vergüenza OR "que se vaya" OR "que se vayan" OR afuera OR horrible OR "no da más" OR "no juega a nada" OR desastre) ${base()} min_faves:${Math.max(1,L)}`});
+  cols.push({ico:'🥳',t:'Euforia',d:'Aguante, golazos y fiesta',q:`${T(id)} ${EX(id)} (aguante OR golazo OR vamos OR "te amo" OR crack OR ídolo OR enorme OR fiesta) ${base()} min_faves:${Math.max(1,L)}`});
+  cols.push({ico:'📸',t:'Desde la cancha',d:'Fotos y videos de hinchas',q:`${T(id)} ${EX(id)} filter:media lang:es -filter:retweets ${mute()} min_faves:${Math.max(3,L)}`});
+  return cols;
+}
+function colHTML(k){return `<div class="card col"><div class="ico">${k.ico}</div><div class="txt"><div class="tt">${esc(k.t)}</div><div class="small mut">${esc(k.d)}</div><div class="q">${esc(k.q.replace(/\s+/g,' '))}</div></div><a class="go" href="${xUrl(k.q,k.top)}" target="_blank" rel="noopener">Abrir</a></div>`}
+
+// ====== PINTAR ======
+function tema(){const c=club(S.club);const r=document.documentElement.style;let b=c.b;if(/^#(fff|ffffff)$/i.test(b))b=c.a;if(/^#(fff|ffffff)$/i.test(b))b='#444';r.setProperty('--b',b);$('#escTop').outerHTML=escudo(c).replace('class="esc"','class="esc" id="escTop"');$('#clubName').textContent=c.n}
+function render(){
+  tema();
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
+  ({tribuna:vTribuna,programas:vProgramas,radio:vRadio,partido:vPartido})[S.tab]();
+  save();
+}
+function vTribuna(){
+  const id=S.club,c=cfg(id);
+  $('#main').innerHTML=`
+  <div class="row" style="margin-top:6px">
+    <span class="small mut" style="flex:1">Toca <b>Abrir</b> y se abre X en "Más reciente". Deslizá abajo para refrescar en X.</span>
+    <button class="btn sm" id="ajBtn">⚙ Filtros</button>
+  </div>
+  ${columnas(id).map(colHTML).join('')}
+  <h2>📣 Mis hinchas <span class="small mut">(${c.cuentas.length})</span></h2>
+  <div class="card">
+    <div class="small mut">Cuentas de hinchas que valen la pena. Pegá varias juntas (@uno @dos, o copiadas de una lista de X).</div>
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="addAcc" placeholder="@cuenta @otra…"><button class="btn pri" id="addAccB">＋</button></div>
+    <div class="chips" style="margin-top:10px">${c.cuentas.map(h=>`<button class="chip" data-del="cuentas" data-h="${esc(h)}">@${esc(h)}<x>✕</x></button>`).join('')||'<span class="small mut">Todavía ninguna.</span>'}</div>
+  </div>
+  <h2>🎙️ Periodistas partidarios <span class="small mut">(${c.periodistas.length})</span></h2>
+  <div class="card">
+    <div class="row" style="flex-wrap:nowrap"><input type="text" id="addPer" placeholder="@periodista…"><button class="btn pri" id="addPerB">＋</button></div>
+    <div class="chips" style="margin-top:10px">${c.periodistas.map(h=>`<button class="chip" data-del="periodistas" data-h="${esc(h)}">@${esc(h)}<x>✕</x></button>`).join('')||'<span class="small mut">Todavía ninguno.</span>'}</div>
+  </div>
+  <h2>🔤 Cómo le dicen al club</h2>
+  <div class="card">
+    <div class="small mut">Palabras, apodos y hashtags que se buscan. Las de "excluir" sacan lo que se confunde (otro club, otra cosa).</div>
+    <label class="f">Buscar (separadas por coma)</label><input type="text" id="kwQ" value="${esc(c.q.join(', '))}">
+    <label class="f">Excluir</label><input type="text" id="kwEx" value="${esc(c.ex.join(', '))}">
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="kwSave">Guardar</button><button class="btn" id="kwReset">Volver a las de fábrica</button></div>
+  </div>`;
+  const add=(inp,k)=>{const v=$(inp).value.match(/@?[A-Za-z0-9_]{1,15}/g);if(!v)return;const cur=cfg(id)[k];const nv=[...new Set([...cur,...v.map(x=>x.replace('@',''))])];setCfg(id,k,nv);toast(`${nv.length-cur.length} agregada(s)`);render()};
+  $('#addAccB').onclick=()=>add('#addAcc','cuentas');$('#addPerB').onclick=()=>add('#addPer','periodistas');
+  $('#addAcc').onkeydown=e=>e.key==='Enter'&&add('#addAcc','cuentas');$('#addPer').onkeydown=e=>e.key==='Enter'&&add('#addPer','periodistas');
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const k=b.dataset.del;setCfg(id,k,cfg(id)[k].filter(h=>h!==b.dataset.h));render()});
+  const sp=v=>v.split(',').map(s=>s.trim()).filter(Boolean);
+  $('#kwSave').onclick=()=>{const q=sp($('#kwQ').value);if(!q.length)return toast('Poné al menos una palabra');setCfg(id,'q',q);setCfg(id,'ex',sp($('#kwEx').value));toast('Guardado');render()};
+  $('#kwReset').onclick=()=>{if(S.por[id]){delete S.por[id].q;delete S.por[id].ex}save();render()};
+  $('#ajBtn').onclick=ajustes;
+}
+function ajustes(){
+  const a=S.aj;
+  sheet(`<h3>⚙ Filtros de la tribuna</h3>
+  <label class="f">Likes mínimos en "Tribuna en vivo": <b id="lkV">${a.likes}</b></label>
+  <input type="range" min="0" max="50" value="${a.likes}" id="lk">
+  <div class="small mut">0 = todo (mucho ruido y bots). 2-5 = lo que tiene algo de eco. En partido, bajalo.</div>
+  <div class="sw"><span>Sacar respuestas (solo tuits sueltos)</span><input type="checkbox" id="sr" ${a.sinResp?'checked':''}></div>
+  <div class="sw"><span>Sacar tuits con links (menos portales de noticias)</span><input type="checkbox" id="sl" ${a.sinLinks?'checked':''}></div>
+  <label class="f">Silenciar palabras (spam, apuestas…)</label><input type="text" id="sil" value="${esc(a.silenciar)}">
+  <div class="row" style="margin-top:14px"><button class="btn pri" id="ok">Listo</button></div>`);
+  $('#lk').oninput=e=>$('#lkV').textContent=e.target.value;
+  $('#ok').onclick=()=>{a.likes=+$('#lk').value;a.sinResp=$('#sr').checked;a.sinLinks=$('#sl').checked;a.silenciar=$('#sil').value;closeSheet();render()};
+}
+
+// ====== PROGRAMAS (YouTube transcripto) ======
+let DATA=null,FUENTES=null,CANALES={};
+async function cargar(){
+  const j=async u=>{try{const r=await fetch(u+'?t='+Date.now());if(!r.ok)throw 0;return await r.json()}catch(e){return null}};
+  [DATA,FUENTES,CANALES]=await Promise.all([j('data/videos.json'),j('fuentes.json'),j('data/canales.json')]);
+  CANALES=CANALES||{};
+}
+function fmtFecha(s){const d=new Date(s),h=(Date.now()-d)/36e5;if(h<1)return 'hace '+Math.max(1,Math.round(h*60))+' min';if(h<24)return 'hace '+Math.round(h)+' h';if(h<48)return 'ayer';return d.toLocaleDateString('es-AR',{day:'numeric',month:'short'})}
+async function vProgramas(){
+  const id=S.club;
+  $('#main').innerHTML='<div class="empty">Cargando…</div>';
+  if(DATA===null)await cargar();
+  const vids=(DATA?.videos||[]).filter(v=>v.club===id||v.club==='todos');
+  const canales=(FUENTES?.canales||[]).filter(c=>c.club===id);
+  $('#main').innerHTML=`
+  <div class="row" style="margin-top:6px">
+    <input type="search" id="pq" placeholder="Buscar en los programas (jugador, DT, tema…)" style="flex:1">
+    <button class="btn" id="pqB">🔎</button>
+  </div>
+  <div id="pres"></div>
+  <div class="card">
+    ${vids.length?vids.map(v=>`<div class="vid${S.leidos[v.id]?' leido':''}" data-v="${v.id}">
+      <img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="">
+      <div style="flex:1;min-width:0"><div class="tt">${esc(v.titulo)}</div>
+      <div class="small mut">${esc(v.canal)} · ${fmtFecha(v.fecha)}</div>
+      <div style="margin-top:4px">${v.estado==='ok'?`<span class="tag ok">TEXTO · ${Math.max(1,Math.round(v.palabras/170))} min de lectura</span>`:v.estado==='pendiente'?'<span class="tag no">texto en camino</span>':'<span class="tag no">sin texto</span>'}</div></div></div>`).join('')
+    :`<div class="empty">${DATA?'Todavía no hay programas de este club.':'El robot todavía no corrió (o abriste la app fuera de GitHub Pages).'}<br><br>Agregá canales partidarios con el botón de abajo.</div>`}
+  </div>
+  <h2>📡 Canales de ${esc(club(id).n)} <span class="small mut">(${canales.length})</span></h2>
+  <div class="card">
+    ${canales.map(c=>`<div class="small" style="padding:4px 0">• <b>${esc(c.nombre||c.canal)}</b> <span class="mut">${esc(c.canal)}${c.solo_si?' · solo si dice: '+esc(c.solo_si.join(', ')):''}</span></div>`).join('')||'<div class="small mut">Ninguno todavía.</div>'}
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="addCanal">＋ Agregar canal</button>${DATA?.actualizado?`<span class="small mut">Robot: ${fmtFecha(DATA.actualizado)}</span>`:''}</div>
+  </div>`;
+  document.querySelectorAll('.vid').forEach(e=>e.onclick=()=>abrir(vids.find(v=>v.id===e.dataset.v)));
+  $('#addCanal').onclick=()=>formCanal(id);
+  const buscar=()=>buscarTodos($('#pq').value.trim(),vids);
+  $('#pqB').onclick=buscar;$('#pq').onkeydown=e=>e.key==='Enter'&&buscar();
+}
+const TXT={};
+async function texto(id){if(TXT[id])return TXT[id];try{const r=await fetch('data/textos/'+id+'.json');if(!r.ok)throw 0;return TXT[id]=await r.json()}catch(e){return null}}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+async function buscarTodos(q,vids){
+  const box=$('#pres');if(!q){box.innerHTML='';return}
+  box.innerHTML='<div class="empty">Buscando en el texto de los programas…</div>';
+  const nq=norm(q),out=[];
+  for(const v of vids.slice(0,40)){
+    if(norm(v.titulo).includes(nq))out.push({v,s:'(en el título)',t:0});
+    if(v.estado!=='ok')continue;
+    const tx=await texto(v.id);if(!tx)continue;
+    tx.segs.forEach(([t,s],i)=>{if(norm(s).includes(nq)){const ctx=tx.segs.slice(Math.max(0,i-1),i+2).map(x=>x[1]).join(' ');out.push({v,s:ctx,t})}});
+  }
+  box.innerHTML=`<div class="card"><div class="small mut">${out.length} menciones de "${esc(q)}"</div>${out.slice(0,60).map(o=>`<div class="res"><div style="font-weight:700;font-size:13px">${esc(o.v.titulo)}</div><div class="s">${o.t?`<a class="ts" href="https://youtu.be/${o.v.id}?t=${Math.floor(o.t)}" target="_blank" rel="noopener">${mmss(o.t)}</a>`:''}${marcar(esc(o.s),q)}</div></div>`).join('')}</div>`;
+}
+function mmss(t){t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+function marcar(html,q){if(!q)return html;const nq=norm(q);const n=norm(html);let out='',i=0,k;while((k=n.indexOf(nq,i))>=0){out+=html.slice(i,k)+'<mark>'+html.slice(k,k+nq.length)+'</mark>';i=k+nq.length}return out+html.slice(i)}
+let LC=null;
+async function abrir(v){
+  LC=v;S.leidos[v.id]=1;save();
+  $('#lector').classList.add('on');$('#lcTitle').textContent=v.titulo;$('#lcMeta').textContent=v.canal+' · '+fmtFecha(v.fecha);
+  $('#lcYt').href='https://youtu.be/'+v.id;$('#lcQ').value='';$('#lcCount').textContent='';
+  const b=$('#lcBody');b.style.fontSize=S.font+'px';
+  if(v.estado!=='ok'){b.innerHTML=`<div class="empty">${v.estado==='pendiente'?'YouTube todavía no generó los subtítulos (pasa en vivos y videos recién subidos). El robot vuelve a probar solo.':'Este video no tiene subtítulos disponibles o YouTube no se los dio al robot.'}<br><br><a class="btn pri" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">Ver en YouTube</a></div>`;return}
+  b.innerHTML='<div class="empty">Cargando texto…</div>';
+  const tx=await texto(v.id);if(!tx){b.innerHTML='<div class="empty">No se pudo cargar el texto.</div>';return}
+  const pars=[];let cur=null;
+  for(const [t,s] of tx.segs){if(!cur||t-cur.t>45&&cur.w>40){cur={t,s:[],w:0};pars.push(cur)}cur.s.push(s);cur.w+=s.split(/\s+/).length}
+  v._pars=pars;pintarLector('');
+}
+function pintarLector(q){
+  const v=LC,b=$('#lcBody');
+  b.innerHTML=v._pars.map(p=>{let t=esc(p.s.join(' ').replace(/\s+/g,' ').trim());t=t.charAt(0).toUpperCase()+t.slice(1);return `<p><a class="ts" href="https://youtu.be/${v.id}?t=${Math.floor(p.t)}" target="_blank" rel="noopener">${mmss(p.t)}</a>${marcar(t,q)}</p>`}).join('');
+  const ms=b.querySelectorAll('mark');$('#lcCount').textContent=q?ms.length:'';LC._mi=-1;
+  if(ms.length)sig();
+}
+function sig(){const ms=$('#lcBody').querySelectorAll('mark');if(!ms.length)return;ms.forEach(m=>m.classList.remove('cur'));LC._mi=(LC._mi+1)%ms.length;const m=ms[LC._mi];m.classList.add('cur');m.scrollIntoView({block:'center',behavior:'smooth'});$('#lcCount').textContent=(LC._mi+1)+'/'+ms.length}
+$('#lcClose').onclick=()=>{$('#lector').classList.remove('on');if(S.tab==='programas')vProgramas()};
+$('#lcPlus').onclick=()=>{S.font=Math.min(26,S.font+1);$('#lcBody').style.fontSize=S.font+'px';save()};
+$('#lcMinus').onclick=()=>{S.font=Math.max(13,S.font-1);$('#lcBody').style.fontSize=S.font+'px';save()};
+let lcT;$('#lcQ').oninput=e=>{clearTimeout(lcT);lcT=setTimeout(()=>LC?._pars&&pintarLector(e.target.value.trim()),250)};
+$('#lcNext').onclick=sig;
+function lineaRepo(obj,archivo){
+  const line=JSON.stringify(obj);
+  return `<div class="small mut" style="margin-top:12px">Los canales los lee el robot desde <b>${archivo}</b> del repo. Copiá esta línea y pegala dentro de la lista <b>"${archivo==='fuentes.json'?'canales':''}"</b> (separada con coma), o pasásela a Claude y la agrega.</div>
+  <pre class="code" id="lineOut">${esc(line)}</pre>
+  <div class="row"><button class="btn pri" id="cp">Copiar</button>${REPO?`<a class="btn" target="_blank" rel="noopener" href="https://github.com/${REPO.u}/${REPO.r}/edit/main/${archivo}">Abrir ${archivo} en GitHub</a>`:''}</div>`;
+}
+function formCanal(id){
+  sheet(`<h3>＋ Canal de YouTube</h3>
+  <div class="small mut">Programas partidarios, streams de hinchas, canales de periodistas del club. El robot baja los videos nuevos y su texto.</div>
+  <label class="f">Club</label><select id="fc">${CLUBES.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(c.n)}</option>`).join('')}</select>
+  <label class="f">Link del canal o @usuario</label><input type="text" id="fl" placeholder="https://www.youtube.com/@programa">
+  <label class="f">Nombre (opcional)</label><input type="text" id="fn" placeholder="Ej: Programa del Fortín">
+  <label class="f">Solo videos cuyo título diga… (opcional, para canales que hablan de muchos clubes)</label><input type="text" id="fs" placeholder="Vélez, Fortín">
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="fgo">Armar línea</button></div><div id="fout"></div>`);
+  $('#fgo').onclick=()=>{
+    let l=$('#fl').value.trim();const m=l.match(/(UC[\w-]{22})|youtube\.com\/(@[\w.\-]+)|^(@[\w.\-]+)$/);
+    if(!m)return toast('Pegá el link del canal o el @usuario');
+    const o={club:$('#fc').value,canal:m[1]||m[2]||m[3]};if($('#fn').value.trim())o.nombre=$('#fn').value.trim();
+    const s=$('#fs').value.split(',').map(x=>x.trim()).filter(Boolean);if(s.length)o.solo_si=s;
+    $('#fout').innerHTML=lineaRepo(o,'fuentes.json');
+    $('#cp').onclick=()=>{navigator.clipboard?.writeText(JSON.stringify(o)).then(()=>toast('Copiado'),()=>toast('Mantené apretado el texto para copiar'))};
+  };
+}
+
+// ====== RADIO ======
+function radiosDe(id){return [...(FUENTES?.radios||[]),...RADIOS_BASE,...S.radios].filter(r=>r.club===id||r.club==='todos')}
+async function vRadio(){
+  const id=S.club;
+  if(FUENTES===null&&DATA===null)await cargar();
+  const rs=radiosDe(id),propias=rs.filter(r=>r.club===id),gen=rs.filter(r=>r.club==='todos');
+  const item=(r,i)=>`<div class="card col"><div class="ico">${r.tipo==='youtube'?'📺':r.tipo==='audio'?'📻':'🌐'}</div><div class="txt"><div class="tt">${esc(r.nombre)}</div><div class="small mut">${r.tipo==='youtube'?'Vivo de YouTube (relato/stream partidario)':r.tipo==='audio'?'Stream de audio · se puede retrasar para la tele':'Abre la web de la radio'}</div></div><button class="go" data-r="${i}">${r.tipo==='web'?'Abrir':'▶'}</button>${r.local?`<button class="btn sm" data-x="${i}">✕</button>`:''}</div>`;
+  const all=[...propias,...gen];
+  $('#main').innerHTML=`
+  <div class="small mut" style="margin-top:6px">Para escuchar mientras mirás. La radio suele ir <b>adelantada</b> a la tele o al streaming: con 📻 streams de audio podés retrasarla hasta que el gol se escuche cuando lo ves.</div>
+  <h2>${escudo(club(id))} De ${esc(club(id).n)}</h2>
+  ${propias.length?propias.map((r)=>item(r,all.indexOf(r))).join(''):'<div class="card small mut">Todavía no hay radios o relatos partidarios de este club. Agregá uno abajo.</div>'}
+  <h2>Generales con relatos</h2>
+  ${gen.map(r=>item(r,all.indexOf(r))).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="addR">＋ Agregar radio o relato</button></div>`;
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>tocar(all[+b.dataset.r]));
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const r=all[+b.dataset.x];S.radios=S.radios.filter(x=>x!==r&&!(x.nombre===r.nombre&&x.url===r.url&&x.canal===r.canal));save();render()});
+  $('#addR').onclick=()=>formRadio(id);
+}
+function formRadio(id){
+  sheet(`<h3>＋ Radio o relato</h3>
+  <label class="f">Club</label><select id="rc"><option value="todos">Todos los clubes</option>${CLUBES.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(c.n)}</option>`).join('')}</select>
+  <label class="f">Nombre</label><input type="text" id="rn" placeholder="Ej: Relato partidario">
+  <label class="f">Tipo</label><select id="rt"><option value="audio">📻 Stream de audio (link .mp3 / .aac / /stream / :8000)</option><option value="youtube">📺 Vivo de un canal de YouTube</option><option value="web">🌐 Página web de la radio</option></select>
+  <label class="f" id="rlL">Link</label><input type="text" id="rl" placeholder="https://…">
+  <div class="small mut" id="rh"></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="rgo">Guardar en este celu</button></div>`);
+  const hint=()=>{const t=$('#rt').value;$('#rh').innerHTML=t==='audio'?'Tip: en la web de la radio, el link del stream suele estar en "escuchar en vivo" → abrí el reproductor en otra pestaña o buscá "stream" en radio-browser.info.':t==='youtube'?'Pegá el link del canal (con UC… es lo más seguro). Si tiene vivo en ese momento, suena acá. Si ponés un @usuario, el robot tiene que haberlo resuelto (agregalo también a fuentes.json).':'Se abre en otra pestaña.'};
+  $('#rt').onchange=hint;hint();
+  $('#rgo').onclick=()=>{
+    const t=$('#rt').value,l=$('#rl').value.trim(),n=$('#rn').value.trim()||'Radio';
+    const r={club:$('#rc').value,nombre:n,tipo:t,local:true};
+    if(t==='youtube'){const m=l.match(/(UC[\w-]{22})|(@[\w.\-]+)/);if(!m)return toast('Pegá el link del canal');r.canal=m[1]||m[2]}
+    else{if(!/^https?:\/\//.test(l))return toast('El link tiene que empezar con http');r.url=l}
+    S.radios.push(r);save();closeSheet();render();toast('Guardada');
+  };
+}
+// Reproductor con retraso (Web Audio DelayNode, hasta 170 s si el stream permite CORS)
+const P={audio:null,ctx:null,delay:null,d:0,puede:false,r:null,syncA:null};
+function tocar(r){
+  if(r.tipo==='web'){window.open(r.url,'_blank','noopener');return}
+  parar();P.r=r;$('#player').classList.add('on');$('#plName').textContent=r.nombre;
+  if(r.tipo==='youtube'){
+    let ch=r.canal;if(ch.startsWith('@'))ch=CANALES[ch]?.id||CANALES[ch.toLowerCase()]?.id;
+    $('#plAudio').style.display='none';
+    $('#ytbox').innerHTML=ch?`<iframe src="https://www.youtube.com/embed/live_stream?channel=${ch}&autoplay=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe><div class="small mut" style="margin-top:4px">Si va adelantado, en el reproductor de YouTube podés tirar la barra para atrás.</div>`:'<div class="small mut" style="margin-top:8px">No sé el ID de ese canal todavía (el robot no lo resolvió). Usá el link con UC… o agregalo a fuentes.json.</div>';
+    return;
+  }
+  $('#ytbox').innerHTML='';$('#plAudio').style.display='block';
+  arrancarAudio(r.url,true);
+}
+function arrancarAudio(url,cors){
+  const a=new Audio();if(cors)a.crossOrigin='anonymous';a.src=url;a.preload='auto';P.audio=a;
+  a.onerror=()=>{if(cors&&P.audio===a){P.puede=false;arrancarAudio(url,false)}else{$('#plNote').textContent='No se pudo reproducir ese stream (link caído o formato no soportado).'}};
+  if(cors){
+    try{P.ctx=P.ctx||new (window.AudioContext||window.webkitAudioContext)();const src=P.ctx.createMediaElementSource(a);P.delay=P.ctx.createDelay(170);P.delay.delayTime.value=P.d;src.connect(P.delay).connect(P.ctx.destination);P.puede=true;P.ctx.resume()}catch(e){P.puede=false}
+  }
+  a.play().catch(()=>toast('Tocá ▶ de nuevo'));
+  nota();
+}
+function nota(){$('#plDelay').textContent=P.d+' s';$('#plNote').textContent=P.puede?(P.d?`Escuchás la radio ${P.d} s más tarde. Al subir el retraso hay un silencio mientras se acumula.`:'Si el gol se escucha antes de verlo, subí el retraso o usá 🎯 Sincro.'):'Este stream no permite retrasar (el servidor no lo deja). Se escucha en vivo normal.'}
+function setDelay(d){P.d=Math.max(0,Math.min(170,d));if(P.delay&&P.ctx)P.delay.delayTime.setValueAtTime(P.d,P.ctx.currentTime);nota()}
+function parar(){if(P.audio){P.audio.pause();P.audio.src='';P.audio=null}if(P.delay){try{P.delay.disconnect()}catch(e){}P.delay=null}$('#ytbox').innerHTML='';P.syncA=null;$('#plSync').textContent='🎯 Sincro'}
+document.querySelectorAll('#plAudio [data-d]').forEach(b=>b.onclick=()=>{if(!P.puede)return toast('Este stream no se puede retrasar');setDelay(P.d+ +b.dataset.d)});
+$('#plStop').onclick=()=>{parar();$('#player').classList.remove('on')};
+$('#plSync').onclick=()=>{
+  if(!P.puede)return toast('Este stream no se puede retrasar');
+  if(P.syncA===null){P.syncA=performance.now();$('#plSync').textContent='📺 ¡Lo vi!';toast('Tocá "¡Lo vi!" cuando lo veas en la tele')}
+  else{const dt=Math.round((performance.now()-P.syncA)/1000);P.syncA=null;$('#plSync').textContent='🎯 Sincro';setDelay(P.d+dt);toast(`Retraso +${dt} s`)}
+};
+
+// ====== PARTIDO ======
+function vPartido(){
+  const id=S.club,me=club(id);
+  const riv=S.rival&&S.rival!==id?club(S.rival):null;
+  let h=`<div class="small mut" style="margin-top:6px">Elegí contra quién juegan y tenés las dos tribunas y la radio a mano.</div>
+  <label class="f">Rival</label><select id="rv"><option value="">— Elegir —</option>${CLUBES.filter(c=>c.id!==id).map(c=>`<option value="${c.id}" ${riv&&riv.id===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</select>`;
+  if(riv){
+    const d=hoy(),L=Math.max(0,S.aj.likes-1);
+    const mine=cfg(id);
+    const cols=[
+      {ico:'🔥',t:`Tribuna de ${me.n}`,d:'Lo que dicen los tuyos hoy',q:`${T(id)} ${EX(id)} ${base({resp:false})} since:${d} min_faves:${L}`},
+      {ico:'👀',t:`Tribuna de ${riv.n}`,d:'Lo que dicen los de enfrente',q:`${T(riv.id)} ${EX(riv.id)} ${base({resp:false})} since:${d} min_faves:${L}`},
+      {ico:'⚔️',t:'Los dos juntos',d:'Tuits que nombran a los dos equipos',q:`${T(id)} ${T(riv.id)} ${base({resp:false,links:false})} since:${d}`},
+      {ico:'🟨',t:'Árbitro y VAR',d:'Polémicas del partido',q:`(${T(id)} OR ${T(riv.id)}) (árbitro OR arbitro OR VAR OR penal OR roja OR offside OR "fuera de juego") ${base({resp:false})} since:${d}`},
+    ];
+    if(mine.cuentas.length)trozos(mine.cuentas).forEach((g,i)=>cols.splice(1+i,0,{ico:'📣',t:'Mis hinchas en vivo'+(i?' '+(i+1):''),d:'Tus cuentas elegidas, hoy',q:`${fromQ(g)} since:${d}`}));
+    const rs=radiosDe(id).filter(r=>r.tipo!=='web'&&r.club===id);
+    h+=`<div class="vs">${escudo(me,1)}<div class="n">${esc(me.n)}<br><span class="mut">vs</span><br>${esc(riv.n)}</div>${escudo(riv,1)}</div>
+    ${cols.map(colHTML).join('')}
+    <h2>📻 Escuchar</h2>
+    ${rs.length?rs.map((r,i)=>`<div class="card col"><div class="ico">${r.tipo==='youtube'?'📺':'📻'}</div><div class="txt tt">${esc(r.nombre)}</div><button class="go" data-pr="${i}">▶</button></div>`).join(''):`<div class="card small mut">No cargaste radios de ${esc(me.n)} todavía (pestaña 📻 Radio).</div>`}`;
+    $('#main').innerHTML=h;
+    document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>tocar(rs[+b.dataset.pr]));
+  }else $('#main').innerHTML=h;
+  $('#rv').onchange=e=>{S.rival=e.target.value||null;render()};
+}
+
+// ====== SELECTOR DE CLUB ======
+function elegirClub(){
+  const favs=CLUBES.filter(c=>S.favs.includes(c.id)),resto=CLUBES.filter(c=>!S.favs.includes(c.id)).sort((a,b)=>a.n.localeCompare(b.n));
+  const card=c=>`<div class="club${c.id===S.club?' sel':''}" data-c="${c.id}"><span class="star${S.favs.includes(c.id)?' on':''}" data-f="${c.id}">★</span>${escudo(c,1)}<span>${esc(c.n)}</span></div>`;
+  sheet(`<h3>Elegí club</h3><div class="small mut" style="margin-bottom:10px">★ para tenerlo arriba.</div>
+  ${favs.length?`<div class="grid">${favs.map(card).join('')}</div><h2 class="small mut">Liga Profesional</h2>`:''}<div class="grid">${resto.map(card).join('')}</div>`);
+  document.querySelectorAll('[data-c]').forEach(e=>e.onclick=ev=>{
+    if(ev.target.dataset.f){const f=ev.target.dataset.f;S.favs=S.favs.includes(f)?S.favs.filter(x=>x!==f):[...S.favs,f];save();elegirClub();return}
+    S.club=e.dataset.c;if(S.rival===S.club)S.rival=null;closeSheet();render();scrollTo(0,0)});
+}
+function sheet(h){$('#sheetIn').innerHTML=h;$('#sheet').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on')}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+$('#clubbtn').onclick=elegirClub;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
