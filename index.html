@@ -318,11 +318,12 @@ async function vProgramas(){
   </div>
   <h2>📡 Canales de ${esc(club(id).n)} <span class="small mut">(${canales.length})</span></h2>
   <div class="card">
-    ${canales.map(c=>`<div class="small" style="padding:4px 0">• <b>${esc(c.nombre||c.canal)}</b> <span class="mut">${esc(c.canal)}${c.solo_si?' · solo si dice: '+esc(c.solo_si.join(', ')):''}</span></div>`).join('')||'<div class="small mut">Ninguno todavía.</div>'}
-    <div class="row" style="margin-top:10px"><button class="btn pri" id="addCanal">＋ Agregar canal</button>${DATA?.actualizado?`<span class="small mut">Robot: ${fmtFecha(DATA.actualizado)}</span>`:''}</div>
+    ${canales.map((c,i)=>`<div class="row small" style="padding:4px 0;flex-wrap:nowrap"><div style="flex:1;min-width:0">• <b>${esc(c.nombre||c.canal)}</b> <span class="mut">${esc(c.canal)}${c.solo_si?' · solo si dice: '+esc(c.solo_si.join(', ')):''}</span></div>${GH.t?`<button class="btn sm" data-dc="${i}">✕</button>`:''}</div>`).join('')||'<div class="small mut">Ninguno todavía.</div>'}
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="addCanal">＋ Agregar canal</button><button class="btn sm" id="ghB">${GH.t?'🔑 Conectado':'🔑 Conectar GitHub'}</button>${DATA?.actualizado?`<span class="small mut">Robot: ${fmtFecha(DATA.actualizado)}</span>`:''}</div>
   </div>`;
   document.querySelectorAll('.vid').forEach(e=>e.onclick=()=>abrir(vids.find(v=>v.id===e.dataset.v)));
-  $('#addCanal').onclick=()=>formCanal(id);
+  $('#addCanal').onclick=()=>formCanal(id);$('#ghB').onclick=()=>ghSetup();
+  document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>borrarFuente('canales',canales[+b.dataset.dc]));
   const buscar=()=>buscarTodos($('#pq').value.trim(),vids);
   $('#pqB').onclick=buscar;$('#pq').onkeydown=e=>e.key==='Enter'&&buscar();
 }
@@ -368,11 +369,47 @@ $('#lcPlus').onclick=()=>{S.font=Math.min(26,S.font+1);$('#lcBody').style.fontSi
 $('#lcMinus').onclick=()=>{S.font=Math.max(13,S.font-1);$('#lcBody').style.fontSize=S.font+'px';save()};
 let lcT;$('#lcQ').oninput=e=>{clearTimeout(lcT);lcT=setTimeout(()=>LC?._pars&&pintarLector(e.target.value.trim()),250)};
 $('#lcNext').onclick=sig;
-function lineaRepo(obj,archivo){
-  const line=JSON.stringify(obj);
-  return `<div class="small mut" style="margin-top:12px">Los canales los lee el robot desde <b>${archivo}</b> del repo. Copiá esta línea y pegala dentro de la lista <b>"${archivo==='fuentes.json'?'canales':''}"</b> (separada con coma), o pasásela a Claude y la agrega.</div>
-  <pre class="code" id="lineOut">${esc(line)}</pre>
-  <div class="row"><button class="btn pri" id="cp">Copiar</button>${REPO?`<a class="btn" target="_blank" rel="noopener" href="https://github.com/${REPO.u}/${REPO.r}/edit/main/${archivo}">Abrir ${archivo} en GitHub</a>`:''}</div>`;
+// ====== GITHUB: la app escribe fuentes.json sola ======
+const GHK='hinchvs-gh';
+const GH={get t(){try{return localStorage.getItem(GHK)||''}catch(e){return ''}},set t(v){try{v?localStorage.setItem(GHK,v):localStorage.removeItem(GHK)}catch(e){}},repo:REPO||{u:'klasito7',r:'Hinchvs'}};
+const b64e=s=>{const by=new TextEncoder().encode(s);let x='';for(let i=0;i<by.length;i+=0x8000)x+=String.fromCharCode(...by.subarray(i,i+0x8000));return btoa(x)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${GH.repo.u}/${GH.repo.r}/${path}`,{...opt,headers:{Authorization:'Bearer '+GH.t,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===401)throw new Error('La clave de GitHub no sirve o venció');
+  if(r.status===403||r.status===404)throw new Error('La clave no tiene permiso de escritura en '+GH.repo.r);
+  if(!r.ok)throw new Error('GitHub respondió '+r.status);
+  return r.json();
+}
+async function editarFuentes(cambio,msg){
+  for(let i=0;i<2;i++){
+    const f=await gh('contents/fuentes.json?ref=main');
+    const obj=JSON.parse(b64d(f.content));obj.canales=obj.canales||[];obj.radios=obj.radios||[];
+    cambio(obj);
+    const txt='{\n "canales": [\n'+obj.canales.map(x=>'  '+JSON.stringify(x)).join(',\n')+'\n ],\n "radios": [\n'+obj.radios.map(x=>'  '+JSON.stringify(x)).join(',\n')+'\n ]\n}\n';
+    try{await gh('contents/fuentes.json',{method:'PUT',body:JSON.stringify({message:msg,content:b64e(txt),sha:f.sha,branch:'main'})});FUENTES=obj;return}
+    catch(e){if(i)throw e}
+  }
+}
+function ghSetup(volver){
+  sheet(`<h3>🔑 Conectar con GitHub (una sola vez)</h3>
+  <div class="small mut">Así la app agrega y borra canales y radios en tu repo sin pasar por Claude. La clave queda guardada <b>solo en este celu</b> y sirve únicamente para el repo ${esc(GH.repo.r)}.</div>
+  <ol class="small" style="padding-left:18px;line-height:1.6">
+   <li>Abrí <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>este link</b></a> (GitHub → Fine-grained token).</li>
+   <li>Nombre: <b>Hinchvs</b>. Expiración: 1 año.</li>
+   <li>Repository access: <b>Only select repositories</b> → <b>${esc(GH.repo.r)}</b>.</li>
+   <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
+   <li>Generate token, copialo y pegalo acá.</li>
+  </ol>
+  <input type="text" id="tk" placeholder="github_pat_…" value="${esc(GH.t)}" autocomplete="off">
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="tkOk">Probar y guardar</button>${GH.t?'<button class="btn" id="tkDel">Desconectar</button>':''}</div>
+  <div class="small mut" id="tkMsg" style="margin-top:8px"></div>`);
+  $('#tkOk').onclick=async()=>{
+    const v=$('#tk').value.trim();if(!v)return;const viejo=GH.t;GH.t=v;$('#tkMsg').textContent='Probando…';
+    try{await gh('contents/fuentes.json?ref=main');toast('Conectado ✓');closeSheet();volver?volver():render()}
+    catch(e){GH.t=viejo;$('#tkMsg').textContent='✗ '+e.message}
+  };
+  if($('#tkDel'))$('#tkDel').onclick=()=>{GH.t='';closeSheet();render()};
 }
 function formCanal(id){
   sheet(`<h3>＋ Canal de YouTube</h3>
@@ -381,24 +418,34 @@ function formCanal(id){
   <label class="f">Link del canal o @usuario</label><input type="text" id="fl" placeholder="https://www.youtube.com/@programa">
   <label class="f">Nombre (opcional)</label><input type="text" id="fn" placeholder="Ej: Programa del Fortín">
   <label class="f">Solo videos cuyo título diga… (opcional, para canales que hablan de muchos clubes)</label><input type="text" id="fs" placeholder="Vélez, Fortín">
-  <div class="row" style="margin-top:12px"><button class="btn pri" id="fgo">Armar línea</button></div><div id="fout"></div>`);
-  $('#fgo').onclick=()=>{
-    let l=$('#fl').value.trim();const m=l.match(/(UC[\w-]{22})|youtube\.com\/(@[\w.\-]+)|^(@[\w.\-]+)$/);
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="fgo">${GH.t?'Agregar':'Conectar GitHub y agregar'}</button></div><div class="small mut" id="fmsg" style="margin-top:8px"></div>`);
+  $('#fgo').onclick=async()=>{
+    let l=$('#fl').value.trim();const m=l.match(/(UC[\w-]{22})|youtube\.com\/(@[^/?#\s]+)|^(@[^/?#\s]+)$/);
     if(!m)return toast('Pegá el link del canal o el @usuario');
-    const o={club:$('#fc').value,canal:m[1]||m[2]||m[3]};if($('#fn').value.trim())o.nombre=$('#fn').value.trim();
+    const o={club:$('#fc').value,canal:decodeURIComponent(m[1]||m[2]||m[3])};if($('#fn').value.trim())o.nombre=$('#fn').value.trim();
     const s=$('#fs').value.split(',').map(x=>x.trim()).filter(Boolean);if(s.length)o.solo_si=s;
-    $('#fout').innerHTML=lineaRepo(o,'fuentes.json');
-    $('#cp').onclick=()=>{navigator.clipboard?.writeText(JSON.stringify(o)).then(()=>toast('Copiado'),()=>toast('Mantené apretado el texto para copiar'))};
+    const go=async()=>{
+      $('#fmsg').textContent='Guardando en el repo…';$('#fgo').disabled=true;
+      try{await editarFuentes(f=>{if(!f.canales.some(c=>c.club===o.club&&c.canal.toLowerCase()===o.canal.toLowerCase()))f.canales.push(o)},'Canal: '+(o.nombre||o.canal));closeSheet();render();toast('Agregado ✓ El robot arranca solo, los videos aparecen en unos minutos')}
+      catch(e){$('#fmsg').textContent='✗ '+e.message;$('#fgo').disabled=false}
+    };
+    if(!GH.t)return ghSetup(()=>{formCanal(o.club);$('#fl').value=l;$('#fn').value=o.nombre||'';$('#fs').value=s.join(', ');go()});
+    go();
   };
 }
+async function borrarFuente(tipo,item){
+  if(!confirmar('¿Sacar "'+(item.nombre||item.canal)+'"?'))return;
+  try{await editarFuentes(f=>{f[tipo]=f[tipo].filter(x=>JSON.stringify(x)!==JSON.stringify(item))},'Saco: '+(item.nombre||item.canal));toast('Sacado');render()}catch(e){toast(e.message)}
+}
+function confirmar(t){try{return window.confirm(t)}catch(e){return true}}
 
 // ====== RADIO ======
-function radiosDe(id){return [...(FUENTES?.radios||[]),...RADIOS_BASE,...S.radios].filter(r=>r.club===id||r.club==='todos')}
+function radiosDe(id){return [...(FUENTES?.radios||[]).map(r=>({...r,_repo:1})),...RADIOS_BASE,...S.radios].filter(r=>r.club===id||r.club==='todos')}
 async function vRadio(){
   const id=S.club;
   if(FUENTES===null&&DATA===null)await cargar();
   const rs=radiosDe(id),propias=rs.filter(r=>r.club===id),gen=rs.filter(r=>r.club==='todos');
-  const item=(r,i)=>`<div class="card col"><div class="ico">${r.tipo==='youtube'?'📺':r.tipo==='audio'?'📻':'🌐'}</div><div class="txt"><div class="tt">${esc(r.nombre)}</div><div class="small mut">${r.tipo==='youtube'?'Vivo de YouTube (relato/stream partidario)':r.tipo==='audio'?'Stream de audio · se puede retrasar para la tele':'Abre la web de la radio'}</div></div><button class="go" data-r="${i}">${r.tipo==='web'?'Abrir':'▶'}</button>${r.local?`<button class="btn sm" data-x="${i}">✕</button>`:''}</div>`;
+  const item=(r,i)=>`<div class="card col"><div class="ico">${r.tipo==='youtube'?'📺':r.tipo==='audio'?'📻':'🌐'}</div><div class="txt"><div class="tt">${esc(r.nombre)}</div><div class="small mut">${r.tipo==='youtube'?'Vivo de YouTube (relato/stream partidario)':r.tipo==='audio'?'Stream de audio · se puede retrasar para la tele':'Abre la web de la radio'}</div></div><button class="go" data-r="${i}">${r.tipo==='web'?'Abrir':'▶'}</button>${r.local||r._repo&&GH.t?`<button class="btn sm" data-x="${i}">✕</button>`:''}</div>`;
   const all=[...propias,...gen];
   $('#main').innerHTML=`
   <div class="small mut" style="margin-top:6px">Para escuchar mientras mirás. La radio suele ir <b>adelantada</b> a la tele o al streaming: con 📻 streams de audio podés retrasarla hasta que el gol se escuche cuando lo ves.</div>
@@ -408,7 +455,7 @@ async function vRadio(){
   ${gen.map(r=>item(r,all.indexOf(r))).join('')}
   <div class="row" style="margin-top:12px"><button class="btn pri" id="addR">＋ Agregar radio o relato</button></div>`;
   document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>tocar(all[+b.dataset.r]));
-  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const r=all[+b.dataset.x];S.radios=S.radios.filter(x=>x!==r&&!(x.nombre===r.nombre&&x.url===r.url&&x.canal===r.canal));save();render()});
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const r=all[+b.dataset.x];if(r._repo){const {_repo,...o}=r;return borrarFuente('radios',o)}S.radios=S.radios.filter(x=>x!==r&&!(x.nombre===r.nombre&&x.url===r.url&&x.canal===r.canal));save();render()});
   $('#addR').onclick=()=>formRadio(id);
 }
 function formRadio(id){
@@ -418,15 +465,22 @@ function formRadio(id){
   <label class="f">Tipo</label><select id="rt"><option value="audio">📻 Stream de audio (link .mp3 / .aac / /stream / :8000)</option><option value="youtube">📺 Vivo de un canal de YouTube</option><option value="web">🌐 Página web de la radio</option></select>
   <label class="f" id="rlL">Link</label><input type="text" id="rl" placeholder="https://…">
   <div class="small mut" id="rh"></div>
-  <div class="row" style="margin-top:12px"><button class="btn pri" id="rgo">Guardar en este celu</button></div>`);
-  const hint=()=>{const t=$('#rt').value;$('#rh').innerHTML=t==='audio'?'Tip: en la web de la radio, el link del stream suele estar en "escuchar en vivo" → abrí el reproductor en otra pestaña o buscá "stream" en radio-browser.info.':t==='youtube'?'Pegá el link del canal (con UC… es lo más seguro). Si tiene vivo en ese momento, suena acá. Si ponés un @usuario, el robot tiene que haberlo resuelto (agregalo también a fuentes.json).':'Se abre en otra pestaña.'};
+  <div class="sw"><span>Guardar en el repo (se ve en todos tus dispositivos)</span><input type="checkbox" id="rrepo" ${GH.t?'checked':''}></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="rgo">Guardar</button></div><div class="small mut" id="rmsg" style="margin-top:8px"></div>`);
+  const hint=()=>{const t=$('#rt').value;$('#rh').innerHTML=t==='audio'?'Tip: en la web de la radio, el link del stream suele estar en "escuchar en vivo" → abrí el reproductor en otra pestaña o buscá "stream" en radio-browser.info.':t==='youtube'?'Pegá el link del canal. Si tiene vivo en ese momento, suena acá. Con @usuario, guardalo en el repo así el robot averigua el ID del canal (tarda unos minutos).':'Se abre en otra pestaña.'};
   $('#rt').onchange=hint;hint();
-  $('#rgo').onclick=()=>{
-    const t=$('#rt').value,l=$('#rl').value.trim(),n=$('#rn').value.trim()||'Radio';
-    const r={club:$('#rc').value,nombre:n,tipo:t,local:true};
+  $('#rgo').onclick=async()=>{
+    const t=$('#rt').value,l=$('#rl').value.trim(),n=$('#rn').value.trim()||'Radio',repo=$('#rrepo').checked;
+    const r={club:$('#rc').value,nombre:n,tipo:t};
     if(t==='youtube'){const m=l.match(/(UC[\w-]{22})|(@[\w.\-]+)/);if(!m)return toast('Pegá el link del canal');r.canal=m[1]||m[2]}
     else{if(!/^https?:\/\//.test(l))return toast('El link tiene que empezar con http');r.url=l}
-    S.radios.push(r);save();closeSheet();render();toast('Guardada');
+    if(repo){
+      if(!GH.t)return ghSetup(()=>formRadio(r.club));
+      $('#rmsg').textContent='Guardando en el repo…';
+      try{await editarFuentes(f=>f.radios.push(r),'Radio: '+n);closeSheet();render();toast('Guardada en el repo ✓')}catch(e){$('#rmsg').textContent='✗ '+e.message}
+      return;
+    }
+    r.local=true;S.radios.push(r);save();closeSheet();render();toast('Guardada en este celu');
   };
 }
 // Reproductor con retraso (Web Audio DelayNode, hasta 170 s si el stream permite CORS)
