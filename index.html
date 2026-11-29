@@ -217,7 +217,11 @@ function mute(){return S.aj.silenciar.split(/[\s,]+/).filter(Boolean).map(w=>'-'
 function base(o={}){const a=['lang:es','-filter:retweets'];if(o.resp!==false&&S.aj.sinResp)a.push('-filter:replies');if(o.links!==false&&S.aj.sinLinks)a.push('-filter:links');a.push(mute());return a.join(' ')}
 function fromQ(list){return list.length?'('+list.map(h=>'from:'+h.replace(/^@/,'')).join(' OR ')+')':''}
 function trozos(list,n=18){const r=[];for(let i=0;i<list.length;i+=n)r.push(list.slice(i,i+n));return r}
-function xUrl(q,top){return 'https://x.com/search?q='+encodeURIComponent(q.replace(/\s+/g,' ').trim())+'&src=typed_query&f='+(top?'top':'live')}
+const ANDROID=/Android/i.test(navigator.userAgent);
+function xWeb(q,top){return 'https://x.com/search?q='+encodeURIComponent(q.replace(/\s+/g,' ').trim())+'&src=typed_query&f='+(top?'top':'live')}
+// En Android se abre directo en la app de X (sin pestaña intermedia que se cierre); con "atrás" volvés a Hinchvs
+function xUrl(q,top){const w=xWeb(q,top);if(!ANDROID||S.aj.abrir==='navegador')return w;return 'intent://'+w.slice(8)+'#Intent;scheme=https;package=com.twitter.android;S.browser_fallback_url='+encodeURIComponent(w)+';end'}
+function xAttrs(){return ANDROID&&S.aj.abrir!=='navegador'?'':'target="_blank" rel="noopener"'}
 function columnas(id){
   const c=cfg(id),L=S.aj.likes,cols=[];
   cols.push({ico:'🔥',t:'Tribuna en vivo',d:`Todo lo que dicen ahora (≥${L} like${L==1?'':'s'}, sin noticias)`,q:`${T(id)} ${EX(id)} ${base()} min_faves:${L}`});
@@ -229,7 +233,7 @@ function columnas(id){
   cols.push({ico:'📸',t:'Desde la cancha',d:'Fotos y videos de hinchas',q:`${T(id)} ${EX(id)} filter:media lang:es -filter:retweets ${mute()} min_faves:${Math.max(3,L)}`});
   return cols;
 }
-function colHTML(k){return `<div class="card col"><div class="ico">${k.ico}</div><div class="txt"><div class="tt">${esc(k.t)}</div><div class="small mut">${esc(k.d)}</div><div class="q">${esc(k.q.replace(/\s+/g,' '))}</div></div><a class="go" href="${xUrl(k.q,k.top)}" target="_blank" rel="noopener">Abrir</a></div>`}
+function colHTML(k){return `<div class="card col"><div class="ico">${k.ico}</div><div class="txt"><div class="tt">${esc(k.t)}</div><div class="small mut">${esc(k.d)}</div><div class="q">${esc(k.q.replace(/\s+/g,' '))}</div></div><a class="go xgo" href="${xUrl(k.q,k.top)}" ${xAttrs()}>Abrir</a></div>`}
 
 // ====== PINTAR ======
 function tema(){const c=club(S.club);const r=document.documentElement.style;let b=c.b;if(/^#(fff|ffffff)$/i.test(b))b=c.a;if(/^#(fff|ffffff)$/i.test(b))b='#444';r.setProperty('--b',b);$('#escTop').outerHTML=escudo(c).replace('class="esc"','class="esc" id="escTop"');$('#clubName').textContent=c.n}
@@ -243,7 +247,7 @@ function vTribuna(){
   const id=S.club,c=cfg(id);
   $('#main').innerHTML=`
   <div class="row" style="margin-top:6px">
-    <span class="small mut" style="flex:1">Toca <b>Abrir</b> y se abre X en "Más reciente". Deslizá abajo para refrescar en X.</span>
+    <span class="small mut" style="flex:1">Tocá <b>Abrir</b> y se abre la app de X en "Más reciente". Para volver: <b>atrás</b> (botón o gesto) y caés acá de nuevo.</span>
     <button class="btn sm" id="ajBtn">⚙ Filtros</button>
   </div>
   ${columnas(id).map(colHTML).join('')}
@@ -282,10 +286,11 @@ function ajustes(){
   <div class="small mut">0 = todo (mucho ruido y bots). 2-5 = lo que tiene algo de eco. En partido, bajalo.</div>
   <div class="sw"><span>Sacar respuestas (solo tuits sueltos)</span><input type="checkbox" id="sr" ${a.sinResp?'checked':''}></div>
   <div class="sw"><span>Sacar tuits con links (menos portales de noticias)</span><input type="checkbox" id="sl" ${a.sinLinks?'checked':''}></div>
+  <label class="f">Abrir los tuits en</label><select id="ab"><option value="app" ${a.abrir!=='navegador'?'selected':''}>App de X (con "atrás" volvés a Hinchvs)</option><option value="navegador" ${a.abrir==='navegador'?'selected':''}>Navegador (pestaña nueva)</option></select>
   <label class="f">Silenciar palabras (spam, apuestas…)</label><input type="text" id="sil" value="${esc(a.silenciar)}">
   <div class="row" style="margin-top:14px"><button class="btn pri" id="ok">Listo</button></div>`);
   $('#lk').oninput=e=>$('#lkV').textContent=e.target.value;
-  $('#ok').onclick=()=>{a.likes=+$('#lk').value;a.sinResp=$('#sr').checked;a.sinLinks=$('#sl').checked;a.silenciar=$('#sil').value;closeSheet();render()};
+  $('#ok').onclick=()=>{a.likes=+$('#lk').value;a.sinResp=$('#sr').checked;a.sinLinks=$('#sl').checked;a.silenciar=$('#sil').value;a.abrir=$('#ab').value;closeSheet();render()};
 }
 
 // ====== PROGRAMAS (YouTube transcripto) ======
@@ -559,6 +564,8 @@ function closeSheet(){$('#sheet').classList.remove('on')}
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 $('#clubbtn').onclick=elegirClub;
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
+let fueAX=0;document.addEventListener('click',e=>{if(e.target.closest('.xgo'))fueAX=Date.now()},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&fueAX&&Date.now()-fueAX>1500){fueAX=0;toast('De vuelta en Hinchvs 👋')}});
 render();
 </script>
 </body>
