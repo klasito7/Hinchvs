@@ -72,6 +72,26 @@
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=r1vH0gj8U2Q! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
+   "id": "zQaaUca9yJw",
+   "titulo": "Conferencia de Almirón post Barracas ",
+   "fecha": "2026-11-29T23:30:06+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=zQaaUca9yJw! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "r1vH0gj8U2Q",
+   "titulo": "¡Pasó Central!",
+   "fecha": "2026-11-29T23:27:44+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=r1vH0gj8U2Q! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
    "id": "zFjBwXTGM2E",
    "titulo": "BARAJAR Y DAR DE NUEVO",
    "fecha": "2026-11-29T19:11:05+00:00",
@@ -120,6 +140,46 @@
    "intentos": 3,
    "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=REOZ_--Ox2Y! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "wIsr5AaAPG8",
+   "titulo": "Central venció a Gimnasia de Mendoza y avanzó a cuartos de final.",
+   "fecha": "2026-11-23T00:21:20+00:00",
+   "canal": "canalla amuerte",
+   "club": "central",
+   "intentos": 1,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=wIsr5AaAPG8! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "02sJY66sVzE",
+   "titulo": "Consuman a la gente de Central, no consuman a los porteños o hinchas de otros equipos. ",
+   "fecha": "2026-11-09T18:52:14+00:00",
+   "canal": "canalla amuerte",
+   "club": "central",
+   "intentos": 1,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=02sJY66sVzE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "9RlN9iVk1yc",
+   "titulo": "Triunfo por 2 a 0 frente a Estudiantes de Rio Cuarto en el final de la temporada anual. ",
+   "fecha": "2026-11-08T01:15:55+00:00",
+   "canal": "canalla amuerte",
+   "club": "central",
+   "intentos": 1,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=9RlN9iVk1yc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "Q2AM3B-H1uY",
+   "titulo": "Triunfo clave en Junín por 2 a 1 frente a Sarmiento. ",
+   "fecha": "2026-10-31T19:10:43+00:00",
+   "canal": "canalla amuerte",
+   "club": "central",
+   "intentos": 1,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=Q2AM3B-H1uY! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   }
  ]
 }
