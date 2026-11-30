@@ -89,6 +89,10 @@ input[type=range]{width:100%;accent-color:var(--b)}
 pre.code{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;white-space:pre-wrap;word-break:break-all}
 .res{padding:10px 0;border-bottom:1px solid var(--line)}
 .res .s{font-size:13px;color:var(--mut)}
+.an h4{font-size:15px;margin:16px 0 6px;color:#fff}.an p{margin:0 0 10px}.an ul{margin:0 0 10px;padding-left:20px}.an li{margin:3px 0}
+.an .nuevo{background:rgba(62,207,142,.12);border-left:3px solid var(--ok);padding:8px 10px;border-radius:8px;margin-bottom:10px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:g .8s linear infinite;vertical-align:-3px}@keyframes g{to{transform:rotate(360deg)}}
+textarea{min-height:64px;resize:vertical}
 </style>
 </head>
 <body>
@@ -102,6 +106,7 @@ pre.code{background:var(--bg);border:1px solid var(--line);border-radius:10px;pa
     <button data-t="programas">📺 Programas</button>
     <button data-t="radio">📻 Radio</button>
     <button data-t="partido">⚽ Partido</button>
+    <button data-t="vivo">🧠 En vivo</button>
   </nav>
 </header>
 <main id="main"></main>
@@ -240,7 +245,7 @@ function tema(){const c=club(S.club);const r=document.documentElement.style;let 
 function render(){
   tema();
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({tribuna:vTribuna,programas:vProgramas,radio:vRadio,partido:vPartido})[S.tab]();
+  ({tribuna:vTribuna,programas:vProgramas,radio:vRadio,partido:vPartido,vivo:vVivo})[S.tab]();
   save();
 }
 function vTribuna(){
@@ -547,6 +552,113 @@ function vPartido(){
     document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>tocar(rs[+b.dataset.pr]));
   }else $('#main').innerHTML=h;
   $('#rv').onchange=e=>{S.rival=e.target.value||null;render()};
+}
+
+// ====== ANÁLISIS EN VIVO (IA con búsqueda web) ======
+const IAK='hinchvs-ia';
+function ia(){try{return Object.assign({motor:'gemini',key:'',modelo:''},JSON.parse(localStorage.getItem(IAK))||{})}catch(e){return {motor:'gemini',key:'',modelo:''}}}
+function setIa(o){try{localStorage.setItem(IAK,JSON.stringify(o))}catch(e){}}
+const MODELO_DEF={gemini:'gemini-flash-latest',claude:'claude-sonnet-5-5'};
+function iaSetup(){
+  const c=ia();
+  sheet(`<h3>🧠 Motor del análisis</h3>
+  <div class="small mut">La app le pide el análisis directo a la IA, que busca el partido en la web (minuto a minuto, relatos, estadísticas). La clave queda <b>solo en este celu</b>.</div>
+  <label class="f">Motor</label><select id="im"><option value="claude" ${c.motor==='claude'?'selected':''}>Claude (pago por uso, unos centavos de dólar por análisis)</option><option value="gemini" ${c.motor==='gemini'?'selected':''}>Gemini (tiene cuota gratis)</option></select>
+  <div class="small mut" id="ih" style="margin-top:6px"></div>
+  <label class="f">Clave (API key)</label><input type="text" id="ik" value="${esc(c.key)}" placeholder="pegala acá" autocomplete="off">
+  <label class="f">Modelo (dejalo vacío para el de siempre)</label><input type="text" id="imo" value="${esc(c.modelo)}" placeholder="">
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="iok">Guardar</button></div>`);
+  const h=()=>{const m=$('#im').value;$('#imo').placeholder=MODELO_DEF[m];$('#ih').innerHTML=m==='gemini'?'Sacá la clave gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>Google AI Studio</b></a> → "Create API key".':'Sacá la clave en <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener"><b>console.anthropic.com</b></a> (hay que cargar crédito; es aparte de tu suscripción de Claude).'};
+  $('#im').onchange=h;h();
+  $('#iok').onclick=()=>{setIa({motor:$('#im').value,key:$('#ik').value.trim(),modelo:$('#imo').value.trim()});closeSheet();render();toast('Guardado')};
+}
+function claveP(id,r){return hoy()+'|'+id+'|'+r}
+function ahoraAR(){return new Date().toLocaleString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function armarPrompt(me,riv,ctx,prev,notas){
+  return `Sos un analista táctico de fútbol argentino que escribe para un hincha de ${me.n}. Ahora es ${ahoraAR()} (hora de Argentina).
+Partido: ${me.n} vs ${riv.n}${ctx?' — '+ctx:''}.
+
+1) Buscá en la web información EN VIVO de este partido de HOY: minuto a minuto, relatos, estadísticas (posesión, remates, córners), formaciones, cambios y tarjetas (Promiedos, ESPN, TyC Sports, Olé, Infobae, cuentas oficiales de los clubes y de la Liga).
+2) Si el partido no se está jugando hoy o no encontrás datos en vivo, decilo en la primera línea y no inventes nada; contá cuándo se juega si lo encontrás.
+3) Nunca inventes jugadores, goles, tarjetas, cambios, atajadas ni estadísticas. Usá solo lo que digan las fuentes. Si algo no está confirmado, aclaralo. Los nombres de los DT y de los jugadores tienen que salir de las fuentes de hoy.
+
+Escribí en castellano rioplatense, concreto, sin relleno, con este formato (markdown simple):
+**Marcador:** … · **Minuto:** … (según la fuente más reciente)
+## Cómo está jugando ${me.n}
+## Cómo está jugando ${riv.n}
+## Momentos clave
+- (minuto) jugada
+## Cambios, tarjetas y lesiones
+## Lectura del partido
+Qué le conviene a cada uno, dónde se puede romper el partido y qué mirar en lo que queda. Mirada de hincha de ${me.n}, pero honesta.
+${prev?`\nEste es tu análisis anterior (de ${fmtFecha(prev.t)}). Actualizalo con lo nuevo y arrancá con una línea "🆕 Desde la última:" con lo que cambió:\n"""\n${prev.texto}\n"""`:''}${notas?`\nLo que está viendo el hincha en la tele (usalo como dato, pero chequealo con las fuentes): ${notas}`:''}`;
+}
+async function pedirIA(prompt){
+  const c=ia(),modelo=c.modelo||MODELO_DEF[c.motor];
+  if(c.motor==='gemini'){
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],tools:[{google_search:{}}]})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(r.status===429?'Se terminó la cuota gratis de Gemini por ahora. Probá en un rato.':(r.status===400||r.status===403)?'La clave de Gemini no sirve: '+(j.error?.message||r.status):'Gemini respondió '+r.status+': '+(j.error?.message||''));
+    const cand=j.candidates?.[0];const texto=(cand?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+    const fuentes=(cand?.groundingMetadata?.groundingChunks||[]).map(g=>g.web).filter(Boolean).map(w=>({t:w.title||w.uri,u:w.uri}));
+    if(!texto)throw new Error('Gemini no devolvió texto');
+    return {texto,fuentes,motor:'Gemini'};
+  }
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:modelo,max_tokens:2500,tools:[{type:'web_search_20250305',name:'web_search',max_uses:6}],messages:[{role:'user',content:prompt}]})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(r.status===401?'La clave de Claude no sirve':r.status===429?'Muchos pedidos seguidos, esperá un minuto':(j.error?.message||'Claude respondió '+r.status));
+  const bloques=(j.content||[]).filter(b=>b.type==='text');
+  const texto=bloques.map(b=>b.text).join('').trim();
+  const fu=new Map();bloques.forEach(b=>(b.citations||[]).forEach(c=>c.url&&fu.set(c.url,{t:c.title||c.url,u:c.url})));
+  if(!texto)throw new Error('Claude no devolvió texto');
+  return {texto,fuentes:[...fu.values()],motor:'Claude'};
+}
+function md(t){
+  const L=esc(t).split('\n');let h='',ul=false;
+  const inl=x=>x.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(\d+(?:,\s*\d+)*)\]/g,'');
+  for(let l of L){l=l.trim();
+    if(/^[-*•] /.test(l)){if(!ul){h+='<ul>';ul=true}h+='<li>'+inl(l.slice(2))+'</li>';continue}
+    if(ul){h+='</ul>';ul=false}
+    if(!l)continue;
+    if(/^#{1,4} /.test(l))h+='<h4>'+inl(l.replace(/^#+ /,''))+'</h4>';
+    else if(/^🆕/.test(l))h+='<div class="nuevo">'+inl(l)+'</div>';
+    else h+='<p>'+inl(l)+'</p>';
+  }
+  return h+(ul?'</ul>':'');
+}
+let IA_OCUPADO=false;
+function vVivo(){
+  const id=S.club,me=club(id),riv=S.rival&&S.rival!==id?club(S.rival):null,c=ia();
+  let h=`<div class="row" style="margin-top:6px"><span class="small mut" style="flex:1">Análisis táctico del partido en vivo. Se actualiza cuando tocás el botón.</span><button class="btn sm" id="iaB">⚙ Motor</button></div>
+  <label class="f">Rival</label><select id="rv2"><option value="">— Elegir —</option>${CLUBES.filter(x=>x.id!==id).map(x=>`<option value="${x.id}" ${riv&&riv.id===x.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select>`;
+  if(!riv){$('#main').innerHTML=h;wire();return}
+  const k=claveP(id,riv.id);S.analisis=S.analisis||{};const hist=S.analisis[k]||[];const ult=hist[0];
+  h+=`<div class="vs">${escudo(me,1)}<div class="n">${esc(me.n)}<br><span class="mut">vs</span><br>${esc(riv.n)}</div>${escudo(riv,1)}</div>
+  <label class="f">Competencia o contexto (opcional)</label><input type="text" id="ctx" value="${esc(S.ctx?.[k]||'')}" placeholder="Ej: cuartos de final del Clausura, en La Bombonera">
+  <label class="f">Lo que estás viendo vos (opcional)</label><textarea id="notas" placeholder="Ej: nos están llegando mucho por la izquierda, el 5 está amonestado…"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="go" style="flex:1;padding:13px">${IA_OCUPADO?'<span class="spin"></span> Analizando… (30-60 s)':ult?'🔄 Actualizar análisis':'🧠 Analizar el partido'}</button></div>
+  ${c.key?'':'<div class="card small">Para usarlo, primero tocá <b>⚙ Motor</b> y pegá una clave (Gemini es gratis, Claude es pago por uso).</div>'}
+  <div id="iaErr"></div>`;
+  if(ult)h+=`<div class="card an"><div class="small mut" style="margin-bottom:6px">🕒 ${fmtFecha(ult.t)} · ${new Date(ult.t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})} · ${esc(ult.motor||'')}</div>${md(ult.texto)}
+    ${ult.fuentes?.length?`<div class="small mut" style="margin-top:10px">Fuentes: ${ult.fuentes.slice(0,8).map(f=>`<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.t)}</a>`).join(' · ')}</div>`:''}</div>
+    ${hist.length>1?`<details class="card"><summary class="small" style="font-weight:700">Versiones anteriores (${hist.length-1})</summary>${hist.slice(1).map(v=>`<div class="an" style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><div class="small mut">🕒 ${new Date(v.t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}</div>${md(v.texto)}</div>`).join('')}</details>`:''}
+    <div class="row"><button class="btn sm" id="borrarA">Borrar análisis de este partido</button></div>`;
+  $('#main').innerHTML=h;wire();
+  $('#ctx').onchange=e=>{S.ctx=S.ctx||{};S.ctx[k]=e.target.value;save()};
+  $('#go').onclick=async()=>{
+    if(IA_OCUPADO)return;if(!ia().key)return iaSetup();
+    IA_OCUPADO=true;const notas=$('#notas').value.trim();vVivo();
+    try{
+      const r=await pedirIA(armarPrompt(me,riv,S.ctx?.[k]||$('#ctx')?.value||'',ult,notas));
+      S.analisis[k]=[{t:Date.now(),...r},...(S.analisis[k]||[])].slice(0,12);
+      // guardar solo los partidos de los últimos 3 días
+      for(const kk of Object.keys(S.analisis))if(kk.split('|')[0]<new Date(Date.now()-3*864e5).toISOString().slice(0,10))delete S.analisis[kk];
+      save();IA_OCUPADO=false;if(S.tab==='vivo')vVivo();toast('Análisis actualizado');
+    }catch(e){IA_OCUPADO=false;if(S.tab==='vivo'){vVivo();$('#iaErr').innerHTML=`<div class="card small" style="border-color:#ff5a5a">✗ ${esc(e.message)}</div>`}}
+  };
+  if($('#borrarA'))$('#borrarA').onclick=()=>{if(confirmar('¿Borrar el análisis de este partido?')){delete S.analisis[k];save();vVivo()}};
+  function wire(){$('#iaB').onclick=iaSetup;$('#rv2').onchange=e=>{S.rival=e.target.value||null;render()}}
 }
 
 // ====== SELECTOR DE CLUB ======
