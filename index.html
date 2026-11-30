@@ -386,10 +386,11 @@ const b64e=s=>{const by=new TextEncoder().encode(s);let x='';for(let i=0;i<by.le
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 async function gh(path,opt={}){
   const r=await fetch(`https://api.github.com/repos/${GH.repo.u}/${GH.repo.r}/${path}`,{...opt,headers:{Authorization:'Bearer '+GH.t,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
-  if(r.status===401)throw new Error('La clave de GitHub no sirve o venció');
-  if(r.status===403||r.status===404)throw new Error('La clave no tiene permiso de escritura en '+GH.repo.r);
-  if(!r.ok)throw new Error('GitHub respondió '+r.status);
-  return r.json();
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401)throw new Error('La clave de GitHub no sirve o venció. Creá una nueva con 🔑 Conectar GitHub.');
+  if(r.status===403||r.status===404)throw new Error('La clave puede leer pero no escribir en '+GH.repo.r+'. En GitHub → Settings → Developer settings → Fine-grained tokens → tu clave → Edit: Repository access "Only select repositories" con '+GH.repo.r+' y Permissions → Contents: "Read and write". Guardá con Update (no hace falta clave nueva).\n\nGitHub dijo: '+(j.message||r.status));
+  if(!r.ok)throw new Error('GitHub respondió '+r.status+': '+(j.message||''));
+  return j;
 }
 async function editarFuentes(cambio,msg){
   for(let i=0;i<2;i++){
@@ -437,7 +438,7 @@ function formCanal(id){
     const go=async()=>{
       $('#fmsg').textContent='Guardando en el repo…';$('#fgo').disabled=true;
       try{await editarFuentes(f=>{if(!f.canales.some(c=>c.club===o.club&&c.canal.toLowerCase()===o.canal.toLowerCase()))f.canales.push(o)},'Canal: '+(o.nombre||o.canal));closeSheet();render();toast('Agregado ✓ El robot arranca solo, los videos aparecen en unos minutos')}
-      catch(e){$('#fmsg').textContent='✗ '+e.message;$('#fgo').disabled=false}
+      catch(e){$('#fmsg').style.whiteSpace='pre-wrap';$('#fmsg').textContent='✗ '+e.message;$('#fgo').disabled=false}
     };
     if(!GH.t)return ghSetup(()=>{formCanal(o.club);$('#fl').value=l;$('#fn').value=o.nombre||'';$('#fs').value=s.join(', ');go()});
     go();
@@ -487,7 +488,7 @@ function formRadio(id){
     if(repo){
       if(!GH.t)return ghSetup(()=>formRadio(r.club));
       $('#rmsg').textContent='Guardando en el repo…';
-      try{await editarFuentes(f=>f.radios.push(r),'Radio: '+n);closeSheet();render();toast('Guardada en el repo ✓')}catch(e){$('#rmsg').textContent='✗ '+e.message}
+      try{await editarFuentes(f=>f.radios.push(r),'Radio: '+n);closeSheet();render();toast('Guardada en el repo ✓')}catch(e){$('#rmsg').style.whiteSpace='pre-wrap';$('#rmsg').textContent='✗ '+e.message}
       return;
     }
     r.local=true;S.radios.push(r);save();closeSheet();render();toast('Guardada en este celu');
