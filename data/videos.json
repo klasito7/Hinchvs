@@ -1,4 +1,65 @@
 {
- "actualizado": "2026-11-30T13:41:34.328551+00:00",
- "videos": []
+ "actualizado": "2026-11-30T16:30:01.049043+00:00",
+ "videos": [
+  {
+   "id": "QFHOnypcT30",
+   "titulo": "FIN DE CICLO",
+   "fecha": "2026-11-30T00:04:00+00:00",
+   "canal": "Yo Fortin",
+   "club": "velez",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=QFHOnypcT30! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+  },
+  {
+   "id": "zFjBwXTGM2E",
+   "titulo": "BARAJAR Y DAR DE NUEVO",
+   "fecha": "2026-11-29T19:11:05+00:00",
+   "canal": "Yo Fortin",
+   "club": "velez",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=zFjBwXTGM2E! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+  },
+  {
+   "id": "fBQaLp4vay4",
+   "titulo": "INDEPENDIENTE JUGÓ MEJOR QUE VÉLEZ Y MERECIÓ PASAR",
+   "fecha": "2026-11-29T15:03:25+00:00",
+   "canal": "Yo Fortin",
+   "club": "velez",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=fBQaLp4vay4! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+  },
+  {
+   "id": "cBzhbQX6PWM",
+   "titulo": "VÉLEZ LE REGALÓ LOS PENALES A INDEPENDIENTE",
+   "fecha": "2026-11-29T12:28:52+00:00",
+   "canal": "Yo Fortin",
+   "club": "velez",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=cBzhbQX6PWM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+  },
+  {
+   "id": "GbAI4Jvrzns",
+   "titulo": "VÉLEZ PERDIÓ POR PENALES ANTE INDEPENDIENTE Y QUEDÓ AFUERA DEL CAMPEONATO  / REACCIÓN DEL 1-1",
+   "fecha": "2026-11-29T02:23:10+00:00",
+   "canal": "Yo Fortin",
+   "club": "velez",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=GbAI4Jvrzns! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+  },
+  {
+   "id": "REOZ_--Ox2Y",
+   "titulo": "¿ USTEDES DE QUE LADO ESTÁN ?",
+   "fecha": "2026-11-26T22:22:04+00:00",
+   "canal": "Yo Fortin",
+   "club": "velez",
+   "intentos": 1,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=REOZ_--Ox2Y! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+  }
+ ]
 }

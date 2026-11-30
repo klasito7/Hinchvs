@@ -1,4 +1,14 @@
 {
- "corrida": "2026-11-30T13:41:34.328513+00:00",
- "canales": []
+ "corrida": "2026-11-30T16:29:39.973978+00:00",
+ "canales": [
+  {
+   "canal": "@yofortin_",
+   "club": "velez",
+   "id": "UCvrYZjNFY_pZzRkhW_kwGDg",
+   "ok": true,
+   "videos": 6,
+   "con_texto": 0,
+   "error": null
+  }
+ ]
 }
