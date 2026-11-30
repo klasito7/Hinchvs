@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T16:30:01.049043+00:00",
+ "actualizado": "2026-11-30T16:32:53.564404+00:00",
  "videos": [
   {
    "id": "QFHOnypcT30",
@@ -7,9 +7,9 @@
    "fecha": "2026-11-30T00:04:00+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=QFHOnypcT30! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=QFHOnypcT30! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "zFjBwXTGM2E",
@@ -17,9 +17,9 @@
    "fecha": "2026-11-29T19:11:05+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=zFjBwXTGM2E! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=zFjBwXTGM2E! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "fBQaLp4vay4",
@@ -27,9 +27,9 @@
    "fecha": "2026-11-29T15:03:25+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=fBQaLp4vay4! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=fBQaLp4vay4! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "cBzhbQX6PWM",
@@ -37,9 +37,9 @@
    "fecha": "2026-11-29T12:28:52+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=cBzhbQX6PWM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=cBzhbQX6PWM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "GbAI4Jvrzns",
@@ -47,9 +47,9 @@
    "fecha": "2026-11-29T02:23:10+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=GbAI4Jvrzns! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=GbAI4Jvrzns! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "REOZ_--Ox2Y",
@@ -57,9 +57,9 @@
    "fecha": "2026-11-26T22:22:04+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "sin_texto",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=REOZ_--Ox2Y! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=REOZ_--Ox2Y! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   }
  ]
 }
