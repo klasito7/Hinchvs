@@ -1,15 +1,75 @@
 {
- "actualizado": "2026-11-30T16:32:53.564404+00:00",
+ "actualizado": "2026-11-30T17:58:36.658258+00:00",
  "videos": [
+  {
+   "id": "QYU9JobSMy8",
+   "titulo": "Werner sí te salva",
+   "fecha": "2026-11-30T16:46:15+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=QYU9JobSMy8! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "AGFmFh2DkW4",
+   "titulo": "Clasificación sufrida",
+   "fecha": "2026-11-30T14:00:02+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=AGFmFh2DkW4! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "i0nh_dxFgac",
+   "titulo": "El festejo de los jugadores de Central",
+   "fecha": "2026-11-30T13:25:57+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=i0nh_dxFgac! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "FA0dauFub80",
+   "titulo": "Arranca como favorito, pero no puede relajarse",
+   "fecha": "2026-11-30T03:11:47+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=FA0dauFub80! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
   {
    "id": "QFHOnypcT30",
    "titulo": "FIN DE CICLO",
    "fecha": "2026-11-30T00:04:00+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 2,
+   "intentos": 3,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=QFHOnypcT30! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=QFHOnypcT30! This is most likely caused by:\n\nRequest to YouTube failed: 403 Clien | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "zQaaUca9yJw",
+   "titulo": "Conferencia de Almirón post Barracas ",
+   "fecha": "2026-11-29T23:30:06+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=zQaaUca9yJw! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "r1vH0gj8U2Q",
+   "titulo": "¡Pasó Central!",
+   "fecha": "2026-11-29T23:27:44+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=r1vH0gj8U2Q! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "zFjBwXTGM2E",
@@ -17,7 +77,7 @@
    "fecha": "2026-11-29T19:11:05+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 2,
+   "intentos": 3,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=zFjBwXTGM2E! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -27,7 +87,7 @@
    "fecha": "2026-11-29T15:03:25+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 2,
+   "intentos": 3,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=fBQaLp4vay4! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -37,7 +97,7 @@
    "fecha": "2026-11-29T12:28:52+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 2,
+   "intentos": 3,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=cBzhbQX6PWM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -47,7 +107,7 @@
    "fecha": "2026-11-29T02:23:10+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 2,
+   "intentos": 3,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=GbAI4Jvrzns! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -57,7 +117,7 @@
    "fecha": "2026-11-26T22:22:04+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 2,
+   "intentos": 3,
    "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=REOZ_--Ox2Y! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   }
