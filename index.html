@@ -323,7 +323,7 @@ async function vProgramas(){
       <img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="">
       <div style="flex:1;min-width:0"><div class="tt">${esc(v.titulo)}</div>
       <div class="small mut">${esc(v.canal)} · ${fmtFecha(v.fecha)}</div>
-      <div style="margin-top:4px">${v.estado==='ok'?`<span class="tag ok">TEXTO · ${Math.max(1,Math.round(v.palabras/170))} min de lectura</span>`:v.estado==='pendiente'?'<span class="tag no">texto en camino</span>':'<span class="tag no">sin texto</span>'}</div></div></div>`).join('')
+      <div style="margin-top:4px">${v.estado==='ok'||tieneLocal(v.id)?`<span class="tag ok">TEXTO${v.palabras?` · ${Math.max(1,Math.round(v.palabras/170))} min de lectura`:''}</span>`:'<span class="tag no">📝 tocá para pasar a texto</span>'}</div></div></div>`).join('')
     :`<div class="empty">${DATA?'Todavía no hay programas de este club.':'El robot todavía no corrió (o abriste la app fuera de GitHub Pages).'}<br><br>Agregá canales partidarios con el botón de abajo.</div>`}
   </div>
   <h2>📡 Canales de ${esc(club(id).n)} <span class="small mut">(${canales.length})</span></h2>
@@ -338,7 +338,7 @@ async function vProgramas(){
   $('#pqB').onclick=buscar;$('#pq').onkeydown=e=>e.key==='Enter'&&buscar();
 }
 const TXT={};
-async function texto(id){if(TXT[id])return TXT[id];try{const r=await fetch('data/textos/'+id+'.json');if(!r.ok)throw 0;return TXT[id]=await r.json()}catch(e){return null}}
+async function texto(id){if(TXT[id])return TXT[id];try{const l=localStorage.getItem('hinchvs-tx-'+id);if(l)return TXT[id]=JSON.parse(l)}catch(e){}try{const r=await fetch('data/textos/'+id+'.json');if(!r.ok)throw 0;return TXT[id]=await r.json()}catch(e){return null}}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 async function buscarTodos(q,vids){
   const box=$('#pres');if(!q){box.innerHTML='';return}
@@ -354,15 +354,57 @@ async function buscarTodos(q,vids){
 }
 function mmss(t){t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
 function marcar(html,q){if(!q)return html;const nq=norm(q);const n=norm(html);let out='',i=0,k;while((k=n.indexOf(nq,i))>=0){out+=html.slice(i,k)+'<mark>'+html.slice(k,k+nq.length)+'</mark>';i=k+nq.length}return out+html.slice(i)}
+function tieneLocal(id){try{return !!localStorage.getItem('hinchvs-tx-'+id)}catch(e){return false}}
+// Gemini mira el video de YouTube directamente (no lo bloquea YouTube) y lo pasa a texto por partes de 20 min
+async function transcribir(v){
+  const c=ia();if(!c.key||c.motor!=='gemini'&&!c.keyGemini){if(!c.key||c.motor!=='gemini'){toast('Poné tu clave de Gemini en 🧠 En vivo → ⚙ Motor');return}}
+  const key=c.motor==='gemini'?c.key:c.keyGemini;
+  const btn=$('#gTx'),prog=$('#gProg');btn.disabled=true;btn.innerHTML='<span class="spin"></span> Pasando a texto…';
+  const PARTE=1200,segs=[];let fin=false;
+  const modelos=[...new Set([(c.modelos||{}).rapido&&c.motor==='gemini'?c.modelos.rapido:'gemini-flash-latest','gemini-2.5-flash','gemini-flash-lite-latest'])];
+  try{
+    for(let i=0;i<8&&!fin;i++){
+      const a=i*PARTE,z=a+PARTE;prog.textContent=`Parte ${i+1} (${mmss(a)} a ${mmss(z)})…`;
+      const body={contents:[{parts:[{fileData:{fileUri:'https://www.youtube.com/watch?v='+v.id},videoMetadata:{startOffset:a+'s',endOffset:z+'s',fps:0.05}},{text:`Transcribí TEXTUAL, en español, todo lo que se habla en este fragmento del video (desde ${mmss(a)} hasta ${mmss(z)}). Una línea por frase o grupo corto de frases, con el tiempo ABSOLUTO desde el inicio del video, así:\n[12:34] texto\nSin resúmenes, sin comentarios, sin títulos. Si en este fragmento no se habla o el video ya terminó, respondé solo: FIN`}]}],generationConfig:{mediaResolution:'MEDIA_RESOLUTION_LOW',maxOutputTokens:32000,temperature:0.2}};
+      let txt=null,ult='';
+      for(const m of modelos){
+        const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
+        const j=await r.json().catch(()=>({}));
+        if(r.ok){txt=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');break}
+        ult=`${m}: ${r.status} ${(j.error?.message||'').slice(0,200)}`;
+        if(r.status===400&&i>0&&/offset|duration|exceed|beyond/i.test(j.error?.message||'')){fin=true;txt='FIN';break}
+        if(![429,404,503].includes(r.status))break;
+      }
+      if(txt===null)throw new Error(segs.length?`Se cortó en la parte ${i+1}: ${ult}`:ult);
+      const antes=segs.length;
+      for(const l of txt.split('\n')){const m=l.trim().match(/^\[?(\d{1,2}):(\d{2})(?::(\d{2}))?\]?\s*[-–:]?\s*(.+)$/);if(m){const t=m[3]!==undefined?(+m[1])*3600+(+m[2])*60+(+m[3]):(+m[1])*60+(+m[2]);if(m[4].trim()&&!/^FIN$/i.test(m[4].trim()))segs.push([t,m[4].trim()])}}
+      if(/^\s*FIN\s*$/i.test(txt)||segs.length===antes)fin=true;
+    }
+    if(!segs.length)throw new Error('Gemini no encontró habla en el video');
+    segs.sort((x,y)=>x[0]-y[0]);
+    const obj={id:v.id,segs,fuente:'gemini'};TXT[v.id]=obj;
+    try{localStorage.setItem('hinchvs-tx-'+v.id,JSON.stringify(obj))}catch(e){}
+    if(GH.t){prog.textContent='Guardando en el repo…';try{await guardarTexto(obj)}catch(e){toast('Quedó en este celu (no se pudo subir: '+e.message.slice(0,60)+')')}}
+    abrir(v);toast('Listo ✓');
+  }catch(e){btn.disabled=false;btn.textContent='📝 Reintentar';prog.textContent='✗ '+e.message}
+}
+async function guardarTexto(obj){
+  const path='contents/data/textos/'+obj.id+'.json';let sha;
+  try{sha=(await gh(path+'?ref=main')).sha}catch(e){}
+  await gh(path,{method:'PUT',body:JSON.stringify({message:'Texto (Gemini): '+obj.id,content:b64e(JSON.stringify(obj)),branch:'main',...(sha?{sha}:{})})});
+}
 let LC=null;
 async function abrir(v){
   LC=v;S.leidos[v.id]=1;save();
   $('#lector').classList.add('on');$('#lcTitle').textContent=v.titulo;$('#lcMeta').textContent=v.canal+' · '+fmtFecha(v.fecha);
   $('#lcYt').href='https://youtu.be/'+v.id;$('#lcQ').value='';$('#lcCount').textContent='';
   const b=$('#lcBody');b.style.fontSize=S.font+'px';
-  if(v.estado!=='ok'){b.innerHTML=`<div class="empty">${v.estado==='pendiente'?'YouTube todavía no generó los subtítulos (pasa en vivos y videos recién subidos). El robot vuelve a probar solo.':'Este video no tiene subtítulos disponibles o YouTube no se los dio al robot.'}<br><br><a class="btn pri" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">Ver en YouTube</a></div>`;return}
   b.innerHTML='<div class="empty">Cargando texto…</div>';
-  const tx=await texto(v.id);if(!tx){b.innerHTML='<div class="empty">No se pudo cargar el texto.</div>';return}
+  const tx=await texto(v.id);
+  if(!tx){b.innerHTML=`<div class="empty">YouTube no le da los subtítulos al robot de GitHub, así que este todavía no tiene texto.<br><br>
+    <button class="btn pri" id="gTx">📝 Pasar a texto con Gemini</button><div class="small" style="margin-top:8px">Usa tu clave de Gemini (⚙ Motor en 🧠 En vivo). Tarda 1 a 3 min según lo largo del programa.</div><div id="gProg" class="small" style="margin-top:10px;white-space:pre-wrap"></div><br>
+    <a class="btn" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">Ver en YouTube</a></div>`;
+    $('#gTx').onclick=()=>transcribir(v);return}
   const pars=[];let cur=null;
   for(const [t,s] of tx.segs){if(!cur||t-cur.t>45&&cur.w>40){cur={t,s:[],w:0};pars.push(cur)}cur.s.push(s);cur.w+=s.split(/\s+/).length}
   v._pars=pars;pintarLector('');

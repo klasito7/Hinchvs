@@ -159,9 +159,58 @@ def texto_ytdlp(vid):
         return segs
 
 
+def mmss(t):
+    t = int(t)
+    return f"{t//3600}:{t%3600//60:02d}:{t%60:02d}" if t >= 3600 else f"{t//60}:{t%60:02d}"
+
+
+def texto_gemini(vid):
+    """Gemini mira el video directo desde YouTube (no lo bloquean) y lo transcribe por partes de 20 min."""
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("sin GEMINI_API_KEY")
+    segs, parte = [], 1200
+    for i in range(8):
+        a, z = i * parte, (i + 1) * parte
+        body = {"contents": [{"parts": [
+            {"fileData": {"fileUri": f"https://www.youtube.com/watch?v={vid}"},
+             "videoMetadata": {"startOffset": f"{a}s", "endOffset": f"{z}s", "fps": 0.05}},
+            {"text": f"Transcribí TEXTUAL, en español, todo lo que se habla en este fragmento del video (desde {mmss(a)} hasta {mmss(z)}). "
+                     "Una línea por frase o grupo corto de frases, con el tiempo ABSOLUTO desde el inicio del video, así:\n[12:34] texto\n"
+                     "Sin resúmenes, sin comentarios, sin títulos. Si en este fragmento no se habla o el video ya terminó, respondé solo: FIN"}]}],
+            "generationConfig": {"mediaResolution": "MEDIA_RESOLUTION_LOW", "maxOutputTokens": 32000, "temperature": 0.2}}
+        txt = None
+        for m in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"):
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                              headers={"x-goog-api-key": key}, json=body, timeout=300)
+            if r.ok:
+                parts = (r.json().get("candidates") or [{}])[0].get("content", {}).get("parts", [])
+                txt = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+                break
+            if r.status_code == 400 and i > 0:
+                txt = "FIN"
+                break
+            if r.status_code not in (429, 404, 503):
+                raise RuntimeError(f"gemini {r.status_code}: {r.text[:150]}")
+        if txt is None:
+            raise RuntimeError("gemini sin cuota")
+        antes = len(segs)
+        for l in txt.splitlines():
+            mm = re.match(r"^\[?(\d{1,2}):(\d{2})(?::(\d{2}))?\]?\s*[-–:]?\s*(.+)$", l.strip())
+            if mm and mm.group(4).strip().upper() != "FIN":
+                t = int(mm.group(1)) * 3600 + int(mm.group(2)) * 60 + int(mm.group(3)) if mm.group(3) else int(mm.group(1)) * 60 + int(mm.group(2))
+                segs.append([t, mm.group(4).strip()])
+        if txt.strip().upper() == "FIN" or len(segs) == antes:
+            break
+        time.sleep(4)
+    if not segs:
+        raise RuntimeError("gemini no encontró habla")
+    return sorted(segs)
+
+
 def sacar_texto(vid):
     errores = []
-    for f in (texto_api, texto_ytdlp):
+    for f in (texto_api, texto_ytdlp, texto_gemini):
         try:
             segs = f(vid)
             if segs:
@@ -215,7 +264,11 @@ def main():
             if c.get("nombre"):
                 reg["canal"] = c["nombre"]
             ruta = os.path.join(TEXTOS, v["id"] + ".json")
-            necesita = not (p and p.get("estado") == "ok" and os.path.exists(ruta))
+            if os.path.exists(ruta) and (p or {}).get("estado") != "ok":
+                segs = leer(ruta, {}).get("segs", [])
+                if segs:
+                    reg.update(estado="ok", palabras=sum(len(x[1].split()) for x in segs), error=None)
+            necesita = not (reg.get("estado") == "ok" and os.path.exists(ruta))
             if necesita and (p or {}).get("intentos", 0) < MAX_INTENTOS:
                 segs, err = sacar_texto(v["id"])
                 if segs:

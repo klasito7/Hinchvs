@@ -21,6 +21,8 @@ jobs:
           python-version: "3.12"
       - run: pip install requests youtube-transcript-api yt-dlp
       - run: python scripts/robot.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Guardar
         run: |
           git config user.name "robot-hinchvs"
