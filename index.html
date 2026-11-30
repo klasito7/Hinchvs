@@ -385,7 +385,7 @@ const GH={get t(){try{return localStorage.getItem(GHK)||''}catch(e){return ''}},
 const b64e=s=>{const by=new TextEncoder().encode(s);let x='';for(let i=0;i<by.length;i+=0x8000)x+=String.fromCharCode(...by.subarray(i,i+0x8000));return btoa(x)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 async function gh(path,opt={}){
-  const r=await fetch(`https://api.github.com/repos/${GH.repo.u}/${GH.repo.r}/${path}`,{...opt,headers:{Authorization:'Bearer '+GH.t,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  const url=`https://api.github.com/repos/${GH.repo.u}/${GH.repo.r}/${path}`;const r=await fetch(opt.method?url:url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store',...opt,headers:{Authorization:'Bearer '+GH.t,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
   const j=await r.json().catch(()=>({}));
   if(r.status===401)throw new Error('La clave de GitHub no sirve o venció. Creá una nueva con 🔑 Conectar GitHub.');
   if(r.status===403||r.status===404)throw new Error('La clave puede leer pero no escribir en '+GH.repo.r+'. En GitHub → Settings → Developer settings → Fine-grained tokens → tu clave → Edit: Repository access "Only select repositories" con '+GH.repo.r+' y Permissions → Contents: "Read and write". Guardá con Update (no hace falta clave nueva).\n\nGitHub dijo: '+(j.message||r.status));
@@ -393,13 +393,13 @@ async function gh(path,opt={}){
   return j;
 }
 async function editarFuentes(cambio,msg){
-  for(let i=0;i<2;i++){
+  for(let i=0;i<4;i++){
     const f=await gh('contents/fuentes.json?ref=main');
     const obj=JSON.parse(b64d(f.content));obj.canales=obj.canales||[];obj.radios=obj.radios||[];
     cambio(obj);
     const txt='{\n "canales": [\n'+obj.canales.map(x=>'  '+JSON.stringify(x)).join(',\n')+'\n ],\n "radios": [\n'+obj.radios.map(x=>'  '+JSON.stringify(x)).join(',\n')+'\n ]\n}\n';
     try{await gh('contents/fuentes.json',{method:'PUT',body:JSON.stringify({message:msg,content:b64e(txt),sha:f.sha,branch:'main'})});FUENTES=obj;return}
-    catch(e){if(i)throw e}
+    catch(e){if(i>=3||!/409|does not match/.test(e.message))throw e;await new Promise(r=>setTimeout(r,800*(i+1)))}
   }
 }
 function ghSetup(volver){
