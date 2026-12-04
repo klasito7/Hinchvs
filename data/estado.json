@@ -1,5 +1,5 @@
 {
- "corrida": "2026-12-03T02:17:55.262797+00:00",
+ "corrida": "2026-12-04T00:16:10.865456+00:00",
  "canales": [
   {
    "canal": "@yofortin_",
@@ -25,6 +25,15 @@
    "id": "UCjKaq8kLYWGlUoF6zj1cAMA",
    "ok": true,
    "videos": 4,
+   "con_texto": 0,
+   "error": null
+  },
+  {
+   "canal": "@GallegoVeloso",
+   "club": "huracan",
+   "id": "UCNxkHdN7DK-sZce9LCcIJJA",
+   "ok": true,
+   "videos": 0,
    "con_texto": 0,
    "error": null
   }
