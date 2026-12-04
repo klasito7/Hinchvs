@@ -1,5 +1,5 @@
 {
- "corrida": "2026-12-04T08:27:23.244862+00:00",
+ "corrida": "2026-12-04T08:33:28.402326+00:00",
  "canales": [
   {
    "canal": "@yofortin_",
@@ -59,6 +59,15 @@
    "canal": "@sangreverde",
    "club": "aldosivi",
    "id": "UC8fd5H3RSAHhv2WbYe4fT4g",
+   "ok": true,
+   "videos": 1,
+   "con_texto": 0,
+   "error": null
+  },
+  {
+   "canal": "@lavozdealdosivi",
+   "club": "aldosivi",
+   "id": "UCEozF2FEQRSL-af9ZLgihWw",
    "ok": true,
    "videos": 1,
    "con_texto": 0,
