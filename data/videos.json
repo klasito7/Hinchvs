@@ -52,6 +52,16 @@
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=dQzt9z6UUS8! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
+   "id": "LPMXAnERCSM",
+   "titulo": "A 13 DÍAS DE LAS ELECCIONES, UN SUEÑO MONUMENTAL - Campanas del Infierno 30/11/2026",
+   "fecha": "2026-12-01T03:20:44+00:00",
+   "canal": "Campanas Del Infierno",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=LPMXAnERCSM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
    "id": "QYU9JobSMy8",
    "titulo": "Werner sí te salva",
    "fecha": "2026-11-30T16:46:15+00:00",
@@ -182,6 +192,16 @@
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=REOZ_--Ox2Y! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
+   "id": "ONcu3V6hh4U",
+   "titulo": "EN VIVO EL CIERRE DE LISTAS - Campanas del Infierno 23/11/2026",
+   "fecha": "2026-11-24T03:35:34+00:00",
+   "canal": "Campanas Del Infierno",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=ONcu3V6hh4U! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
    "id": "wIsr5AaAPG8",
    "titulo": "Central venció a Gimnasia de Mendoza y avanzó a cuartos de final.",
    "fecha": "2026-11-23T00:21:20+00:00",
@@ -190,6 +210,36 @@
    "intentos": 5,
    "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=wIsr5AaAPG8! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "riYswS8zmkk",
+   "titulo": "SEMANA DE DEFINICIONES EN INDEPENDIENTE - Campanas del Infierno 16/11/2026",
+   "fecha": "2026-11-17T15:16:54+00:00",
+   "canal": "Campanas Del Infierno",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=riYswS8zmkk! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "fLH38JWSM98",
+   "titulo": "‼️🔥 ENRIQUE SACCO y el DETRÁS de la FOTO JUNTO CON UNIDAD CAI. #independiente",
+   "fecha": "2026-11-11T20:14:09+00:00",
+   "canal": "Campanas Del Infierno",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=fLH38JWSM98! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "yH6uQ0MnSrM",
+   "titulo": "ENRIQUE SACCO EN VIVO - Campanas Del Infierno 09/11/2026",
+   "fecha": "2026-11-10T03:12:57+00:00",
+   "canal": "Campanas Del Infierno",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=yH6uQ0MnSrM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "02sJY66sVzE",
