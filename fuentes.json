@@ -6,7 +6,8 @@
   {"club":"huracan","canal":"@GallegoVeloso","solo_si":["Quemeros"]},
   {"club":"independiente","canal":"@campanasdelinfierno"},
   {"club":"independiente","canal":"@muycai","nombre":"Muy CAI"},
-  {"club":"aldosivi","canal":"@sangreverde","nombre":"Sangre Verde"}
+  {"club":"aldosivi","canal":"@sangreverde","nombre":"Sangre Verde"},
+  {"club":"aldosivi","canal":"@lavozdealdosivi","nombre":"La Voz de Aldosivi"}
  ],
  "radios": [
   {"club":"independiente","nombre":"Muy CAI","tipo":"youtube","canal":"@muycai"}
