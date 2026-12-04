@@ -19,7 +19,7 @@
    "club": "huracan",
    "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=pqPW9bYtmXs! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=pqPW9bYtmXs! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "mhRphoLYPcY",
@@ -69,7 +69,7 @@
    "club": "independiente",
    "intentos": 3,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=INasyZkwYcc! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=INasyZkwYcc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "USmxTYwtwck",
@@ -109,7 +109,7 @@
    "club": "independiente",
    "intentos": 3,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=HHgeB2GuU4c! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=HHgeB2GuU4c! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "7to4uxmFiK0",
