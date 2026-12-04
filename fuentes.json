@@ -3,7 +3,8 @@
   {"club":"velez","canal":"@yofortin_","nombre":"Yo Fortin"},
   {"club":"central","canal":"@eldiariodecentral"},
   {"club":"central","canal":"@canallaamuerteok"},
-  {"club":"huracan","canal":"@GallegoVeloso","solo_si":["Quemeros"]}
+  {"club":"huracan","canal":"@GallegoVeloso","solo_si":["Quemeros"]},
+  {"club":"independiente","canal":"@campanasdelinfierno"}
  ],
  "radios": [
 
