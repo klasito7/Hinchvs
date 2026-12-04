@@ -2,7 +2,8 @@
  "canales": [
   {"club":"velez","canal":"@yofortin_","nombre":"Yo Fortin"},
   {"club":"central","canal":"@eldiariodecentral"},
-  {"club":"central","canal":"@canallaamuerteok"}
+  {"club":"central","canal":"@canallaamuerteok"},
+  {"club":"huracan","canal":"@GallegoVeloso","solo_si":["Quemeros"]}
  ],
  "radios": [
 
