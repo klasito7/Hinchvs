@@ -16,7 +16,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 # Búsqueda de Google Noticias por club (nombre completo para no mezclar)
 GOOGLE = {
- "velez": '"Vélez Sarsfield" OR "Vélez" fútbol', "boca": '"Boca Juniors"', "river": '"River Plate"',
+ "velez": '"Vélez Sarsfield" OR "Vélez" (Liniers OR Fortín OR "Liga Profesional")', "boca": '"Boca Juniors"', "river": '"River Plate"',
  "racing": '"Racing Club"', "independiente": '"Independiente" Avellaneda OR "club Independiente"',
  "sanlorenzo": '"San Lorenzo" Almagro OR "San Lorenzo" fútbol', "huracan": '"Huracán" fútbol Parque Patricios OR "club Huracán"',
  "estudiantes": '"Estudiantes de La Plata"', "gimnasia": '"Gimnasia de La Plata" OR "Gimnasia y Esgrima La Plata"',
