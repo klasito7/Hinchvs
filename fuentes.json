@@ -9,6 +9,9 @@
   {"club":"aldosivi","canal":"@sangreverde","nombre":"Sangre Verde"},
   {"club":"aldosivi","canal":"@lavozdealdosivi","nombre":"La Voz de Aldosivi"}
  ],
+ "sitios": [
+
+ ],
  "radios": [
   {"club":"independiente","nombre":"Muy CAI","tipo":"youtube","canal":"@muycai"}
  ]

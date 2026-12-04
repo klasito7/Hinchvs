@@ -1,7 +1,7 @@
-name: Robot de programas
+name: Robot (videos y noticias)
 on:
   schedule:
-    - cron: "15 */3 * * *"   # cada 3 horas
+    - cron: "15 * * * *"   # cada hora (noticias); videos con reintentos limitados
   workflow_dispatch:
   push:
     paths: ["fuentes.json", "scripts/robot.py"]
@@ -20,6 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests youtube-transcript-api yt-dlp
+      - run: python scripts/noticias.py || true
       - run: python scripts/robot.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
