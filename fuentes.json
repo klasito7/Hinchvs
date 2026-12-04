@@ -8,6 +8,6 @@
   {"club":"independiente","canal":"@muycai","nombre":"Muy CAI"}
  ],
  "radios": [
-
+  {"club":"independiente","nombre":"Muy CAI","tipo":"youtube","canal":"@muycai"}
  ]
 }
