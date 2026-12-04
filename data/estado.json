@@ -1,5 +1,5 @@
 {
- "corrida": "2026-12-04T00:16:10.865456+00:00",
+ "corrida": "2026-12-04T00:18:51.870921+00:00",
  "canales": [
   {
    "canal": "@yofortin_",
@@ -34,6 +34,24 @@
    "id": "UCNxkHdN7DK-sZce9LCcIJJA",
    "ok": true,
    "videos": 0,
+   "con_texto": 0,
+   "error": null
+  },
+  {
+   "canal": "@campanasdelinfierno",
+   "club": "independiente",
+   "id": "UCXseIIG7PfeMnZ6JryqOhkg",
+   "ok": true,
+   "videos": 6,
+   "con_texto": 0,
+   "error": null
+  },
+  {
+   "canal": "@muycai",
+   "club": "independiente",
+   "id": "UCakYe1P-halMxM747KHAhZA",
+   "ok": true,
+   "videos": 6,
    "con_texto": 0,
    "error": null
   }
