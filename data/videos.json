@@ -1,15 +1,35 @@
 {
- "actualizado": "2026-12-06T17:13:13.850719+00:00",
+ "actualizado": "2026-12-06T23:27:05.860478+00:00",
  "videos": [
+  {
+   "id": "9u7v1e5J6nQ",
+   "titulo": "El equipo para enfrentar a Boca Juniors",
+   "fecha": "2026-12-06T22:41:48+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=9u7v1e5J6nQ! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "1EwVeHYtUvg",
+   "titulo": "EL VIDEO INEDITO DEL VÉLEZ CAMPEÓN DEL MUNDO",
+   "fecha": "2026-12-06T18:16:37+00:00",
+   "canal": "Yo Fortin",
+   "club": "velez",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=1EwVeHYtUvg! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
   {
    "id": "qvReaFpT7BY",
    "titulo": "Será a todo o nada",
    "fecha": "2026-12-06T16:52:42+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=qvReaFpT7BY! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=qvReaFpT7BY! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "r2Obd-L6fu0",
@@ -17,7 +37,7 @@
    "fecha": "2026-12-06T16:06:12+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=r2Obd-L6fu0! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -27,7 +47,7 @@
    "fecha": "2026-12-06T13:12:08+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=YrBZNYJVaxg! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -37,7 +57,7 @@
    "fecha": "2026-12-05T22:28:01+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=0UBP2AxggVw! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -47,7 +67,7 @@
    "fecha": "2026-12-05T13:14:54+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=A7533UjnvQ4! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -57,7 +77,7 @@
    "fecha": "2026-12-04T23:37:43+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=yO-9W0ShVGE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -67,7 +87,7 @@
    "fecha": "2026-12-04T22:51:19+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=xgt3z5Lgiks! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -77,7 +97,7 @@
    "fecha": "2026-12-04T18:25:41+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=KUkFZUC0blw! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -87,8 +107,8 @@
    "fecha": "2026-12-04T15:38:06+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=TIMEzbHyPbE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -97,8 +117,8 @@
    "fecha": "2026-12-04T15:37:16+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=EmI6-YEQMbI! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -107,8 +127,8 @@
    "fecha": "2026-12-04T15:35:33+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=J9eyJuDyI5A! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -117,8 +137,8 @@
    "fecha": "2026-12-04T15:34:44+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=J6pJpdzykuY! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -147,8 +167,8 @@
    "fecha": "2026-12-04T13:42:59+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=yGiF_prYbBo! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -157,8 +177,8 @@
    "fecha": "2026-12-04T12:52:08+00:00",
    "canal": "Gallego Veloso",
    "club": "huracan",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=TQENw0pfZHw! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -263,13 +283,13 @@
   },
   {
    "id": "HHgeB2GuU4c",
-   "titulo": "RIVER - INDEPENDIENTE   | 🔴 EN VIVO  - 🏆TORNEO CLAUSURA 2026",
+   "titulo": "RIVER - INDEPENDIENTE   | 🔴 EN VIVO  - 🏆SEMIFINAL TORNEO CLAUSURA 2026",
    "fecha": "2026-12-02T13:49:05+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 4,
-   "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=HHgeB2GuU4c! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "intentos": 5,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=HHgeB2GuU4c! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "7to4uxmFiK0",
