@@ -103,6 +103,7 @@ textarea{min-height:64px;resize:vertical}
   </div>
   <nav class="tabs" id="tabs">
     <button data-t="muro" class="on">🏟️ Muro</button>
+    <button data-t="twitter">🐦 Twitter</button>
     <button data-t="radio">📻 Radio</button>
     <button data-t="partido">⚽ Partido</button>
     <button data-t="vivo">🧠 En vivo</button>
@@ -246,8 +247,16 @@ function render(){
   tema();
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
   if(S.tab==='tribuna'||S.tab==='programas'||!S.tab)S.tab='muro';
-  ({muro:vMuro,radio:vRadio,partido:vPartido,vivo:vVivo})[S.tab]();
+  ({muro:vMuro,twitter:()=>vTribuna(),radio:vRadio,partido:vPartido,vivo:vVivo})[S.tab]();
   save();
+}
+function cuentasDe(txt){
+  const out=[],NO=/^(https?|www|x|com|twitter|status|i|home|search|hashtag|intent|share|mobile)$/i;
+  txt=(txt||'').replace(/https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/@?([A-Za-z0-9_]{1,15})[^\s,]*/gi,(m,u)=>{out.push(u);return ' '});
+  const ats=txt.match(/@([A-Za-z0-9_]{1,15})/g);
+  if(ats)ats.forEach(a=>out.push(a.slice(1)));
+  else txt.split(/[\s,;]+/).forEach(w=>{if(/^[A-Za-z0-9_]{1,15}$/.test(w))out.push(w)});
+  return [...new Set(out.filter(u=>!NO.test(u)))];
 }
 function vTribuna(el){
   const id=S.club,c=cfg(id);
@@ -260,13 +269,13 @@ function vTribuna(el){
   <h2>📣 Mis hinchas <span class="small mut">(${c.cuentas.length})</span></h2>
   <div class="card">
     <div class="small mut">Cuentas de hinchas que valen la pena. Pegá varias juntas (@uno @dos, o copiadas de una lista de X).</div>
-    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="addAcc" placeholder="@cuenta @otra…"><button class="btn pri" id="addAccB">＋</button></div>
-    <div class="chips" style="margin-top:10px">${c.cuentas.map(h=>`<button class="chip" data-del="cuentas" data-h="${esc(h)}">@${esc(h)}<x>✕</x></button>`).join('')||'<span class="small mut">Todavía ninguna.</span>'}</div>
+    <textarea id="addAcc" placeholder="@cuenta @otra, o pegá links de perfiles (x.com/usuario), uno o muchos" style="margin-top:8px;min-height:70px"></textarea><div class="row" style="margin-top:6px"><button class="btn pri" id="addAccB">＋ Agregar</button></div>
+    <div class="chips" style="margin-top:10px">${c.cuentas.map(h=>`<span class="chip" style="display:inline-flex;gap:6px;align-items:center"><a class="xgo" href="${perfilUrl(h)}" ${xAttrs()} style="text-decoration:none">@${esc(h)}</a><button data-del="cuentas" data-h="${esc(h)}" style="opacity:.6">✕</button></span>`).join('')||'<span class="small mut">Todavía ninguna.</span>'}</div>
   </div>
   <h2>🎙️ Periodistas partidarios <span class="small mut">(${c.periodistas.length})</span></h2>
   <div class="card">
-    <div class="row" style="flex-wrap:nowrap"><input type="text" id="addPer" placeholder="@periodista…"><button class="btn pri" id="addPerB">＋</button></div>
-    <div class="chips" style="margin-top:10px">${c.periodistas.map(h=>`<button class="chip" data-del="periodistas" data-h="${esc(h)}">@${esc(h)}<x>✕</x></button>`).join('')||'<span class="small mut">Todavía ninguno.</span>'}</div>
+    <textarea id="addPer" placeholder="@periodista, o links de perfiles" style="min-height:60px"></textarea><div class="row" style="margin-top:6px"><button class="btn pri" id="addPerB">＋ Agregar</button></div>
+    <div class="chips" style="margin-top:10px">${c.periodistas.map(h=>`<span class="chip" style="display:inline-flex;gap:6px;align-items:center"><a class="xgo" href="${perfilUrl(h)}" ${xAttrs()} style="text-decoration:none">@${esc(h)}</a><button data-del="periodistas" data-h="${esc(h)}" style="opacity:.6">✕</button></span>`).join('')||'<span class="small mut">Todavía ninguno.</span>'}</div>
   </div>
   <h2>🔤 Cómo le dicen al club</h2>
   <div class="card">
@@ -275,9 +284,9 @@ function vTribuna(el){
     <label class="f">Excluir</label><input type="text" id="kwEx" value="${esc(c.ex.join(', '))}">
     <div class="row" style="margin-top:10px"><button class="btn pri" id="kwSave">Guardar</button><button class="btn" id="kwReset">Volver a las de fábrica</button></div>
   </div>`;
-  const add=(inp,k)=>{const v=$(inp).value.match(/@?[A-Za-z0-9_]{1,15}/g);if(!v)return;const cur=cfg(id)[k];const nv=[...new Set([...cur,...v.map(x=>x.replace('@',''))])];setCfg(id,k,nv);toast(`${nv.length-cur.length} agregada(s)`);render()};
+  const add=(inp,k)=>{const v=cuentasDe($(inp).value);if(!v.length)return toast('No encontré cuentas. Pegá @usuario o el link del perfil');const cur=cfg(id)[k];const nv=[...new Set([...cur,...v])];setCfg(id,k,nv);toast(`${nv.length-cur.length} agregada(s)`);render()};
   $('#addAccB').onclick=()=>add('#addAcc','cuentas');$('#addPerB').onclick=()=>add('#addPer','periodistas');
-  $('#addAcc').onkeydown=e=>e.key==='Enter'&&add('#addAcc','cuentas');$('#addPer').onkeydown=e=>e.key==='Enter'&&add('#addPer','periodistas');
+  $('#addAcc').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();add('#addAcc','cuentas')}};$('#addPer').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();add('#addPer','periodistas')}};
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const k=b.dataset.del;setCfg(id,k,cfg(id)[k].filter(h=>h!==b.dataset.h));render()});
   const sp=v=>v.split(',').map(s=>s.trim()).filter(Boolean);
   $('#kwSave').onclick=()=>{const q=sp($('#kwQ').value);if(!q.length)return toast('Poné al menos una palabra');setCfg(id,'q',q);setCfg(id,'ex',sp($('#kwEx').value));toast('Guardado');render()};
@@ -316,7 +325,8 @@ async function vMuro(){
   if(DATA===null&&NOTI===null)await cargar();
   const vids=(DATA?.videos||[]).filter(v=>v.club===id||v.club==='todos').map(v=>({k:'v',f:v.fecha,v}));
   const notis=((NOTI?.clubes||{})[id]||[]).map(n=>({k:'n',f:n.fecha,n}));
-  const chips=[['todo','Todo'],['twitter','🐦 Twitter'],['youtube',`📺 YouTube${vids.length?' '+vids.length:''}`],['noticias',`📰 Noticias${notis.length?' '+notis.length:''}`]];
+  if(F==='twitter'){S.filtro='todo';S.tab='twitter';return render()}
+  const chips=[['todo','Todo'],['youtube',`📺 YouTube${vids.length?' '+vids.length:''}`],['noticias',`📰 Noticias${notis.length?' '+notis.length:''}`]];
   let h=`<div class="row" style="margin-top:6px;flex-wrap:nowrap"><input type="search" id="mq" placeholder="Buscar en videos y noticias…" value="${esc(S.mq||'')}"><button class="btn sm" id="fuentesB">⚙ Fuentes</button></div>
   <div class="chips" style="margin-top:10px;flex-wrap:nowrap;overflow-x:auto">${chips.map(([k,n])=>`<button class="chip${F===k?' on':''}" data-f="${k}" style="flex:none">${n}</button>`).join('')}</div>`;
   if(F==='twitter'){$('#main').innerHTML=h+'<div id="mc"></div>';vTribuna($('#mc'));wireMuro();return}
@@ -324,7 +334,7 @@ async function vMuro(){
     const cols=columnas(id);
     h+=`<div class="card" style="padding:12px 12px 8px"><div class="row" style="margin-bottom:8px"><b style="flex:1">🐦 Qué dicen en Twitter</b><button class="btn sm" data-f="twitter">Ver todo</button></div>
     <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">${cols.map(k=>`<a class="chip xgo" style="flex:none;text-decoration:none" href="${xUrl(k.q,k.top)}" ${xAttrs()}>${k.ico} ${esc(k.t)}</a>`).join('')}</div>
-    ${c.cuentas.length+c.periodistas.length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px">${[...c.periodistas,...c.cuentas].map(a=>`<a class="chip xgo" style="flex:none;text-decoration:none;font-size:12px" href="${perfilUrl(a)}" ${xAttrs()}>@${esc(a)}</a>`).join('')}</div>`:'<div class="small mut" style="margin-top:6px">Sumá cuentas de hinchas y periodistas en "Ver todo".</div>'}</div>`;
+    ${c.cuentas.length+c.periodistas.length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px">${[...c.periodistas,...c.cuentas].map(a=>`<a class="chip xgo" style="flex:none;text-decoration:none;font-size:12px" href="${perfilUrl(a)}" ${xAttrs()}>@${esc(a)}</a>`).join('')}</div>`:'<div class="small mut" style="margin-top:6px">Sumá cuentas de hinchas y periodistas en la pestaña 🐦 Twitter.</div>'}</div>`;
   }
   const q=norm(S.mq||'');
   let items=(F==='youtube'?vids:F==='noticias'?notis:[...vids,...notis]).sort((a,b)=>(b.f||'').localeCompare(a.f||''));
@@ -347,7 +357,7 @@ async function vMuro(){
   if($('#mqTx'))$('#mqTx').onclick=()=>buscarTodos(S.mq,vids.map(x=>x.v));
 }
 function wireMuro(){
-  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.filtro=b.dataset.f;save();vMuro();scrollTo(0,0)});
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{if(b.dataset.f==='twitter'){S.tab='twitter';save();render();scrollTo(0,0);return}S.filtro=b.dataset.f;save();vMuro();scrollTo(0,0)});
   $('#fuentesB').onclick=()=>fuentes(S.club);
   let t;$('#mq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{S.mq=e.target.value;const pos=e.target.selectionStart;vMuro().then(()=>{const m=$('#mq');m.focus();m.setSelectionRange(pos,pos)})},400)};
 }
@@ -362,11 +372,11 @@ function fuentes(id){
   ${sit.map((c,i)=>`<div class="row small" style="padding:4px 0;flex-wrap:nowrap"><div style="flex:1;min-width:0"><b>${esc(c.nombre||dominio(c.url))}</b> <span class="mut">${esc(dominio(c.url))}${c.solo_si?' · solo si dice: '+esc(c.solo_si.join(', ')):''}</span></div>${GH.t?`<button class="btn sm" data-ds="${i}">✕</button>`:''}</div>`).join('')||'<div class="small mut">Ninguno.</div>'}
   <button class="btn pri sm" id="fAddS" style="margin-top:6px">＋ Sitio</button>
   <h2>🐦 Twitter</h2>
-  <div class="small mut">Cuentas de hinchas, periodistas y palabras que se buscan: en el filtro "🐦 Twitter" del muro.</div>
+  <div class="small mut">Cuentas de hinchas, periodistas y palabras que se buscan: en la pestaña 🐦 Twitter.</div>
   <div class="row" style="margin-top:8px"><button class="btn sm" id="fTw">Ir a Twitter</button><button class="btn sm" id="fAj">Filtros de Twitter</button></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="ghB">${GH.t?'🔑 GitHub conectado':'🔑 Conectar GitHub'}</button></div>`);
   $('#fAddC').onclick=()=>formCanal(id);$('#fAddS').onclick=()=>formSitio(id);
-  $('#fTw').onclick=()=>{closeSheet();S.filtro='twitter';S.tab='muro';render()};$('#fAj').onclick=ajustes;$('#ghB').onclick=()=>ghSetup(()=>fuentes(id));
+  $('#fTw').onclick=()=>{closeSheet();S.tab='twitter';render()};$('#fAj').onclick=ajustes;$('#ghB').onclick=()=>ghSetup(()=>fuentes(id));
   document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=async()=>{await borrarFuente('canales',can[+b.dataset.dc]);fuentes(id)});
   document.querySelectorAll('[data-ds]').forEach(b=>b.onclick=async()=>{await borrarFuente('sitios',sit[+b.dataset.ds]);fuentes(id)});
 }
@@ -416,7 +426,7 @@ async function vProgramas(){
   $('#addCanal').onclick=()=>formCanal(id);$('#ghB').onclick=()=>ghSetup();
   document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>borrarFuente('canales',canales[+b.dataset.dc]));
   const buscar=()=>buscarTodos($('#pq').value.trim(),vids);
-  $('#pqB').onclick=buscar;$('#pq').onkeydown=e=>e.key==='Enter'&&buscar();
+  $('#pqB').onclick=buscar;$('#pq').onkeydown=e=>{if(e.key==='Enter')buscar()};
 }
 const TXT={};
 async function texto(id){if(TXT[id])return TXT[id];try{const l=localStorage.getItem('hinchvs-tx-'+id);if(l)return TXT[id]=JSON.parse(l)}catch(e){}try{const r=await fetch('data/textos/'+id+'.json');if(!r.ok)throw 0;return TXT[id]=await r.json()}catch(e){return null}}
@@ -854,7 +864,7 @@ function vVivo(){
         if(S.tab==='vivo')vVivo();hablar(r.texto);
       }catch(e){ch.pop();err(e)}
     };
-    $('#env').onclick=()=>enviar($('#msg').value);$('#msg').onkeydown=e=>e.key==='Enter'&&enviar(e.target.value);
+    $('#env').onclick=()=>enviar($('#msg').value);$('#msg').onkeydown=e=>{if(e.key==='Enter')enviar(e.target.value)};
     $('#voz').onchange=e=>{S.voz=e.target.checked;save();if(!S.voz)speechSynthesis?.cancel()};
     document.querySelectorAll('[data-oir]').forEach(b=>b.onclick=()=>{const v=S.voz;S.voz=true;hablar(b.dataset.oir);S.voz=v});
     $('#borrarC').onclick=()=>{delete S.charlas[k];save();vVivo()};
