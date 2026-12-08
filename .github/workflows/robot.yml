@@ -4,7 +4,7 @@ on:
     - cron: "15 * * * *"   # cada hora (noticias); videos con reintentos limitados
   workflow_dispatch:
   push:
-    paths: ["fuentes.json", "scripts/robot.py"]
+    paths: ["fuentes.json", "clubes.json", "scripts/robot.py", "scripts/noticias.py"]
 permissions:
   contents: write
 concurrency:

@@ -16,7 +16,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 # Búsqueda de Google Noticias por club (nombre completo para no mezclar)
 GOOGLE = {
- "velez": '"Vélez Sarsfield" OR "Vélez" (Liniers OR Fortín OR "Liga Profesional")', "boca": '"Boca Juniors"', "river": '"River Plate"',
+ "velez": '("Vélez Sarsfield" OR "Vélez" (Liniers OR Fortín OR "Liga Profesional")) -Nazarena', "boca": '"Boca Juniors"', "river": '"River Plate"',
  "racing": '"Racing Club"', "independiente": '"Independiente" Avellaneda OR "club Independiente"',
  "sanlorenzo": '"San Lorenzo" Almagro OR "San Lorenzo" fútbol', "huracan": '"Huracán" fútbol Parque Patricios OR "club Huracán"',
  "estudiantes": '"Estudiantes de La Plata"', "gimnasia": '"Gimnasia de La Plata" OR "Gimnasia y Esgrima La Plata"',
@@ -29,6 +29,33 @@ GOOGLE = {
  "ccordoba": '"Central Córdoba" Santiago del Estero', "indriv": '"Independiente Rivadavia"',
  "gimmza": '"Gimnasia de Mendoza" OR "Gimnasia y Esgrima de Mendoza"', "estrc": '"Estudiantes de Río Cuarto"',
 }
+
+
+# Palabras que, si aparecen en el título, la nota NO es de ese club
+EXCLUIR_LPF = {
+ "velez": ["Nazarena", "recital", "concierto", "Don Omar", "gira", "show en"], "independiente": ["Rivadavia", "Chivilcoy", "del Valle", "Medellín", "Santa Fe (Colombia)"],
+ "racing": ["Racing de Córdoba", "Montevideo", "Racing (Córdoba)"], "gimnasia": ["Jujuy", "Mendoza", "Chivilcoy", "Concepción del Uruguay"],
+ "estudiantes": ["Caseros", "Río Cuarto", "Mérida"], "talleres": ["Remedios de Escalada", "Escalada"],
+ "belgrano": ["Zárate", "Sportivo Belgrano", "Villa Ramallo", "Defensores de Belgrano"], "huracan": ["Las Heras", "Tres Arroyos"],
+ "sanlorenzo": ["de Alem"], "central": ["Central Córdoba", "Central Norte", "Central Ballester"], "union": ["Sunchales", "Mar del Plata"],
+ "boca": ["Boca Unidos"], "tigre": ["Tigres", "Monterrey"],
+}
+
+
+def cargar_clubes(fuentes):
+    """LPF (GOOGLE) + clubes.json (ascenso) + clubes que agregó el usuario en fuentes.json."""
+    q, x = dict(GOOGLE), {k: list(v) for k, v in EXCLUIR_LPF.items()}
+    try:
+        for c in json.load(open(os.path.join(RAIZ, "clubes.json"), encoding="utf-8"))["clubes"]:
+            q[c["id"]] = c["g"]
+            x[c["id"]] = c.get("x", [])
+    except Exception as e:
+        print("sin clubes.json:", e)
+    for c in fuentes.get("clubes", []):
+        if c.get("id") and c.get("g"):
+            q[c["id"]] = c["g"]
+            x[c["id"]] = c.get("x", [])
+    return q, x
 
 
 def fecha_iso(s):
@@ -132,13 +159,18 @@ def main():
         pass
     limite = datetime.now(timezone.utc) - timedelta(days=DIAS)
     clubes, estado = {}, []
-    for club, q in GOOGLE.items():
+    consultas, excluir = cargar_clubes(fuentes)
+    for club, q in consultas.items():
         try:
-            clubes.setdefault(club, []).extend(google(club, q))
+            notas = google(club, q)
+            malas = [w.lower() for w in excluir.get(club, [])]
+            if malas:
+                notas = [n for n in notas if not any(w in n["t"].lower() for w in malas)]
+            clubes.setdefault(club, []).extend(notas)
             estado.append((club, "google", "ok"))
         except Exception as e:
             estado.append((club, "google", str(e)[:80]))
-        time.sleep(0.7)
+        time.sleep(0.4)
     for s in fuentes.get("sitios", []):
         try:
             notas = sitio(s)
@@ -157,7 +189,12 @@ def main():
     for club in set(clubes) | set(previo):
         vistos, lista = set(), []
         viejos = {n["u"]: n for n in previo.get(club, [])}
+        malas = [w.lower() for w in excluir.get(club, [])]
         for n in clubes.get(club, []) + previo.get(club, []):
+            if any(w in n["t"].lower() for w in malas):
+                continue
+            if re.search(r"[\u3040-\u30ff\u4e00-\u9fff\u0400-\u04ff\u0600-\u06ff]", (n.get("fuente") or "") + n["t"]):
+                continue  # medios en chino, ruso, árabe, etc.
             clave = re.sub(r"\W+", "", n["t"].lower())[:70]
             if n["u"] in vistos or clave in vistos:
                 continue

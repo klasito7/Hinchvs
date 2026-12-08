@@ -157,7 +157,7 @@ textarea{min-height:64px;resize:vertical}
 <script>
 // ====== CLUBES LPF 2026 ======
 // q: palabras que usan los hinchas (se buscan con OR). ex: palabras a excluir para no mezclar clubes.
-const CLUBES = [
+let CLUBES = [
  {id:'velez',n:'Vélez Sarsfield',c:'VEL',a:'#ffffff',b:'#1d3f8f',q:['Vélez','Velez','Fortín','Fortin','#Velez'],ex:['Nazarena']},
  {id:'boca',n:'Boca Juniors',c:'BOC',a:'#0b3d91',b:'#f2b705',q:['Boca Juniors','Xeneize','Bostero','Boquita','#Boca','"de Boca"'],ex:[]},
  {id:'river',n:'River Plate',c:'RIV',a:'#ffffff',b:'#e30613',q:['River Plate','Millonario','Gallina','"de River"','#River','Monumental'],ex:[]},
@@ -240,7 +240,8 @@ function columnas(id){
 function colHTML(k){return `<div class="card col"><div class="ico">${k.ico}</div><div class="txt"><div class="tt">${esc(k.t)}</div><div class="small mut">${esc(k.d)}</div><div class="q">${esc(k.q.replace(/\s+/g,' '))}</div></div><a class="go xgo" href="${xUrl(k.q,k.top)}" ${xAttrs()}>Abrir</a></div>`}
 
 // ====== PINTAR ======
-function tema(){const c=club(S.club);const r=document.documentElement.style;let b=c.b;if(/^#(fff|ffffff)$/i.test(b))b=c.a;if(/^#(fff|ffffff)$/i.test(b))b='#444';r.setProperty('--b',b);$('#escTop').outerHTML=escudo(c).replace('class="esc"','class="esc" id="escTop"');$('#clubName').textContent=c.n}
+function lum(h){const m=(h||'').replace('#','').match(/../g);if(!m)return .5;const [r,g,b]=m.map(x=>parseInt(x,16)/255);return .2126*r+.7152*g+.0722*b}
+function tema(){const c=club(S.club);const r=document.documentElement.style;const ok=x=>{const l=lum(x);return l>.08&&l<.85};let b=ok(c.b)?c.b:ok(c.a)?c.a:'#3a5bd9';r.setProperty('--b',b);$('#escTop').outerHTML=escudo(c).replace('class="esc"','class="esc" id="escTop"');$('#clubName').textContent=c.n}
 function render(){
   tema();
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
@@ -655,7 +656,7 @@ function vPartido(){
   const id=S.club,me=club(id);
   const riv=S.rival&&S.rival!==id?club(S.rival):null;
   let h=`<div class="small mut" style="margin-top:6px">Elegí contra quién juegan y tenés las dos tribunas y la radio a mano.</div>
-  <label class="f">Rival</label><select id="rv"><option value="">— Elegir —</option>${CLUBES.filter(c=>c.id!==id).map(c=>`<option value="${c.id}" ${riv&&riv.id===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</select>`;
+  <label class="f">Rival</label><select id="rv"><option value="">— Elegir —</option>${opcionesRival(id,riv)}</select>`;
   if(riv){
     const d=hoy(),L=Math.max(0,S.aj.likes-1);
     const mine=cfg(id);
@@ -671,7 +672,8 @@ function vPartido(){
     ${cols.map(colHTML).join('')}
     <h2>📻 Escuchar</h2>
     ${rs.length?rs.map((r,i)=>`<div class="card col"><div class="ico">${r.tipo==='youtube'?'📺':'📻'}</div><div class="txt tt">${esc(r.nombre)}</div><button class="go" data-pr="${i}">▶</button></div>`).join(''):`<div class="card small mut">No cargaste radios de ${esc(me.n)} todavía (pestaña 📻 Radio).</div>`}`;
-    $('#main').innerHTML=h;
+    h+=`<h2>👥 Jugadores</h2>`+jugadoresHTML(id)+jugadoresHTML(riv.id);
+    $('#main').innerHTML=h;wireJugadores(vPartido);
     document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>tocar(rs[+b.dataset.pr]));
   }else $('#main').innerHTML=h;
   $('#rv').onchange=e=>{S.rival=e.target.value||null;render()};
@@ -796,11 +798,13 @@ function vVivo(){
   const id=S.club,me=club(id),riv=S.rival&&S.rival!==id?club(S.rival):null,c=ia();
   S.modo=S.modo||'profundo';if(S.voz===undefined)S.voz=true;
   let h=`<div class="row" style="margin-top:6px"><span class="small mut" style="flex:1">Análisis del partido en vivo con IA. Se actualiza cuando vos lo pedís.</span><button class="btn sm" id="iaB">⚙ Motor</button></div>
-  <label class="f">Rival</label><select id="rv2"><option value="">— Elegir —</option>${CLUBES.filter(x=>x.id!==id).map(x=>`<option value="${x.id}" ${riv&&riv.id===x.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select>`;
+  <label class="f">Rival</label><select id="rv2"><option value="">— Elegir —</option>${opcionesRival(id,riv)}</select>`;
   if(!riv){$('#main').innerHTML=h;wire();return}
   const k=claveP(id,riv.id);S.analisis=S.analisis||{};S.charlas=S.charlas||{};
   const hist=S.analisis[k]||[];const ult=hist[0];const modo=S.modo,M=MODOS[modo];
   h+=`<div class="vs">${escudo(me,1)}<div class="n">${esc(me.n)}<br><span class="mut">vs</span><br>${esc(riv.n)}</div>${escudo(riv,1)}</div>
+  <div class="chips" style="margin:6px 0"><button class="chip${(S.jugDe||'yo')==='yo'?' on':''}" data-jd="yo">👥 ${esc(me.n)}</button><button class="chip${S.jugDe==='riv'?' on':''}" data-jd="riv">👥 ${esc(riv.n)}</button></div>
+  ${jugadoresHTML(S.jugDe==='riv'?riv.id:id)}
   <label class="f">Competencia o contexto (opcional)</label><input type="text" id="ctx" value="${esc(S.ctx?.[k]||'')}" placeholder="Ej: cuartos de final del Clausura, en La Bombonera">
   <div class="chips" style="margin-top:12px">${Object.entries(MODOS).map(([kk,m])=>`<button class="chip${kk===modo?' on':''}" data-modo="${kk}" style="flex:1;font-size:14px;padding:9px 6px">${m.ico} ${m.n}</button>`).join('')}</div>
   <div class="small mut" style="margin-top:6px">${M.d} <span style="opacity:.7">(${esc(modeloDe(modo))})</span></div>
@@ -822,7 +826,7 @@ function vVivo(){
     <div class="row" style="margin-top:8px"><div class="sw" style="flex:1;padding:0"><span class="small">Que conteste hablando</span><input type="checkbox" id="voz" ${S.voz?'checked':''}></div><button class="btn sm" id="borrarC">Borrar charla</button></div>
     <div id="iaErr"></div>`;
   }
-  $('#main').innerHTML=h;wire();
+  $('#main').innerHTML=h;wire();wireJugadores(vVivo);document.querySelectorAll('[data-jd]').forEach(b=>b.onclick=()=>{S.jugDe=b.dataset.jd;save();vVivo()});
   $('#ctx').onchange=e=>{S.ctx=S.ctx||{};S.ctx[k]=e.target.value;save()};
   document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{S.modo=b.dataset.modo;save();vVivo()});
   const err=e=>{IA_OCUPADO=false;if(S.tab==='vivo'){vVivo();$('#iaErr').innerHTML=`<div class="card small" style="border-color:#ff5a5a;white-space:pre-wrap">✗ ${esc(e.message)}</div>`}};
@@ -868,24 +872,115 @@ function vVivo(){
   function wire(){$('#iaB').onclick=iaSetup;$('#rv2').onchange=e=>{S.rival=e.target.value||null;render()}}
 }
 
+// ====== JUGADORES: qué dicen de cada uno ======
+function plantel(id){S.planteles=S.planteles||{};return S.planteles[id]||[]}
+const POS={ARQ:'🧤',DEF:'🛡️',MED:'⚙️',DEL:'⚽',DT:'📋'};
+function jugQ(id,j,hoyS){const full=j.n.trim(),ap=full.split(/\s+/).slice(-1)[0],corto=club(id).n.replace(/\s*\(.*\)/,'');
+  const ctx=grupo([...cfg(id).q,`"${corto}"`]);
+  const nom=/\s/.test(full)?`("${full}" OR ("${ap}" ${ctx}))`:`("${ap}" ${ctx})`;
+  return `${nom} lang:es -filter:retweets ${mute()}${hoyS?' since:'+hoy():''}`}
+function jugadoresHTML(id){
+  const pl=plantel(id),solo=S.jugHoy!==false;
+  const orden=['ARQ','DEF','MED','DEL','DT'];
+  const lista=[...pl].sort((a,b)=>orden.indexOf(a.p)-orden.indexOf(b.p)||a.n.localeCompare(b.n));
+  return `<div class="card"><div class="row" style="margin-bottom:6px"><b style="flex:1">👥 Qué dicen de cada jugador de ${esc(club(id).n)}</b></div>
+  ${pl.length?`<div class="row small" style="margin-bottom:8px"><label class="row" style="gap:6px"><input type="checkbox" class="jh" ${solo?'checked':''}> Solo lo de hoy</label><span class="mut">· tocá un jugador y se abre X</span></div>
+  <div class="chips">${lista.map(j=>`<a class="chip xgo" style="text-decoration:none" href="${xUrl(jugQ(id,j,solo))}" ${xAttrs()}>${POS[j.p]||'•'} ${esc(j.n)}</a>`).join('')}</div>`
+  :'<div class="small mut">Todavía no cargaste el plantel.</div>'}
+  <div class="row" style="margin-top:10px"><button class="btn sm pri" data-jia="${id}">🤖 ${pl.length?'Actualizar':'Cargar'} plantel con IA</button><button class="btn sm" data-jed="${id}">✏️ Editar a mano</button></div><div class="small mut jmsg" style="margin-top:6px;white-space:pre-wrap"></div></div>`;
+}
+function wireJugadores(volver){
+  document.querySelectorAll('.jh').forEach(c=>c.onchange=()=>{S.jugHoy=c.checked;save();volver()});
+  document.querySelectorAll('[data-jed]').forEach(b=>b.onclick=()=>editarPlantel(b.dataset.jed,volver));
+  document.querySelectorAll('[data-jia]').forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.jia,msg=b.closest('.card').querySelector('.jmsg');
+    if(!ia().key){iaSetup();return}
+    b.disabled=true;b.innerHTML='<span class="spin"></span> Buscando el plantel…';
+    try{
+      const c=club(id);
+      const r=await pedirIA('rapido',[{rol:'user',t:`Buscá en la web el plantel ACTUAL de fútbol masculino de primera de ${c.n}${c.ciudad?' ('+c.ciudad+')':''}, de Argentina${LIGAS[c.liga]?', que juega '+LIGAS[c.liga]:''}, y su director técnico, a hoy ${ahoraAR()}. Respondé SOLO con una línea por persona, sin nada más, con este formato exacto:\nNombre Apellido | POS\ndonde POS es ARQ, DEF, MED, DEL o DT. Usá el nombre con el que lo conoce la hinchada. No inventes: solo jugadores que figuren en fuentes de esta temporada.`}]);
+      const pl=[];for(const l of r.texto.split('\n')){const m=l.replace(/^[-*\d.\s]+/,'').match(/^(.+?)\s*\|\s*(ARQ|DEF|MED|DEL|DT)\b/i);if(m&&m[1].length<40)pl.push({n:m[1].replace(/\*/g,'').trim(),p:m[2].toUpperCase()})}
+      if(pl.length<5)throw new Error('La IA no encontró un plantel claro. Probá de nuevo o cargalo a mano.');
+      S.planteles[id]=pl;S.plantelFuente=S.plantelFuente||{};S.plantelFuente[id]={t:Date.now(),f:(r.fuentes||[]).slice(0,4)};save();volver();toast(pl.length+' personas cargadas');
+    }catch(e){b.disabled=false;b.textContent='🤖 Reintentar';msg.textContent='✗ '+e.message}
+  });
+}
+function editarPlantel(id,volver){
+  const txt=plantel(id).map(j=>`${j.n} | ${j.p}`).join('\n');
+  sheet(`<h3>✏️ Plantel de ${esc(club(id).n)}</h3><div class="small mut">Uno por renglón: <b>Nombre Apellido | POS</b> (ARQ, DEF, MED, DEL o DT). Podés borrar o sumar a quien quieras.</div>
+  <textarea id="plt" style="min-height:300px;margin-top:8px;font-family:ui-monospace,monospace;font-size:13px">${esc(txt)}</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="plok">Guardar</button></div>`);
+  $('#plok').onclick=()=>{const pl=[];for(const l of $('#plt').value.split('\n')){const [n,p]=l.split('|').map(x=>(x||'').trim());if(n)pl.push({n,p:(p||'').toUpperCase().slice(0,3)||'MED'})}S.planteles=S.planteles||{};S.planteles[id]=pl;save();closeSheet();volver()};
+}
+
 // ====== SELECTOR DE CLUB ======
-function elegirClub(){
-  const favs=CLUBES.filter(c=>S.favs.includes(c.id)),resto=CLUBES.filter(c=>!S.favs.includes(c.id)).sort((a,b)=>a.n.localeCompare(b.n));
+const LIGAS={lpf:'Liga Profesional',pn:'Primera Nacional',bm:'Primera B Metro',c:'Primera C',pa:'Promocional Amateur',fa:'Federal A',rfa:'Regional Federal Amateur',otra:'Otras'};
+CLUBES.forEach(c=>c.liga=c.liga||'lpf');
+async function cargarClubes(){
+  const j=async u=>{try{const r=await fetch(u+'?t='+Date.now());if(!r.ok)throw 0;return await r.json()}catch(e){return null}};
+  const [cj,fu]=await Promise.all([j('clubes.json'),FUENTES?Promise.resolve(FUENTES):j('fuentes.json')]);
+  if(fu)FUENTES=fu;
+  const ya=new Set(CLUBES.map(c=>c.id));
+  for(const c of [...(cj?.clubes||[]),...(FUENTES?.clubes||[])])if(!ya.has(c.id)){CLUBES.push(c);ya.add(c.id)}
+}
+function elegirClub(filtro){
+  const f=norm(filtro||'');
+  const ok=c=>!f||norm(c.n+' '+(c.ciudad||'')+' '+LIGAS[c.liga]).includes(f);
   const card=c=>`<div class="club${c.id===S.club?' sel':''}" data-c="${c.id}"><span class="star${S.favs.includes(c.id)?' on':''}" data-f="${c.id}">★</span>${escudo(c,1)}<span>${esc(c.n)}</span></div>`;
-  sheet(`<h3>Elegí club</h3><div class="small mut" style="margin-bottom:10px">★ para tenerlo arriba.</div>
-  ${favs.length?`<div class="grid">${favs.map(card).join('')}</div><h2 class="small mut">Liga Profesional</h2>`:''}<div class="grid">${resto.map(card).join('')}</div>`);
-  document.querySelectorAll('[data-c]').forEach(e=>e.onclick=ev=>{
-    if(ev.target.dataset.f){const f=ev.target.dataset.f;S.favs=S.favs.includes(f)?S.favs.filter(x=>x!==f):[...S.favs,f];save();elegirClub();return}
+  const favs=CLUBES.filter(c=>S.favs.includes(c.id)&&ok(c));
+  let h='';
+  if(favs.length)h+=`<h2 class="small mut">★ Favoritos</h2><div class="grid">${favs.map(card).join('')}</div>`;
+  for(const [k,n] of Object.entries(LIGAS)){
+    const l=CLUBES.filter(c=>c.liga===k&&ok(c)).sort((a,b)=>a.n.localeCompare(b.n));
+    if(l.length)h+=`<details ${f||k==='lpf'||l.some(c=>c.id===S.club)?'open':''}><summary style="font-weight:800;margin:14px 0 8px;cursor:pointer">${esc(n)} <span class="small mut">(${l.length})</span></summary><div class="grid">${l.map(card).join('')}</div></details>`;
+  }
+  const yaAbierto=$('#sheet').classList.contains('on')&&$('#cq');
+  const cuerpo=`${h||'<div class="empty">Ningún club con ese nombre.</div>'}<div class="row" style="margin-top:16px"><button class="btn pri" id="addClub">＋ Agregar otro club</button></div><div class="small mut" style="margin-top:6px">Para clubes del Regional Federal Amateur o de cualquier liga.</div>`;
+  if(yaAbierto){$('#clubLista').innerHTML=cuerpo}
+  else sheet(`<h3>Elegí club</h3><input type="search" id="cq" placeholder="Buscar club, ciudad o liga…" value="${esc(filtro||'')}" style="margin:6px 0 4px"><div class="small mut">★ para tenerlo arriba.</div><div id="clubLista">${cuerpo}</div>`);
+  if(!yaAbierto){let t;$('#cq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>elegirClub(e.target.value),200)}}
+  $('#addClub').onclick=formClub;
+  document.querySelectorAll('#clubLista [data-c]').forEach(e=>e.onclick=ev=>{
+    if(ev.target.dataset.f){const f2=ev.target.dataset.f;S.favs=S.favs.includes(f2)?S.favs.filter(x=>x!==f2):[...S.favs,f2];save();elegirClub($('#cq')?.value);return}
     S.club=e.dataset.c;if(S.rival===S.club)S.rival=null;closeSheet();render();scrollTo(0,0)});
+}
+function opcionesRival(id,riv){return Object.entries(LIGAS).map(([k,n])=>{const l=CLUBES.filter(c=>c.liga===k&&c.id!==id).sort((a,b)=>a.n.localeCompare(b.n));return l.length?`<optgroup label="${esc(n)}">${l.map(c=>`<option value="${c.id}" ${riv&&riv.id===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</optgroup>`:''}).join('')}
+function formClub(){
+  sheet(`<h3>＋ Agregar club</h3>
+  <div class="small mut">Queda para siempre en tu Hinchvs (se guarda en el repo) y el robot le busca noticias cada hora.</div>
+  <label class="f">Nombre del club</label><input type="text" id="kn" placeholder="Ej: Sporting de Punta Alta">
+  <label class="f">Ciudad (para no confundirlo con otro)</label><input type="text" id="kc" placeholder="Ej: Punta Alta">
+  <label class="f">Liga</label><select id="kl">${Object.entries(LIGAS).filter(([k])=>k!=='lpf').map(([k,n])=>`<option value="${k}" ${k==='rfa'?'selected':''}>${esc(n)}</option>`).join('')}</select>
+  <label class="f">Apodos o hashtags para Twitter (opcional, separados por coma)</label><input type="text" id="ka" placeholder="Ej: Rojinegro, #Sporting">
+  <label class="f">Palabras que NO son de este club (opcional, separadas por coma)</label><input type="text" id="kx" placeholder="Ej: Lisboa, Portugal">
+  <label class="f">Colores</label><div class="row"><input type="color" id="ca" value="#d71920" style="width:60px;height:40px;padding:2px"><input type="color" id="cb" value="#ffffff" style="width:60px;height:40px;padding:2px"></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="kgo">${GH.t?'Agregar':'Conectar GitHub y agregar'}</button></div><div class="small mut" id="kmsg" style="margin-top:8px;white-space:pre-wrap"></div>`);
+  $('#kgo').onclick=async()=>{
+    const n=$('#kn').value.trim(),ciudad=$('#kc').value.trim();if(!n)return toast('Poné el nombre');
+    const sp=v=>v.split(',').map(x=>x.trim()).filter(Boolean),q2=w=>/\s/.test(w)&&!/^["#@]/.test(w)?`"${w}"`:w;
+    const x=sp($('#kx').value),ap=sp($('#ka').value);
+    const id=norm(n+ciudad).replace(/[^a-z0-9]/g,'').slice(0,24);
+    const nom=ciudad&&!norm(n).includes(norm(ciudad))?`${n} (${ciudad})`:n;
+    const o={id,n:nom,liga:$('#kl').value,c:(n.trim().split(/\s+/).length>1?n.split(/\s+/).filter(w=>w.length>2).map(w=>w[0]).join(''):n).replace(/[^A-Za-zÁÉÍÓÚÑ]/g,'').slice(0,3).toUpperCase(),
+      a:$('#ca').value,b:$('#cb').value,q:[...(ciudad&&!norm(n).includes(norm(ciudad))?[`("${n}" "${ciudad}")`,`"${n} de ${ciudad}"`]:[`"${n}"`]),...ap.map(q2)],ex:x.map(q2),x,ciudad,
+      g:ciudad&&!norm(n).includes(norm(ciudad))?`"${n}" ("${ciudad}" OR fútbol OR ascenso OR DT)`:`"${n}"`};
+    const go=async()=>{$('#kmsg').textContent='Guardando…';
+      try{await editarFuentes(f=>{f.clubes=f.clubes||[];if(!f.clubes.some(c=>c.id===id))f.clubes.push(o)},'Club: '+nom);
+        if(!CLUBES.some(c=>c.id===id))CLUBES.push(o);S.club=id;S.favs=[...new Set([...S.favs,id])];save();closeSheet();render();toast('Agregado ✓ Las noticias llegan en unos minutos')}
+      catch(e){$('#kmsg').textContent='✗ '+e.message}};
+    if(!GH.t)return ghSetup(()=>{formClub();$('#kn').value=n;$('#kc').value=ciudad;go()});
+    go();
+  };
 }
 function sheet(h){$('#sheetIn').innerHTML=h;$('#sheet').classList.add('on')}
 function closeSheet(){$('#sheet').classList.remove('on')}
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
-$('#clubbtn').onclick=elegirClub;
+$('#clubbtn').onclick=()=>elegirClub();
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
 let fueAX=0;document.addEventListener('click',e=>{if(e.target.closest('.xgo'))fueAX=Date.now()},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&fueAX&&Date.now()-fueAX>1500){fueAX=0;toast('De vuelta en Hinchvs 👋')}});
-render();
+$('#main').innerHTML='<div class="empty">Cargando…</div>';
+cargarClubes().then(()=>render(),()=>render());
 </script>
 </body>
 </html>

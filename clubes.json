@@ -1,0 +1,2685 @@
+{
+"ligas": {
+"pn": "Primera Nacional",
+"bm": "Primera B Metro",
+"c": "Primera C",
+"pa": "Promocional Amateur",
+"fa": "Federal A"
+},
+"clubes": [
+{
+"id": "acassuso",
+"n": "Acassuso",
+"liga": "pn",
+"c": "ACA",
+"a": "#0055a4",
+"b": "#ffffff",
+"q": [
+"\"Acassuso\"",
+"\"Quemero de Boulogne\""
+],
+"ex": [],
+"g": "\"Acassuso\" (\"Boulogne\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Boulogne"
+},
+{
+"id": "agropecuario",
+"n": "Agropecuario",
+"liga": "pn",
+"c": "AGR",
+"a": "#0b6b3a",
+"b": "#ffd400",
+"q": [
+"\"Agropecuario\"",
+"Sojero"
+],
+"ex": [],
+"g": "\"Agropecuario\" (\"Carlos Casares\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Carlos Casares"
+},
+{
+"id": "allboys",
+"n": "All Boys",
+"liga": "pn",
+"c": "ALL",
+"a": "#ffffff",
+"b": "#111111",
+"q": [
+"\"All Boys\"",
+"Albo"
+],
+"ex": [],
+"g": "\"All Boys\" (\"Floresta\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Floresta"
+},
+{
+"id": "almagro",
+"n": "Almagro",
+"liga": "pn",
+"c": "ALM",
+"a": "#0b2a6f",
+"b": "#ffffff",
+"q": [
+"\"Almagro\"",
+"\"Tricolor de Almagro\""
+],
+"ex": [],
+"g": "\"Almagro\" (\"José Ingenieros\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "José Ingenieros"
+},
+{
+"id": "almirantebrown",
+"n": "Almirante Brown",
+"liga": "pn",
+"c": "ALM",
+"a": "#ffd400",
+"b": "#111111",
+"q": [
+"\"Almirante Brown\"",
+"\"la Fragata\""
+],
+"ex": [
+"Adrogué",
+"\"Brown de Adrogué\"",
+"\"Puerto Madryn\""
+],
+"g": "\"Almirante Brown\" (\"Isidro Casanova\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Adrogué",
+"Brown de Adrogué",
+"Puerto Madryn"
+],
+"ciudad": "Isidro Casanova"
+},
+{
+"id": "atlanta",
+"n": "Atlanta",
+"liga": "pn",
+"c": "ATL",
+"a": "#ffd400",
+"b": "#003da5",
+"q": [
+"\"Atlanta\"",
+"Bohemio",
+"Bohemios"
+],
+"ex": [
+"Georgia",
+"Hawks",
+"NBA",
+"\"Estados Unidos\"",
+"EE.UU",
+"Braves",
+"Falcons",
+"United",
+"MLS",
+"Messi",
+"\"Inter Miami\""
+],
+"g": "\"Atlanta\" (\"Villa Crespo\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Georgia",
+"Hawks",
+"NBA",
+"Estados Unidos",
+"EE.UU",
+"Braves",
+"Falcons",
+"United",
+"MLS",
+"Messi",
+"Inter Miami"
+],
+"ciudad": "Villa Crespo"
+},
+{
+"id": "atleticoderafaela",
+"n": "Atlético de Rafaela",
+"liga": "pn",
+"c": "ATL",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Atlético de Rafaela\"",
+"\"la Crema\""
+],
+"ex": [
+"\"9 de Julio\""
+],
+"g": "\"Atlético de Rafaela\"",
+"x": [
+"9 de Julio"
+],
+"ciudad": "Rafaela"
+},
+{
+"id": "centralnortesalta",
+"n": "Central Norte (Salta)",
+"liga": "pn",
+"c": "CEN",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Central Norte\"",
+"\"Cuervo salteño\""
+],
+"ex": [],
+"g": "\"Central Norte\" (\"Salta\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Salta"
+},
+{
+"id": "chacaritajuniors",
+"n": "Chacarita Juniors",
+"liga": "pn",
+"c": "CHA",
+"a": "#d71920",
+"b": "#111111",
+"q": [
+"\"Chacarita Juniors\"",
+"Chacarita",
+"Funebrero"
+],
+"ex": [],
+"g": "\"Chacarita Juniors\" (\"San Martín\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "San Martín"
+},
+{
+"id": "chacoforever",
+"n": "Chaco For Ever",
+"liga": "pn",
+"c": "CFE",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Chaco For Ever\"",
+"\"Albinegro chaqueño\""
+],
+"ex": [],
+"g": "\"Chaco For Ever\" (\"Resistencia\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Resistencia"
+},
+{
+"id": "ciudaddebolivar",
+"n": "Ciudad de Bolívar",
+"liga": "pn",
+"c": "CIU",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Ciudad de Bolívar\""
+],
+"ex": [
+"Venezuela",
+"\"Simón Bolívar\""
+],
+"g": "\"Ciudad de Bolívar\"",
+"x": [
+"Venezuela",
+"Simón Bolívar"
+],
+"ciudad": "Bolívar"
+},
+{
+"id": "colegiales",
+"n": "Colegiales",
+"liga": "pn",
+"c": "COL",
+"a": "#003da5",
+"b": "#d71920",
+"q": [
+"\"Colegiales\"",
+"\"Tricolor de Munro\""
+],
+"ex": [],
+"g": "\"Colegiales\" (\"Munro\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Munro"
+},
+{
+"id": "colon",
+"n": "Colón",
+"liga": "pn",
+"c": "COL",
+"a": "#d71920",
+"b": "#111111",
+"q": [
+"\"Colón de Santa Fe\"",
+"Sabalero",
+"#Colon"
+],
+"ex": [
+"\"Cristóbal Colón\"",
+"\"Colón (Panamá)\"",
+"Uruguay",
+"\"San Lorenzo de Santa Fe\""
+],
+"g": "\"Colón de Santa Fe\" OR (\"Colón\" \"Santa Fe\")",
+"x": [
+"Cristóbal Colón",
+"Colón (Panamá)",
+"Uruguay",
+"San Lorenzo de Santa Fe"
+],
+"ciudad": "Santa Fe"
+},
+{
+"id": "defensoresdebelgrano",
+"n": "Defensores de Belgrano",
+"liga": "pn",
+"c": "DEF",
+"a": "#d71920",
+"b": "#111111",
+"q": [
+"\"Defensores de Belgrano\"",
+"\"el Dragón\""
+],
+"ex": [
+"\"Villa Ramallo\"",
+"Ramallo"
+],
+"g": "\"Defensores de Belgrano\" (\"Núñez\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Villa Ramallo",
+"Ramallo"
+],
+"ciudad": "Núñez"
+},
+{
+"id": "deportivomadryn",
+"n": "Deportivo Madryn",
+"liga": "pn",
+"c": "DEP",
+"a": "#ffd400",
+"b": "#111111",
+"q": [
+"\"Deportivo Madryn\"",
+"Aurinegro"
+],
+"ex": [],
+"g": "\"Deportivo Madryn\" (\"Puerto Madryn\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Puerto Madryn"
+},
+{
+"id": "deportivomaipu",
+"n": "Deportivo Maipú",
+"liga": "pn",
+"c": "DEP",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Deportivo Maipú\"",
+"Cruzado"
+],
+"ex": [
+"Chile"
+],
+"g": "\"Deportivo Maipú\" (\"Mendoza\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Chile"
+],
+"ciudad": "Mendoza"
+},
+{
+"id": "deportivomoron",
+"n": "Deportivo Morón",
+"liga": "pn",
+"c": "DEP",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Deportivo Morón\"",
+"Gallo"
+],
+"ex": [],
+"g": "\"Deportivo Morón\"",
+"x": [],
+"ciudad": "Morón"
+},
+{
+"id": "estudiantescaseros",
+"n": "Estudiantes (Caseros)",
+"liga": "pn",
+"c": "EST",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Estudiantes de Caseros\"",
+"\"Pincha de Caseros\""
+],
+"ex": [
+"\"La Plata\"",
+"\"Río Cuarto\""
+],
+"g": "\"Estudiantes de Caseros\" OR (\"Estudiantes\" \"Caseros\")",
+"x": [
+"La Plata",
+"Río Cuarto"
+],
+"ciudad": "Caseros"
+},
+{
+"id": "midland",
+"n": "Midland",
+"liga": "pn",
+"c": "MID",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Ferrocarril Midland\"",
+"Funebrero"
+],
+"ex": [],
+"g": "\"Ferrocarril Midland\" (\"Libertad\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Libertad"
+},
+{
+"id": "ferrocarriloeste",
+"n": "Ferro Carril Oeste",
+"liga": "pn",
+"c": "FCO",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Ferro Carril Oeste\"",
+"Ferro",
+"Verdolaga"
+],
+"ex": [
+"Pico",
+"\"General Pico\""
+],
+"g": "\"Ferro Carril Oeste\" (\"Caballito\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Pico",
+"General Pico"
+],
+"ciudad": "Caballito"
+},
+{
+"id": "gimnasiajujuy",
+"n": "Gimnasia (Jujuy)",
+"liga": "pn",
+"c": "GIM",
+"a": "#0b2a6f",
+"b": "#ffffff",
+"q": [
+"\"Gimnasia de Jujuy\"",
+"\"Lobo jujeño\""
+],
+"ex": [
+"\"La Plata\"",
+"Mendoza"
+],
+"g": "\"Gimnasia de Jujuy\" OR (\"Gimnasia\" \"Jujuy\")",
+"x": [
+"La Plata",
+"Mendoza"
+],
+"ciudad": "Jujuy"
+},
+{
+"id": "gimnasiaytirosalta",
+"n": "Gimnasia y Tiro (Salta)",
+"liga": "pn",
+"c": "GIM",
+"a": "#ffffff",
+"b": "#003da5",
+"q": [
+"\"Gimnasia y Tiro\"",
+"\"Albo salteño\""
+],
+"ex": [],
+"g": "\"Gimnasia y Tiro\" (\"Salta\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Salta"
+},
+{
+"id": "godoycruz",
+"n": "Godoy Cruz",
+"liga": "pn",
+"c": "GOD",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Godoy Cruz\"",
+"Tomba",
+"Bodeguero"
+],
+"ex": [],
+"g": "\"Godoy Cruz\" (\"Mendoza\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Mendoza"
+},
+{
+"id": "guemessde",
+"n": "Güemes (SdE)",
+"liga": "pn",
+"c": "GÜE",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Güemes de Santiago\"",
+"Gaucho"
+],
+"ex": [],
+"g": "\"Güemes de Santiago\" (\"Santiago del Estero\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Santiago del Estero"
+},
+{
+"id": "losandes",
+"n": "Los Andes",
+"liga": "pn",
+"c": "LOS",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Los Andes\"",
+"Milrayitas"
+],
+"ex": [
+"Cordillera",
+"Chile",
+"Mendoza"
+],
+"g": "\"Los Andes\" (\"Lomas de Zamora\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Cordillera",
+"Chile",
+"Mendoza"
+],
+"ciudad": "Lomas de Zamora"
+},
+{
+"id": "mitresde",
+"n": "Mitre (SdE)",
+"liga": "pn",
+"c": "MIT",
+"a": "#ffd400",
+"b": "#111111",
+"q": [
+"\"Mitre de Santiago del Estero\"",
+"Aurinegro"
+],
+"ex": [
+"\"Bartolomé Mitre\"",
+"Posadas"
+],
+"g": "\"Mitre de Santiago del Estero\" OR (\"Mitre\" \"Santiago del Estero\")",
+"x": [
+"Bartolomé Mitre",
+"Posadas"
+],
+"ciudad": "Santiago del Estero"
+},
+{
+"id": "nuevachicago",
+"n": "Nueva Chicago",
+"liga": "pn",
+"c": "NUE",
+"a": "#00843d",
+"b": "#111111",
+"q": [
+"\"Nueva Chicago\"",
+"Chicago",
+"Torito"
+],
+"ex": [
+"Illinois",
+"Bulls",
+"Cubs",
+"NBA",
+"\"Estados Unidos\""
+],
+"g": "\"Nueva Chicago\" (\"Mataderos\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Illinois",
+"Bulls",
+"Cubs",
+"NBA",
+"Estados Unidos"
+],
+"ciudad": "Mataderos"
+},
+{
+"id": "patronato",
+"n": "Patronato",
+"liga": "pn",
+"c": "PAT",
+"a": "#d71920",
+"b": "#111111",
+"q": [
+"\"Patronato\"",
+"Santo",
+"Patrón"
+],
+"ex": [],
+"g": "\"Patronato\" (\"Paraná\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Paraná"
+},
+{
+"id": "quilmes",
+"n": "Quilmes",
+"liga": "pn",
+"c": "QUI",
+"a": "#ffffff",
+"b": "#0b2a6f",
+"q": [
+"\"Quilmes Atlético Club\"",
+"Cervecero"
+],
+"ex": [
+"\"Argentino de Quilmes\"",
+"\"cerveza Quilmes\""
+],
+"g": "\"Quilmes Atlético Club\"",
+"x": [
+"Argentino de Quilmes",
+"cerveza Quilmes"
+],
+"ciudad": "Quilmes"
+},
+{
+"id": "racingcordoba",
+"n": "Racing (Córdoba)",
+"liga": "pn",
+"c": "RAC",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Racing de Córdoba\"",
+"\"la Academia cordobesa\""
+],
+"ex": [
+"Avellaneda",
+"\"Racing Club\""
+],
+"g": "\"Racing de Córdoba\" OR (\"Racing\" \"Córdoba\")",
+"x": [
+"Avellaneda",
+"Racing Club"
+],
+"ciudad": "Córdoba"
+},
+{
+"id": "sanmartinsanjuan",
+"n": "San Martín (San Juan)",
+"liga": "pn",
+"c": "SAN",
+"a": "#00843d",
+"b": "#111111",
+"q": [
+"\"San Martín de San Juan\"",
+"Verdinegro"
+],
+"ex": [
+"Tucumán",
+"Formosa",
+"Burzaco",
+"Mendoza"
+],
+"g": "\"San Martín de San Juan\" OR (\"San Martín\" \"San Juan\")",
+"x": [
+"Tucumán",
+"Formosa",
+"Burzaco",
+"Mendoza"
+],
+"ciudad": "San Juan"
+},
+{
+"id": "sanmartintucuman",
+"n": "San Martín (Tucumán)",
+"liga": "pn",
+"c": "SAN",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"San Martín de Tucumán\"",
+"\"Santo tucumano\"",
+"Ciruja"
+],
+"ex": [
+"\"San Juan\"",
+"Formosa",
+"Burzaco",
+"Mendoza"
+],
+"g": "\"San Martín de Tucumán\" OR (\"San Martín\" \"Tucumán\")",
+"x": [
+"San Juan",
+"Formosa",
+"Burzaco",
+"Mendoza"
+],
+"ciudad": "Tucumán"
+},
+{
+"id": "sanmiguel",
+"n": "San Miguel",
+"liga": "pn",
+"c": "SAN",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Club Atlético San Miguel\"",
+"\"Trueno Verde\""
+],
+"ex": [
+"Tucumán"
+],
+"g": "\"Club Atlético San Miguel\" (\"Los Polvorines\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Tucumán"
+],
+"ciudad": "Los Polvorines"
+},
+{
+"id": "santelmo",
+"n": "San Telmo",
+"liga": "pn",
+"c": "SAN",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"San Telmo\"",
+"Candombero"
+],
+"ex": [
+"\"barrio de San Telmo\"",
+"\"feria de San Telmo\""
+],
+"g": "\"San Telmo\" (\"Dock Sud\" OR fútbol OR ascenso OR DT)",
+"x": [
+"barrio de San Telmo",
+"feria de San Telmo"
+],
+"ciudad": "Dock Sud"
+},
+{
+"id": "temperley",
+"n": "Temperley",
+"liga": "pn",
+"c": "TEM",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Temperley\"",
+"Gasolero"
+],
+"ex": [],
+"g": "\"Temperley\"",
+"x": [],
+"ciudad": "Temperley"
+},
+{
+"id": "tristansuarez",
+"n": "Tristán Suárez",
+"liga": "pn",
+"c": "TRI",
+"a": "#d71920",
+"b": "#111111",
+"q": [
+"\"Tristán Suárez\"",
+"Lechero"
+],
+"ex": [],
+"g": "\"Tristán Suárez\" (\"Ezeiza\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Ezeiza"
+},
+{
+"id": "argentinodemerlo",
+"n": "Argentino de Merlo",
+"liga": "bm",
+"c": "ARG",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Argentino de Merlo\"",
+"\"Sportivo Merlo\""
+],
+"ex": [
+"\"Deportivo Merlo\""
+],
+"g": "\"Argentino de Merlo\"",
+"x": [
+"Deportivo Merlo"
+],
+"ciudad": "Merlo"
+},
+{
+"id": "argentinodequilmes",
+"n": "Argentino de Quilmes",
+"liga": "bm",
+"c": "ARG",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Argentino de Quilmes\"",
+"Mate"
+],
+"ex": [],
+"g": "\"Argentino de Quilmes\"",
+"x": [],
+"ciudad": "Quilmes"
+},
+{
+"id": "arsenalsarandi",
+"n": "Arsenal (Sarandí)",
+"liga": "bm",
+"c": "ARS",
+"a": "#75aadb",
+"b": "#d71920",
+"q": [
+"\"Arsenal de Sarandí\"",
+"Arse",
+"Viaducto"
+],
+"ex": [
+"Premier",
+"Arteta",
+"Londres",
+"Gunners",
+"Emirates",
+"Champions",
+"Saka",
+"Ødegaard",
+"Odegaard",
+"Havertz",
+"Rice",
+"Inglaterra"
+],
+"g": "\"Arsenal de Sarandí\" OR (\"Arsenal\" \"Sarandí\")",
+"x": [
+"Premier",
+"Arteta",
+"Londres",
+"Gunners",
+"Emirates",
+"Champions",
+"Saka",
+"Ødegaard",
+"Odegaard",
+"Havertz",
+"Rice",
+"Inglaterra"
+],
+"ciudad": "Sarandí"
+},
+{
+"id": "browndeadrogue",
+"n": "Brown de Adrogué",
+"liga": "bm",
+"c": "BRO",
+"a": "#ffd400",
+"b": "#111111",
+"q": [
+"\"Brown de Adrogué\"",
+"\"Tricolor de Adrogué\""
+],
+"ex": [
+"\"Almirante Brown\"",
+"\"Puerto Madryn\""
+],
+"g": "\"Brown de Adrogué\"",
+"x": [
+"Almirante Brown",
+"Puerto Madryn"
+],
+"ciudad": "Adrogué"
+},
+{
+"id": "csdliniers",
+"n": "CSD Liniers",
+"liga": "bm",
+"c": "CSD",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Liniers\"",
+"\"Club Social y Deportivo Liniers\""
+],
+"ex": [
+"Vélez"
+],
+"g": "\"Liniers\" OR (\"CSD Liniers\" \"Liniers\")",
+"x": [
+"Vélez"
+],
+"ciudad": "Liniers"
+},
+{
+"id": "comunicaciones",
+"n": "Comunicaciones",
+"liga": "bm",
+"c": "COM",
+"a": "#ffd400",
+"b": "#111111",
+"q": [
+"\"Club Comunicaciones\"",
+"Cartero"
+],
+"ex": [
+"Guatemala"
+],
+"g": "\"Club Comunicaciones\" (\"Agronomía\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Guatemala"
+],
+"ciudad": "Agronomía"
+},
+{
+"id": "defensoresunidos",
+"n": "Defensores Unidos",
+"liga": "bm",
+"c": "DEF",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Defensores Unidos\"",
+"CADU"
+],
+"ex": [],
+"g": "\"Defensores Unidos\" (\"Zárate\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Zárate"
+},
+{
+"id": "deportivoarmenio",
+"n": "Deportivo Armenio",
+"liga": "bm",
+"c": "DEP",
+"a": "#d71920",
+"b": "#003da5",
+"q": [
+"\"Deportivo Armenio\""
+],
+"ex": [
+"Armenia",
+"Ereván"
+],
+"g": "\"Deportivo Armenio\" (\"Ingeniero Maschwitz\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Armenia",
+"Ereván"
+],
+"ciudad": "Ingeniero Maschwitz"
+},
+{
+"id": "camioneros",
+"n": "Camioneros",
+"liga": "bm",
+"c": "CAM",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Camioneros\"",
+"\"Deportivo Camioneros\""
+],
+"ex": [
+"Moyano",
+"gremio",
+"sindicato",
+"paro"
+],
+"g": "\"Camioneros\" (\"Esteban Echeverría\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Moyano",
+"gremio",
+"sindicato",
+"paro"
+],
+"ciudad": "Esteban Echeverría"
+},
+{
+"id": "laferrere",
+"n": "Laferrere",
+"liga": "bm",
+"c": "LAF",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Deportivo Laferrere\""
+],
+"ex": [],
+"g": "\"Deportivo Laferrere\"",
+"x": [],
+"ciudad": "Laferrere"
+},
+{
+"id": "deportivomerlo",
+"n": "Deportivo Merlo",
+"liga": "bm",
+"c": "DEP",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Deportivo Merlo\"",
+"Charro"
+],
+"ex": [
+"\"Argentino de Merlo\""
+],
+"g": "\"Deportivo Merlo\"",
+"x": [
+"Argentino de Merlo"
+],
+"ciudad": "Merlo"
+},
+{
+"id": "docksud",
+"n": "Dock Sud",
+"liga": "bm",
+"c": "DOC",
+"a": "#003da5",
+"b": "#d71920",
+"q": [
+"\"Dock Sud\"",
+"Docke"
+],
+"ex": [],
+"g": "\"Dock Sud\" (\"Avellaneda\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Avellaneda"
+},
+{
+"id": "excursionistas",
+"n": "Excursionistas",
+"liga": "bm",
+"c": "EXC",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Excursionistas\"",
+"Villero"
+],
+"ex": [],
+"g": "\"Excursionistas\" (\"Belgrano\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Belgrano"
+},
+{
+"id": "flandria",
+"n": "Flandria",
+"liga": "bm",
+"c": "FLA",
+"a": "#ffd400",
+"b": "#00843d",
+"q": [
+"\"Flandria\"",
+"Canario"
+],
+"ex": [
+"Bélgica"
+],
+"g": "\"Flandria\" (\"Jáuregui\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Bélgica"
+],
+"ciudad": "Jáuregui"
+},
+{
+"id": "ituzaingo",
+"n": "Ituzaingó",
+"liga": "bm",
+"c": "ITU",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Club Atlético Ituzaingó\"",
+"\"León de Ituzaingó\""
+],
+"ex": [
+"Corrientes"
+],
+"g": "\"Club Atlético Ituzaingó\"",
+"x": [
+"Corrientes"
+],
+"ciudad": "Ituzaingó"
+},
+{
+"id": "realpilar",
+"n": "Real Pilar",
+"liga": "bm",
+"c": "REA",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Real Pilar\""
+],
+"ex": [
+"\"Atlético Pilar\""
+],
+"g": "\"Real Pilar\"",
+"x": [
+"Atlético Pilar"
+],
+"ciudad": "Pilar"
+},
+{
+"id": "sanmartinburzaco",
+"n": "San Martín (Burzaco)",
+"liga": "bm",
+"c": "SAN",
+"a": "#00843d",
+"b": "#111111",
+"q": [
+"\"San Martín de Burzaco\"",
+"\"Verdinegro de Burzaco\""
+],
+"ex": [
+"Tucumán",
+"\"San Juan\"",
+"Formosa",
+"Mendoza"
+],
+"g": "\"San Martín de Burzaco\" OR (\"San Martín\" \"Burzaco\")",
+"x": [
+"Tucumán",
+"San Juan",
+"Formosa",
+"Mendoza"
+],
+"ciudad": "Burzaco"
+},
+{
+"id": "sportivoitaliano",
+"n": "Sportivo Italiano",
+"liga": "bm",
+"c": "SPO",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Sportivo Italiano\"",
+"Tano"
+],
+"ex": [
+"Italia",
+"\"Serie A\""
+],
+"g": "\"Sportivo Italiano\" (\"Ciudad Evita\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Italia",
+"Serie A"
+],
+"ciudad": "Ciudad Evita"
+},
+{
+"id": "talleresremediosdeescala",
+"n": "Talleres (Remedios de Escalada)",
+"liga": "bm",
+"c": "TAL",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Talleres de Remedios de Escalada\"",
+"\"Albirrojo de Escalada\""
+],
+"ex": [
+"\"Talleres de Córdoba\"",
+"Córdoba"
+],
+"g": "\"Talleres de Remedios de Escalada\" OR (\"Talleres\" \"Remedios de Escalada\")",
+"x": [
+"Talleres de Córdoba",
+"Córdoba"
+],
+"ciudad": "Remedios de Escalada"
+},
+{
+"id": "uaiurquiza",
+"n": "UAI Urquiza",
+"liga": "bm",
+"c": "UAI",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"UAI Urquiza\"",
+"Furgón"
+],
+"ex": [],
+"g": "\"UAI Urquiza\" (\"Villa Lynch\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Villa Lynch"
+},
+{
+"id": "villadalmine",
+"n": "Villa Dálmine",
+"liga": "bm",
+"c": "VIL",
+"a": "#6b2c91",
+"b": "#ffffff",
+"q": [
+"\"Villa Dálmine\"",
+"Violeta"
+],
+"ex": [],
+"g": "\"Villa Dálmine\" (\"Campana\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Campana"
+},
+{
+"id": "villasancarlos",
+"n": "Villa San Carlos",
+"liga": "bm",
+"c": "VSC",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Villa San Carlos\"",
+"\"Celeste de Berisso\""
+],
+"ex": [],
+"g": "\"Villa San Carlos\" (\"Berisso\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Berisso"
+},
+{
+"id": "leandronalem",
+"n": "Leandro N. Alem",
+"liga": "c",
+"c": "LNA",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Leandro N. Alem\""
+],
+"ex": [
+"Misiones",
+"plaza",
+"avenida"
+],
+"g": "\"Leandro N. Alem\" (\"General Rodríguez\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Misiones",
+"plaza",
+"avenida"
+],
+"ciudad": "General Rodríguez"
+},
+{
+"id": "mercedes",
+"n": "Mercedes",
+"liga": "c",
+"c": "MER",
+"a": "#ffd400",
+"b": "#d71920",
+"q": [
+"\"Club Mercedes\""
+],
+"ex": [
+"Mercedes-Benz",
+"Uruguay",
+"Corrientes",
+"\"San Luis\""
+],
+"g": "\"Club Mercedes\"",
+"x": [
+"Mercedes-Benz",
+"Uruguay",
+"Corrientes",
+"San Luis"
+],
+"ciudad": "Mercedes"
+},
+{
+"id": "juventudunidasanmiguel",
+"n": "Juventud Unida (San Miguel)",
+"liga": "c",
+"c": "JUV",
+"a": "#ffffff",
+"b": "#d71920",
+"q": [
+"\"Juventud Unida\""
+],
+"ex": [
+"Universitario",
+"\"San Luis\"",
+"Gualeguaychú"
+],
+"g": "\"Juventud Unida\" (\"San Miguel\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Universitario",
+"San Luis",
+"Gualeguaychú"
+],
+"ciudad": "San Miguel"
+},
+{
+"id": "estrelladelsur",
+"n": "Estrella del Sur",
+"liga": "c",
+"c": "EST",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Estrella del Sur\""
+],
+"ex": [],
+"g": "\"Estrella del Sur\" (\"Pedro Luro\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Pedro Luro"
+},
+{
+"id": "argentinoderosario",
+"n": "Argentino de Rosario",
+"liga": "c",
+"c": "ARG",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Argentino de Rosario\"",
+"Salaito"
+],
+"ex": [],
+"g": "\"Argentino de Rosario\"",
+"x": [],
+"ciudad": "Rosario"
+},
+{
+"id": "victorianoarenas",
+"n": "Victoriano Arenas",
+"liga": "c",
+"c": "VIC",
+"a": "#ffffff",
+"b": "#003da5",
+"q": [
+"\"Victoriano Arenas\""
+],
+"ex": [],
+"g": "\"Victoriano Arenas\" (\"Valentín Alsina\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Valentín Alsina"
+},
+{
+"id": "sacachispas",
+"n": "Sacachispas",
+"liga": "c",
+"c": "SAC",
+"a": "#6b2c91",
+"b": "#ffffff",
+"q": [
+"\"Sacachispas\"",
+"Lila"
+],
+"ex": [],
+"g": "\"Sacachispas\" (\"Villa Soldati\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Villa Soldati"
+},
+{
+"id": "berazategui",
+"n": "Berazategui",
+"liga": "c",
+"c": "BER",
+"a": "#ff7a00",
+"b": "#ffffff",
+"q": [
+"\"Club Berazategui\"",
+"Naranja"
+],
+"ex": [],
+"g": "\"Club Berazategui\"",
+"x": [],
+"ciudad": "Berazategui"
+},
+{
+"id": "deportivoparaguayo",
+"n": "Deportivo Paraguayo",
+"liga": "c",
+"c": "DEP",
+"a": "#d71920",
+"b": "#003da5",
+"q": [
+"\"Deportivo Paraguayo\""
+],
+"ex": [
+"Paraguay",
+"Asunción"
+],
+"g": "\"Deportivo Paraguayo\" (\"Villa Lugano\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Paraguay",
+"Asunción"
+],
+"ciudad": "Villa Lugano"
+},
+{
+"id": "jjurquiza",
+"n": "J. J. Urquiza",
+"liga": "c",
+"c": "JJU",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Justo José de Urquiza\"",
+"\"JJ Urquiza\""
+],
+"ex": [
+"\"Concepción del Uruguay\"",
+"\"Entre Ríos\""
+],
+"g": "\"Justo José de Urquiza\" (\"Caseros\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Concepción del Uruguay",
+"Entre Ríos"
+],
+"ciudad": "Caseros"
+},
+{
+"id": "defensoresdecambaceres",
+"n": "Defensores de Cambaceres",
+"liga": "c",
+"c": "DEF",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Defensores de Cambaceres\"",
+"\"Rojo de Ensenada\""
+],
+"ex": [],
+"g": "\"Defensores de Cambaceres\" (\"Ensenada\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Ensenada"
+},
+{
+"id": "puertonuevo",
+"n": "Puerto Nuevo",
+"liga": "c",
+"c": "PUE",
+"a": "#003da5",
+"b": "#ffd400",
+"q": [
+"\"Puerto Nuevo\""
+],
+"ex": [
+"\"puerto de Buenos Aires\"",
+"Retiro"
+],
+"g": "\"Puerto Nuevo\" (\"Campana\" OR fútbol OR ascenso OR DT)",
+"x": [
+"puerto de Buenos Aires",
+"Retiro"
+],
+"ciudad": "Campana"
+},
+{
+"id": "lugano",
+"n": "Lugano",
+"liga": "c",
+"c": "LUG",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Club Atlético Lugano\""
+],
+"ex": [
+"Suiza"
+],
+"g": "\"Club Atlético Lugano\" (\"Tapiales\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Suiza"
+],
+"ciudad": "Tapiales"
+},
+{
+"id": "centroespanol",
+"n": "Centro Español",
+"liga": "c",
+"c": "CEN",
+"a": "#d71920",
+"b": "#ffd400",
+"q": [
+"\"Centro Español\""
+],
+"ex": [],
+"g": "\"Centro Español\" (\"Villa Lugano\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Villa Lugano"
+},
+{
+"id": "atlas",
+"n": "Atlas",
+"liga": "c",
+"c": "ATL",
+"a": "#5a3a1e",
+"b": "#ffffff",
+"q": [
+"\"Club Atlas\"",
+"Marrón"
+],
+"ex": [
+"\"Atlas de Guadalajara\"",
+"México"
+],
+"g": "\"Club Atlas\" (\"General Rodríguez\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Atlas de Guadalajara",
+"México"
+],
+"ciudad": "General Rodríguez"
+},
+{
+"id": "lujan",
+"n": "Luján",
+"liga": "c",
+"c": "LUJ",
+"a": "#ffffff",
+"b": "#003da5",
+"q": [
+"\"Club Luján\""
+],
+"ex": [
+"Basílica",
+"Virgen"
+],
+"g": "\"Club Luján\"",
+"x": [
+"Basílica",
+"Virgen"
+],
+"ciudad": "Luján"
+},
+{
+"id": "muniz",
+"n": "Muñiz",
+"liga": "c",
+"c": "MUÑ",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Club Muñiz\""
+],
+"ex": [],
+"g": "\"Club Muñiz\"",
+"x": [],
+"ciudad": "Muñiz"
+},
+{
+"id": "claypole",
+"n": "Claypole",
+"liga": "c",
+"c": "CLA",
+"a": "#ffffff",
+"b": "#003da5",
+"q": [
+"\"Club Claypole\"",
+"Tambero"
+],
+"ex": [],
+"g": "\"Club Claypole\"",
+"x": [],
+"ciudad": "Claypole"
+},
+{
+"id": "centralcordobarosario",
+"n": "Central Córdoba (Rosario)",
+"liga": "c",
+"c": "CEN",
+"a": "#003da5",
+"b": "#d71920",
+"q": [
+"\"Central Córdoba de Rosario\"",
+"Charrúa"
+],
+"ex": [
+"\"Santiago del Estero\""
+],
+"g": "\"Central Córdoba de Rosario\" OR (\"Central Córdoba\" \"Rosario\")",
+"x": [
+"Santiago del Estero"
+],
+"ciudad": "Rosario"
+},
+{
+"id": "elporvenir",
+"n": "El Porvenir",
+"liga": "c",
+"c": "ELP",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"El Porvenir\"",
+"Gallito"
+],
+"ex": [],
+"g": "\"El Porvenir\" (\"Gerli\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Gerli"
+},
+{
+"id": "deportivoespanol",
+"n": "Deportivo Español",
+"liga": "c",
+"c": "DEP",
+"a": "#d71920",
+"b": "#ffd400",
+"q": [
+"\"Deportivo Español\"",
+"Gallego"
+],
+"ex": [
+"España",
+"LaLiga"
+],
+"g": "\"Deportivo Español\" (\"Bajo Flores\" OR fútbol OR ascenso OR DT)",
+"x": [
+"España",
+"LaLiga"
+],
+"ciudad": "Bajo Flores"
+},
+{
+"id": "centralballester",
+"n": "Central Ballester",
+"liga": "c",
+"c": "CEN",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Central Ballester\""
+],
+"ex": [],
+"g": "\"Central Ballester\" (\"Villa Ballester\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Villa Ballester"
+},
+{
+"id": "generallamadrid",
+"n": "General Lamadrid",
+"liga": "c",
+"c": "GEN",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"General Lamadrid\"",
+"Carcelero"
+],
+"ex": [],
+"g": "\"General Lamadrid\" (\"Villa Devoto\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Villa Devoto"
+},
+{
+"id": "sportivobarracas",
+"n": "Sportivo Barracas",
+"liga": "c",
+"c": "SPO",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Sportivo Barracas\""
+],
+"ex": [
+"\"Barracas Central\""
+],
+"g": "\"Sportivo Barracas\"",
+"x": [
+"Barracas Central"
+],
+"ciudad": "Barracas"
+},
+{
+"id": "canuelas",
+"n": "Cañuelas",
+"liga": "c",
+"c": "CAÑ",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Cañuelas FC\"",
+"Tambero"
+],
+"ex": [],
+"g": "\"Cañuelas FC\"",
+"x": [],
+"ciudad": "Cañuelas"
+},
+{
+"id": "leonesfcrosario",
+"n": "Leones FC (Rosario)",
+"liga": "c",
+"c": "LEO",
+"a": "#ffd400",
+"b": "#111111",
+"q": [
+"\"Leones Fútbol Club\"",
+"\"Leones de Rosario\""
+],
+"ex": [],
+"g": "\"Leones Fútbol Club\" (\"Rosario\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Rosario"
+},
+{
+"id": "yupanqui",
+"n": "Yupanqui",
+"liga": "c",
+"c": "YUP",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Club Yupanqui\"",
+"Trapero"
+],
+"ex": [
+"Atahualpa"
+],
+"g": "\"Club Yupanqui\" (\"Villa Lugano\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Atahualpa"
+],
+"ciudad": "Villa Lugano"
+},
+{
+"id": "fenix",
+"n": "Fénix",
+"liga": "c",
+"c": "FÉN",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Club Fénix\"",
+"Ave"
+],
+"ex": [],
+"g": "\"Club Fénix\" (\"Pilar\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Pilar"
+},
+{
+"id": "alumniloshornos",
+"n": "Alumni (Los Hornos)",
+"liga": "pa",
+"c": "ALU",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Alumni de Los Hornos\""
+],
+"ex": [
+"\"Villa María\""
+],
+"g": "\"Alumni de Los Hornos\" (\"La Plata\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Villa María"
+],
+"ciudad": "La Plata"
+},
+{
+"id": "atleticopilar",
+"n": "Atlético Pilar",
+"liga": "pa",
+"c": "ATL",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Atlético Pilar\""
+],
+"ex": [
+"\"Real Pilar\""
+],
+"g": "\"Atlético Pilar\"",
+"x": [
+"Real Pilar"
+],
+"ciudad": "Pilar"
+},
+{
+"id": "barrancas",
+"n": "Barrancas",
+"liga": "pa",
+"c": "BAR",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Club Barrancas\""
+],
+"ex": [],
+"g": "\"Club Barrancas\" (\"Buenos Aires\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Buenos Aires"
+},
+{
+"id": "belgranozarate",
+"n": "Belgrano (Zárate)",
+"liga": "pa",
+"c": "BEL",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Belgrano de Zárate\""
+],
+"ex": [
+"Córdoba"
+],
+"g": "\"Belgrano de Zárate\" OR (\"Belgrano\" \"Zárate\")",
+"x": [
+"Córdoba"
+],
+"ciudad": "Zárate"
+},
+{
+"id": "buenosairescity",
+"n": "Buenos Aires City",
+"liga": "pa",
+"c": "BAC",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Buenos Aires City\""
+],
+"ex": [],
+"g": "\"Buenos Aires City\"",
+"x": [],
+"ciudad": "Buenos Aires"
+},
+{
+"id": "controlorientado",
+"n": "Control Orientado",
+"liga": "pa",
+"c": "CON",
+"a": "#ff7a00",
+"b": "#111111",
+"q": [
+"\"Control Orientado\""
+],
+"ex": [],
+"g": "\"Control Orientado\" (\"Benavídez\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Benavídez"
+},
+{
+"id": "defensoresdeglew",
+"n": "Defensores de Glew",
+"liga": "pa",
+"c": "DEF",
+"a": "#ffffff",
+"b": "#003da5",
+"q": [
+"\"Defensores de Glew\""
+],
+"ex": [],
+"g": "\"Defensores de Glew\"",
+"x": [],
+"ciudad": "Glew"
+},
+{
+"id": "deportivometalurgico",
+"n": "Deportivo Metalúrgico",
+"liga": "pa",
+"c": "DEP",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Deportivo Metalúrgico\""
+],
+"ex": [
+"UOM"
+],
+"g": "\"Deportivo Metalúrgico\" (\"Del Viso\" OR fútbol OR ascenso OR DT)",
+"x": [
+"UOM"
+],
+"ciudad": "Del Viso"
+},
+{
+"id": "estrelladeberisso",
+"n": "Estrella de Berisso",
+"liga": "pa",
+"c": "EST",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Estrella de Berisso\""
+],
+"ex": [],
+"g": "\"Estrella de Berisso\"",
+"x": [],
+"ciudad": "Berisso"
+},
+{
+"id": "evertonlaplata",
+"n": "Everton (La Plata)",
+"liga": "pa",
+"c": "EVE",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Everton de La Plata\""
+],
+"ex": [
+"Liverpool",
+"Premier",
+"\"Viña del Mar\"",
+"Inglaterra"
+],
+"g": "\"Everton de La Plata\" OR (\"Everton\" \"La Plata\")",
+"x": [
+"Liverpool",
+"Premier",
+"Viña del Mar",
+"Inglaterra"
+],
+"ciudad": "La Plata"
+},
+{
+"id": "fcezeiza",
+"n": "FC Ezeiza",
+"liga": "pa",
+"c": "FCE",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Ezeiza FC\""
+],
+"ex": [
+"aeropuerto"
+],
+"g": "\"Ezeiza FC\" OR (\"FC Ezeiza\" \"Ezeiza\")",
+"x": [
+"aeropuerto"
+],
+"ciudad": "Ezeiza"
+},
+{
+"id": "juventuddebernal",
+"n": "Juventud de Bernal",
+"liga": "pa",
+"c": "JUV",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Juventud de Bernal\""
+],
+"ex": [],
+"g": "\"Juventud de Bernal\"",
+"x": [],
+"ciudad": "Bernal"
+},
+{
+"id": "lasmandarinas",
+"n": "Las Mandarinas",
+"liga": "pa",
+"c": "LAS",
+"a": "#ff7a00",
+"b": "#ffffff",
+"q": [
+"\"Las Mandarinas\""
+],
+"ex": [],
+"g": "\"Las Mandarinas\" (\"Brandsen\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Brandsen"
+},
+{
+"id": "nauticohacoaj",
+"n": "Náutico Hacoaj",
+"liga": "pa",
+"c": "NÁU",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Náutico Hacoaj\""
+],
+"ex": [],
+"g": "\"Náutico Hacoaj\" (\"Tigre\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Tigre"
+},
+{
+"id": "sat",
+"n": "SAT",
+"liga": "pa",
+"c": "SAT",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Sociedad Alemana de Tiro\"",
+"\"SAT Moreno\""
+],
+"ex": [],
+"g": "\"Sociedad Alemana de Tiro\" (\"Moreno\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Moreno"
+},
+{
+"id": "provinciallobos",
+"n": "Provincial (Lobos)",
+"liga": "pa",
+"c": "PRO",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Unión Deportivo Provincial\"",
+"\"Provincial de Lobos\""
+],
+"ex": [],
+"g": "\"Unión Deportivo Provincial\" (\"Empalme Lobos\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Empalme Lobos"
+},
+{
+"id": "uribelarreafc",
+"n": "Uribelarrea FC",
+"liga": "pa",
+"c": "URI",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Uribelarrea\""
+],
+"ex": [],
+"g": "\"Uribelarrea\" (\"Cañuelas\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Cañuelas"
+},
+{
+"id": "9dejuliorafaela",
+"n": "9 de Julio (Rafaela)",
+"liga": "fa",
+"c": "9DE",
+"a": "#ffffff",
+"b": "#111111",
+"q": [
+"\"9 de Julio de Rafaela\"",
+"Juliense"
+],
+"ex": [
+"feriado",
+"Independencia"
+],
+"g": "\"9 de Julio de Rafaela\" OR (\"9 de Julio\" \"Rafaela\")",
+"x": [
+"feriado",
+"Independencia"
+],
+"ciudad": "Rafaela"
+},
+{
+"id": "alvaradomardelplata",
+"n": "Alvarado (Mar del Plata)",
+"liga": "fa",
+"c": "ALV",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Alvarado de Mar del Plata\"",
+"Torito"
+],
+"ex": [
+"\"Velasco Alvarado\""
+],
+"g": "\"Alvarado de Mar del Plata\" OR (\"Alvarado\" \"Mar del Plata\")",
+"x": [
+"Velasco Alvarado"
+],
+"ciudad": "Mar del Plata"
+},
+{
+"id": "atenasriocuarto",
+"n": "Atenas (Río Cuarto)",
+"liga": "fa",
+"c": "ATE",
+"a": "#ffffff",
+"b": "#003da5",
+"q": [
+"\"Atenas de Río Cuarto\""
+],
+"ex": [
+"Grecia"
+],
+"g": "\"Atenas de Río Cuarto\" OR (\"Atenas\" \"Río Cuarto\")",
+"x": [
+"Grecia"
+],
+"ciudad": "Río Cuarto"
+},
+{
+"id": "atleticoclubsanmartinmen",
+"n": "Atlético Club San Martín (Mendoza)",
+"liga": "fa",
+"c": "ACS",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Atlético Club San Martín\"",
+"\"San Martín de Mendoza\""
+],
+"ex": [
+"Tucumán",
+"\"San Juan\"",
+"Formosa",
+"Burzaco"
+],
+"g": "\"Atlético Club San Martín\" (\"Mendoza\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Tucumán",
+"San Juan",
+"Formosa",
+"Burzaco"
+],
+"ciudad": "Mendoza"
+},
+{
+"id": "bartolomemitreposadas",
+"n": "Bartolomé Mitre (Posadas)",
+"liga": "fa",
+"c": "BAR",
+"a": "#ffd400",
+"b": "#111111",
+"q": [
+"\"Bartolomé Mitre de Posadas\""
+],
+"ex": [
+"\"Santiago del Estero\""
+],
+"g": "\"Bartolomé Mitre de Posadas\" OR (\"Bartolomé Mitre\" \"Posadas\")",
+"x": [
+"Santiago del Estero"
+],
+"ciudad": "Posadas"
+},
+{
+"id": "bocaunidoscorrientes",
+"n": "Boca Unidos (Corrientes)",
+"liga": "fa",
+"c": "BOC",
+"a": "#ffd400",
+"b": "#d71920",
+"q": [
+"\"Boca Unidos\"",
+"Aurirrojo"
+],
+"ex": [
+"\"Boca Juniors\""
+],
+"g": "\"Boca Unidos\" (\"Corrientes\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Boca Juniors"
+],
+"ciudad": "Corrientes"
+},
+{
+"id": "cipolletti",
+"n": "Cipolletti",
+"liga": "fa",
+"c": "CIP",
+"a": "#111111",
+"b": "#ffffff",
+"q": [
+"\"Club Cipolletti\"",
+"Albinegro"
+],
+"ex": [],
+"g": "\"Club Cipolletti\"",
+"x": [],
+"ciudad": "Cipolletti"
+},
+{
+"id": "circulodeportivootamendi",
+"n": "Círculo Deportivo (Otamendi)",
+"liga": "fa",
+"c": "CÍR",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Círculo Deportivo\""
+],
+"ex": [],
+"g": "\"Círculo Deportivo\" (\"Comandante Nicanor Otamendi\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Comandante Nicanor Otamendi"
+},
+{
+"id": "costabravageneralpico",
+"n": "Costa Brava (General Pico)",
+"liga": "fa",
+"c": "COS",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Costa Brava\""
+],
+"ex": [
+"España",
+"Cataluña"
+],
+"g": "\"Costa Brava\" (\"General Pico\" OR fútbol OR ascenso OR DT)",
+"x": [
+"España",
+"Cataluña"
+],
+"ciudad": "General Pico"
+},
+{
+"id": "defdepuertovilelas",
+"n": "Def. de Puerto Vilelas",
+"liga": "fa",
+"c": "DPV",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Defensores de Puerto Vilelas\""
+],
+"ex": [],
+"g": "\"Defensores de Puerto Vilelas\" OR (\"Def. de Puerto Vilelas\" \"Puerto Vilelas\")",
+"x": [],
+"ciudad": "Puerto Vilelas"
+},
+{
+"id": "defdebelgranovillaramall",
+"n": "Def. de Belgrano (Villa Ramallo)",
+"liga": "fa",
+"c": "DEF",
+"a": "#d71920",
+"b": "#111111",
+"q": [
+"\"Defensores de Belgrano de Villa Ramallo\""
+],
+"ex": [
+"Núñez"
+],
+"g": "\"Defensores de Belgrano de Villa Ramallo\" OR (\"Def. de Belgrano\" \"Villa Ramallo\")",
+"x": [
+"Núñez"
+],
+"ciudad": "Villa Ramallo"
+},
+{
+"id": "depargentinomontemaiz",
+"n": "Dep. Argentino (Monte Maíz)",
+"liga": "fa",
+"c": "DEP",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Deportivo Argentino de Monte Maíz\""
+],
+"ex": [],
+"g": "\"Deportivo Argentino de Monte Maíz\" OR (\"Dep. Argentino\" \"Monte Maíz\")",
+"x": [],
+"ciudad": "Monte Maíz"
+},
+{
+"id": "deportivorinconneuquen",
+"n": "Deportivo Rincón (Neuquén)",
+"liga": "fa",
+"c": "DEP",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Deportivo Rincón\""
+],
+"ex": [],
+"g": "\"Deportivo Rincón\" (\"Rincón de los Sauces\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Rincón de los Sauces"
+},
+{
+"id": "douglashaigpergamino",
+"n": "Douglas Haig (Pergamino)",
+"liga": "fa",
+"c": "DOU",
+"a": "#d71920",
+"b": "#111111",
+"q": [
+"\"Douglas Haig\"",
+"Fogonero"
+],
+"ex": [],
+"g": "\"Douglas Haig\" (\"Pergamino\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Pergamino"
+},
+{
+"id": "ellinquenolincoln",
+"n": "El Linqueño (Lincoln)",
+"liga": "fa",
+"c": "ELL",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"El Linqueño\""
+],
+"ex": [],
+"g": "\"El Linqueño\" (\"Lincoln\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Lincoln"
+},
+{
+"id": "escobarfc",
+"n": "Escobar FC",
+"liga": "fa",
+"c": "ESC",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Escobar Fútbol Club\""
+],
+"ex": [
+"\"Pablo Escobar\""
+],
+"g": "\"Escobar Fútbol Club\" OR (\"Escobar FC\" \"Escobar\")",
+"x": [
+"Pablo Escobar"
+],
+"ciudad": "Escobar"
+},
+{
+"id": "fadepmendoza",
+"n": "FADEP (Mendoza)",
+"liga": "fa",
+"c": "FAD",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"FADEP\"",
+"\"Fundación Amigos por el Deporte\""
+],
+"ex": [],
+"g": "\"FADEP\" (\"Mendoza\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Mendoza"
+},
+{
+"id": "germinalrawson",
+"n": "Germinal (Rawson)",
+"liga": "fa",
+"c": "GER",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Germinal de Rawson\""
+],
+"ex": [],
+"g": "\"Germinal de Rawson\" OR (\"Germinal\" \"Rawson\")",
+"x": [],
+"ciudad": "Rawson"
+},
+{
+"id": "gimnasiachivilcoy",
+"n": "Gimnasia (Chivilcoy)",
+"liga": "fa",
+"c": "GIM",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Gimnasia y Esgrima de Chivilcoy\""
+],
+"ex": [
+"\"La Plata\"",
+"Jujuy",
+"Mendoza"
+],
+"g": "\"Gimnasia y Esgrima de Chivilcoy\" OR (\"Gimnasia\" \"Chivilcoy\")",
+"x": [
+"La Plata",
+"Jujuy",
+"Mendoza"
+],
+"ciudad": "Chivilcoy"
+},
+{
+"id": "gimnasiacdeluruguay",
+"n": "Gimnasia (C. del Uruguay)",
+"liga": "fa",
+"c": "GIM",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Gimnasia de Concepción del Uruguay\""
+],
+"ex": [
+"\"La Plata\"",
+"Jujuy",
+"Mendoza"
+],
+"g": "\"Gimnasia de Concepción del Uruguay\" OR (\"Gimnasia\" \"Concepción del Uruguay\")",
+"x": [
+"La Plata",
+"Jujuy",
+"Mendoza"
+],
+"ciudad": "Concepción del Uruguay"
+},
+{
+"id": "guillermobrownptomadryn",
+"n": "Guillermo Brown (Pto. Madryn)",
+"liga": "fa",
+"c": "GUI",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Guillermo Brown de Puerto Madryn\"",
+"\"la Banda\""
+],
+"ex": [
+"\"Almirante Brown\"",
+"Adrogué"
+],
+"g": "\"Guillermo Brown de Puerto Madryn\" OR (\"Guillermo Brown\" \"Puerto Madryn\")",
+"x": [
+"Almirante Brown",
+"Adrogué"
+],
+"ciudad": "Puerto Madryn"
+},
+{
+"id": "huracanlasheras",
+"n": "Huracán Las Heras",
+"liga": "fa",
+"c": "HLH",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Huracán Las Heras\""
+],
+"ex": [
+"\"Parque Patricios\"",
+"\"Tres Arroyos\""
+],
+"g": "\"Huracán Las Heras\" (\"Mendoza\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Parque Patricios",
+"Tres Arroyos"
+],
+"ciudad": "Mendoza"
+},
+{
+"id": "independientechivilcoy",
+"n": "Independiente (Chivilcoy)",
+"liga": "fa",
+"c": "IND",
+"a": "#d71920",
+"b": "#ffffff",
+"q": [
+"\"Independiente de Chivilcoy\""
+],
+"ex": [
+"Avellaneda",
+"Rivadavia"
+],
+"g": "\"Independiente de Chivilcoy\" OR (\"Independiente\" \"Chivilcoy\")",
+"x": [
+"Avellaneda",
+"Rivadavia"
+],
+"ciudad": "Chivilcoy"
+},
+{
+"id": "juventudantonianasalta",
+"n": "Juventud Antoniana (Salta)",
+"liga": "fa",
+"c": "JUV",
+"a": "#003da5",
+"b": "#ffffff",
+"q": [
+"\"Juventud Antoniana\"",
+"\"Santo salteño\""
+],
+"ex": [],
+"g": "\"Juventud Antoniana\" (\"Salta\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Salta"
+},
+{
+"id": "juventudunidauniversitar",
+"n": "Juventud Unida Universitario (San Luis)",
+"liga": "fa",
+"c": "JUU",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Juventud Unida Universitario\""
+],
+"ex": [],
+"g": "\"Juventud Unida Universitario\" (\"San Luis\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "San Luis"
+},
+{
+"id": "kimberleymardelplata",
+"n": "Kimberley (Mar del Plata)",
+"liga": "fa",
+"c": "KIM",
+"a": "#ffffff",
+"b": "#00843d",
+"q": [
+"\"Kimberley de Mar del Plata\"",
+"Dragón"
+],
+"ex": [
+"Sudáfrica",
+"Clark"
+],
+"g": "\"Kimberley de Mar del Plata\" OR (\"Kimberley\" \"Mar del Plata\")",
+"x": [
+"Sudáfrica",
+"Clark"
+],
+"ciudad": "Mar del Plata"
+},
+{
+"id": "olimpobahiablanca",
+"n": "Olimpo (Bahía Blanca)",
+"liga": "fa",
+"c": "OLI",
+"a": "#ffd400",
+"b": "#111111",
+"q": [
+"\"Olimpo de Bahía Blanca\"",
+"Aurinegro"
+],
+"ex": [
+"\"Juegos Olímpicos\"",
+"Grecia"
+],
+"g": "\"Olimpo de Bahía Blanca\" OR (\"Olimpo\" \"Bahía Blanca\")",
+"x": [
+"Juegos Olímpicos",
+"Grecia"
+],
+"ciudad": "Bahía Blanca"
+},
+{
+"id": "sanmartinformosa",
+"n": "San Martín (Formosa)",
+"liga": "fa",
+"c": "SAN",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"San Martín de Formosa\""
+],
+"ex": [
+"Tucumán",
+"\"San Juan\"",
+"Burzaco",
+"Mendoza"
+],
+"g": "\"San Martín de Formosa\" OR (\"San Martín\" \"Formosa\")",
+"x": [
+"Tucumán",
+"San Juan",
+"Burzaco",
+"Mendoza"
+],
+"ciudad": "Formosa"
+},
+{
+"id": "santamarinatandil",
+"n": "Santamarina (Tandil)",
+"liga": "fa",
+"c": "SAN",
+"a": "#ffd400",
+"b": "#111111",
+"q": [
+"\"Santamarina de Tandil\"",
+"Aurinegro"
+],
+"ex": [],
+"g": "\"Santamarina de Tandil\" OR (\"Santamarina\" \"Tandil\")",
+"x": [],
+"ciudad": "Tandil"
+},
+{
+"id": "sarmientolabanda",
+"n": "Sarmiento (La Banda)",
+"liga": "fa",
+"c": "SAR",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Sarmiento de La Banda\""
+],
+"ex": [
+"Junín",
+"Resistencia"
+],
+"g": "\"Sarmiento de La Banda\" OR (\"Sarmiento\" \"La Banda\")",
+"x": [
+"Junín",
+"Resistencia"
+],
+"ciudad": "La Banda"
+},
+{
+"id": "sarmientoresistencia",
+"n": "Sarmiento (Resistencia)",
+"liga": "fa",
+"c": "SAR",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Sarmiento de Resistencia\""
+],
+"ex": [
+"Junín",
+"\"La Banda\""
+],
+"g": "\"Sarmiento de Resistencia\" OR (\"Sarmiento\" \"Resistencia\")",
+"x": [
+"Junín",
+"La Banda"
+],
+"ciudad": "Resistencia"
+},
+{
+"id": "soldeamericaformosa",
+"n": "Sol de América (Formosa)",
+"liga": "fa",
+"c": "SOL",
+"a": "#003da5",
+"b": "#d71920",
+"q": [
+"\"Sol de América de Formosa\""
+],
+"ex": [
+"Paraguay"
+],
+"g": "\"Sol de América de Formosa\" OR (\"Sol de América\" \"Formosa\")",
+"x": [
+"Paraguay"
+],
+"ciudad": "Formosa"
+},
+{
+"id": "soldemayoviedma",
+"n": "Sol de Mayo (Viedma)",
+"liga": "fa",
+"c": "SOL",
+"a": "#75aadb",
+"b": "#ffffff",
+"q": [
+"\"Sol de Mayo de Viedma\""
+],
+"ex": [],
+"g": "\"Sol de Mayo de Viedma\" OR (\"Sol de Mayo\" \"Viedma\")",
+"x": [],
+"ciudad": "Viedma"
+},
+{
+"id": "sportivoaclasparejas",
+"n": "Sportivo AC (Las Parejas)",
+"liga": "fa",
+"c": "SPO",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Sportivo Atlético Club\""
+],
+"ex": [],
+"g": "\"Sportivo Atlético Club\" (\"Las Parejas\" OR fútbol OR ascenso OR DT)",
+"x": [],
+"ciudad": "Las Parejas"
+},
+{
+"id": "sportivobelgranosanfranc",
+"n": "Sportivo Belgrano (San Francisco)",
+"liga": "fa",
+"c": "SPO",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Sportivo Belgrano\"",
+"Verde"
+],
+"ex": [
+"\"Córdoba capital\""
+],
+"g": "\"Sportivo Belgrano\" (\"San Francisco\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Córdoba capital"
+],
+"ciudad": "San Francisco"
+},
+{
+"id": "tucumancentral",
+"n": "Tucumán Central",
+"liga": "fa",
+"c": "TUC",
+"a": "#ffffff",
+"b": "#003da5",
+"q": [
+"\"Tucumán Central\""
+],
+"ex": [],
+"g": "\"Tucumán Central\"",
+"x": [],
+"ciudad": "Tucumán"
+},
+{
+"id": "villamitrebahiablanca",
+"n": "Villa Mitre (Bahía Blanca)",
+"liga": "fa",
+"c": "VIL",
+"a": "#00843d",
+"b": "#ffffff",
+"q": [
+"\"Villa Mitre\"",
+"\"Tricolor bahiense\""
+],
+"ex": [
+"\"Mitre de Santiago\""
+],
+"g": "\"Villa Mitre\" (\"Bahía Blanca\" OR fútbol OR ascenso OR DT)",
+"x": [
+"Mitre de Santiago"
+],
+"ciudad": "Bahía Blanca"
+}
+]
+}
