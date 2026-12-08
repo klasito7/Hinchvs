@@ -1,7 +1,7 @@
 name: Robot (videos y noticias)
 on:
   schedule:
-    - cron: "15 * * * *"   # cada hora (noticias); videos con reintentos limitados
+    - cron: "15 */2 * * *"   # cada 2 horas (170 clubes de noticias)
   workflow_dispatch:
   push:
     paths: ["fuentes.json", "clubes.json", "scripts/robot.py", "scripts/noticias.py"]
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   robot:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

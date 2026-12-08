@@ -108,7 +108,11 @@ def parsear_feed(contenido, fuente_def=""):
 
 def google(club, q):
     url = f"https://news.google.com/rss/search?q={quote(q + ' when:7d')}&hl=es-419&gl=AR&ceid=AR:es-419"
-    r = requests.get(url, headers=UA, timeout=25)
+    for intento in range(3):  # Google corta si vamos muy rápido (429): esperar y reintentar
+        r = requests.get(url, headers=UA, timeout=25)
+        if r.status_code != 429:
+            break
+        time.sleep(20 * (intento + 1))
     r.raise_for_status()
     notas = parsear_feed(r.content)
     for n in notas:  # Google agrega " - Medio" al final del título
@@ -170,7 +174,7 @@ def main():
             estado.append((club, "google", "ok"))
         except Exception as e:
             estado.append((club, "google", str(e)[:80]))
-        time.sleep(0.4)
+        time.sleep(1.2)
     for s in fuentes.get("sitios", []):
         try:
             notas = sitio(s)
