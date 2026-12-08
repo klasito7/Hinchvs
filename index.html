@@ -206,7 +206,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function club(id){return CLUBES.find(c=>c.id===id)||CLUBES[0]}
-function cfg(id){const c=club(id);const p=S.por[id]||{};return {q:p.q||c.q,ex:p.ex||c.ex,cuentas:p.cuentas||[],periodistas:p.periodistas||[]}}
+function cfg(id){const c=club(id);const p=S.por[id]||{};return {q:p.q||c.q,ex:p.ex||c.ex,cuentas:p.cuentas||[],periodistas:p.periodistas||[],oficial:p.oficial!==undefined?p.oficial:(FUENTES?.oficiales||{})[id]||c.oficial||(typeof OFICIAL_BASE!=='undefined'?OFICIAL_BASE[id]:'')||''}}
 function setCfg(id,k,v){S.por[id]=S.por[id]||{};S.por[id][k]=v;save()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 function escudo(c,big){return `<span class="esc${big?' big':''}" style="background:linear-gradient(135deg,${c.a} 0 50%,${c.b} 50% 100%)">${c.c}</span>`}
@@ -230,6 +230,7 @@ function xAttrs(){return ANDROID&&S.aj.abrir!=='navegador'?'':'target="_blank" r
 function columnas(id){
   const c=cfg(id),L=S.aj.likes,cols=[];
   cols.push({ico:'🔥',t:'Tribuna en vivo',d:`Todo lo que dicen ahora (≥${L} like${L==1?'':'s'}, sin noticias)`,q:`${T(id)} ${EX(id)} ${base()} min_faves:${L}`});
+  if(c.oficial)cols.push({ico:'🏟️',t:'Cuenta oficial',d:'@'+c.oficial+' (sin respuestas)',q:`from:${c.oficial} -filter:replies`});
   trozos(c.cuentas).forEach((g,i,arr)=>cols.push({ico:'📣',t:'Mis hinchas'+(arr.length>1?' '+(i+1):''),d:`${g.length} cuenta${g.length==1?'':'s'} que elegiste (reemplaza a las listas)`,q:`${fromQ(g)} -filter:retweets`}));
   trozos(c.periodistas).forEach((g,i,arr)=>cols.push({ico:'🎙️',t:'Periodistas partidarios'+(arr.length>1?' '+(i+1):''),d:`${g.length} cuenta${g.length==1?'':'s'}`,q:`${fromQ(g)} -filter:retweets`}));
   cols.push({ico:'👏',t:'Lo más bancado de hoy',d:'Los tuits con más likes del día',q:`${T(id)} ${EX(id)} lang:es -filter:retweets ${mute()} since:${hoy()} min_faves:50`,top:true});
@@ -265,6 +266,9 @@ function vTribuna(el){
     <span class="small mut" style="flex:1">Tocá <b>Abrir</b> y se abre la app de X en "Más reciente". Para volver: <b>atrás</b> (botón o gesto) y caés acá de nuevo.</span>
     <button class="btn sm" id="ajBtn">⚙ Filtros</button>
   </div>
+  <div class="card"><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><b>🏟️ Cuenta oficial</b><div class="small mut">${c.oficial?'¿Es esta? Tocala para verla en X.':'Todavía no la cargaste.'}</div></div>
+    ${c.oficial?`<a class="go xgo" href="${perfilUrl(c.oficial)}" ${xAttrs()}>@${esc(c.oficial)}</a>`:''}</div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" id="ofEd">✏️ ${c.oficial?'Cambiar':'Cargar'}</button><a class="btn sm xgo" href="${xUrl(`"${club(id).n.replace(/\s*\(.*\)/,'')}"`).replace('f=live','f=user')}" ${xAttrs()}>🔎 Buscarla en X</a><button class="btn sm" id="ofIA">🤖 Buscar con IA</button></div><div class="small mut" id="ofMsg" style="margin-top:6px"></div></div>
   ${columnas(id).map(colHTML).join('')}
   <h2>📣 Mis hinchas <span class="small mut">(${c.cuentas.length})</span></h2>
   <div class="card">
@@ -292,6 +296,13 @@ function vTribuna(el){
   $('#kwSave').onclick=()=>{const q=sp($('#kwQ').value);if(!q.length)return toast('Poné al menos una palabra');setCfg(id,'q',q);setCfg(id,'ex',sp($('#kwEx').value));toast('Guardado');render()};
   $('#kwReset').onclick=()=>{if(S.por[id]){delete S.por[id].q;delete S.por[id].ex}save();render()};
   $('#ajBtn').onclick=ajustes;
+  $('#ofEd').onclick=()=>{const v=prompt('Cuenta oficial de '+club(id).n+' (@usuario o link del perfil). Dejalo vacío para sacarla.',c.oficial?'@'+c.oficial:'');if(v===null)return;const u=cuentasDe(v)[0]||'';setCfg(id,'oficial',u);if(GH.t)editarFuentes(f=>{f.oficiales=f.oficiales||{};if(u)f.oficiales[id]=u;else delete f.oficiales[id]},'Cuenta oficial: '+club(id).n).catch(()=>{});render()};
+  $('#ofIA').onclick=async()=>{if(!ia().key)return iaSetup();const m=$('#ofMsg');m.innerHTML='<span class="spin"></span> Buscando…';
+    try{const cl=club(id);const r=await pedirIA('rapido',[{rol:'user',t:`¿Cuál es la cuenta OFICIAL en X (Twitter) del club de fútbol ${cl.n}${cl.ciudad?' de '+cl.ciudad:''}, Argentina${LIGAS[cl.liga]?' ('+LIGAS[cl.liga]+')':''}? Buscalo en la web. Respondé SOLO con @usuario, o NO_SE si no la encontrás con seguridad.`}]);
+      const u=(r.texto.match(/@([A-Za-z0-9_]{1,15})/)||[])[1];if(!u)throw new Error('La IA no la encontró con seguridad. Usá 🔎 Buscarla en X.');
+      m.innerHTML=`La IA dice: <b>@${esc(u)}</b> <button class="btn sm pri" id="ofOk">Usar esta</button> <a class="btn sm xgo" href="${perfilUrl(u)}" ${xAttrs()}>Ver</a>`;
+      $('#ofOk').onclick=()=>{setCfg(id,'oficial',u);if(GH.t)editarFuentes(f=>{f.oficiales=f.oficiales||{};f.oficiales[id]=u},'Cuenta oficial: '+cl.n).catch(()=>{});render()}}
+    catch(e){m.textContent='✗ '+e.message}};
 }
 function ajustes(){
   const a=S.aj;
@@ -334,7 +345,7 @@ async function vMuro(){
     const cols=columnas(id);
     h+=`<div class="card" style="padding:12px 12px 8px"><div class="row" style="margin-bottom:8px"><b style="flex:1">🐦 Qué dicen en Twitter</b><button class="btn sm" data-f="twitter">Ver todo</button></div>
     <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">${cols.map(k=>`<a class="chip xgo" style="flex:none;text-decoration:none" href="${xUrl(k.q,k.top)}" ${xAttrs()}>${k.ico} ${esc(k.t)}</a>`).join('')}</div>
-    ${c.cuentas.length+c.periodistas.length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px">${[...c.periodistas,...c.cuentas].map(a=>`<a class="chip xgo" style="flex:none;text-decoration:none;font-size:12px" href="${perfilUrl(a)}" ${xAttrs()}>@${esc(a)}</a>`).join('')}</div>`:'<div class="small mut" style="margin-top:6px">Sumá cuentas de hinchas y periodistas en la pestaña 🐦 Twitter.</div>'}</div>`;
+    ${c.oficial||c.cuentas.length+c.periodistas.length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px">${[...(c.oficial?[c.oficial]:[]),...c.periodistas,...c.cuentas].map(a=>`<a class="chip xgo" style="flex:none;text-decoration:none;font-size:12px" href="${perfilUrl(a)}" ${xAttrs()}>@${esc(a)}</a>`).join('')}</div>`:'<div class="small mut" style="margin-top:6px">Sumá cuentas de hinchas y periodistas en la pestaña 🐦 Twitter.</div>'}</div>`;
   }
   const q=norm(S.mq||'');
   let items=(F==='youtube'?vids:F==='noticias'?notis:[...vids,...notis]).sort((a,b)=>(b.f||'').localeCompare(a.f||''));
@@ -926,12 +937,36 @@ function editarPlantel(id,volver){
 // ====== SELECTOR DE CLUB ======
 const LIGAS={lpf:'Liga Profesional',pn:'Primera Nacional',bm:'Primera B Metro',c:'Primera C',pa:'Promocional Amateur',fa:'Federal A',rfa:'Regional Federal Amateur',otra:'Otras'};
 CLUBES.forEach(c=>c.liga=c.liga||'lpf');
+const OFICIAL_BASE={"velez": "Velez", "boca": "BocaJrsOficial", "river": "RiverPlate", "racing": "RacingClub", "independiente": "Independiente", "sanlorenzo": "SanLorenzo", "estudiantes": "EdelpOficial", "huracan": "CAHuracan", "central": "RosarioCentral", "newells": "Newells", "talleres": "CATalleresdecba", "argentinos": "argentinos", "lanus": "clublanus"};
 async function cargarClubes(){
   const j=async u=>{try{const r=await fetch(u+'?t='+Date.now());if(!r.ok)throw 0;return await r.json()}catch(e){return null}};
   const [cj,fu]=await Promise.all([j('clubes.json'),FUENTES?Promise.resolve(FUENTES):j('fuentes.json')]);
   if(fu)FUENTES=fu;
   const ya=new Set(CLUBES.map(c=>c.id));
   for(const c of [...(cj?.clubes||[]),...(FUENTES?.clubes||[])])if(!ya.has(c.id)){CLUBES.push(c);ya.add(c.id)}
+  aplicarCategorias();
+}
+// Ascensos y descensos: el usuario mueve clubes de categoría (repo: fuentes.categorias; si no hay GitHub, solo en el celu)
+function aplicarCategorias(){const m={...(FUENTES?.categorias||{}),...(S.categorias||{})};for(const c of CLUBES){if(c._ligaOrig===undefined)c._ligaOrig=c.liga;c.liga=m[c.id]||c._ligaOrig}}
+function temporada(filtro){
+  const f=norm(filtro||'');const lista=CLUBES.filter(c=>!f||norm(c.n+' '+(c.ciudad||'')).includes(f)).sort((a,b)=>a.n.localeCompare(b.n));
+  const cambios=CLUBES.filter(c=>c.liga!==c._ligaOrig);
+  const filas=lista.slice(0,40).map(c=>`<div class="row small" style="padding:5px 0;flex-wrap:nowrap;border-bottom:1px solid var(--line)">${escudo(c)}<div style="flex:1;min-width:0">${esc(c.n)}${c.liga!==c._ligaOrig?' <span class="tag ok">movido</span>':''}</div><select data-cat="${c.id}" style="width:auto;padding:6px">${Object.entries(LIGAS).map(([k,n])=>`<option value="${k}" ${c.liga===k?'selected':''}>${esc(n)}</option>`).join('')}</select></div>`).join('');
+  const ya=$('#sheet').classList.contains('on')&&$('#tq');
+  const cuerpo=`${cambios.length?`<div class="small" style="margin:8px 0">Cambios de esta temporada: ${cambios.map(c=>`<b>${esc(c.n)}</b> → ${esc(LIGAS[c.liga])}`).join(' · ')}</div>`:''}${filas||'<div class="empty">Ninguno.</div>'}${lista.length>40?`<div class="small mut" style="margin-top:6px">…y ${lista.length-40} más: buscalo arriba.</div>`:''}
+    <div class="row" style="margin-top:12px"><button class="btn sm" id="catReset">Deshacer todos los cambios</button></div>`;
+  if(ya)$('#tLista').innerHTML=cuerpo;
+  else{sheet(`<h3>🔄 Ascensos y descensos</h3><div class="small mut">Buscá el club y elegí su nueva categoría. ${GH.t?'Se guarda en tu repo (todos tus dispositivos).':'Se guarda en este celu (conectá GitHub en ⚙ Fuentes para que quede en todos).'}</div>
+    <input type="search" id="tq" placeholder="Buscar club…" value="${esc(filtro||'')}" style="margin-top:8px"><div id="tLista">${cuerpo}</div>`);
+    let t;$('#tq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>temporada(e.target.value),200)}}
+  document.querySelectorAll('[data-cat]').forEach(sel=>sel.onchange=async()=>{
+    const id=sel.dataset.cat,c=club(id),v=sel.value,orig=c._ligaOrig;
+    S.categorias=S.categorias||{};if(v===orig)delete S.categorias[id];else S.categorias[id]=v;save();aplicarCategorias();
+    toast(`${c.n} → ${LIGAS[v]}`);
+    if(GH.t){try{await editarFuentes(fu=>{fu.categorias=fu.categorias||{};if(v===orig)delete fu.categorias[id];else fu.categorias[id]=v},`Temporada: ${c.n} a ${LIGAS[v]}`)}catch(e){toast('Quedó en este celu: '+e.message.slice(0,50))}}
+    temporada($('#tq')?.value);
+  });
+  $('#catReset').onclick=async()=>{if(!confirmar('¿Volver todos los clubes a su categoría original?'))return;S.categorias={};save();if(GH.t){try{await editarFuentes(fu=>{fu.categorias={}},'Temporada: deshacer cambios')}catch(e){}}aplicarCategorias();temporada($('#tq')?.value)};
 }
 function elegirClub(filtro){
   const f=norm(filtro||'');
@@ -945,11 +980,11 @@ function elegirClub(filtro){
     if(l.length)h+=`<details ${f||k==='lpf'||l.some(c=>c.id===S.club)?'open':''}><summary style="font-weight:800;margin:14px 0 8px;cursor:pointer">${esc(n)} <span class="small mut">(${l.length})</span></summary><div class="grid">${l.map(card).join('')}</div></details>`;
   }
   const yaAbierto=$('#sheet').classList.contains('on')&&$('#cq');
-  const cuerpo=`${h||'<div class="empty">Ningún club con ese nombre.</div>'}<div class="row" style="margin-top:16px"><button class="btn pri" id="addClub">＋ Agregar otro club</button></div><div class="small mut" style="margin-top:6px">Para clubes del Regional Federal Amateur o de cualquier liga.</div>`;
+  const cuerpo=`${h||'<div class="empty">Ningún club con ese nombre.</div>'}<div class="row" style="margin-top:16px"><button class="btn pri" id="addClub">＋ Agregar otro club</button><button class="btn" id="tempB">🔄 Ascensos y descensos</button></div><div class="small mut" style="margin-top:6px">Para clubes del Regional Federal Amateur o de cualquier liga.</div>`;
   if(yaAbierto){$('#clubLista').innerHTML=cuerpo}
   else sheet(`<h3>Elegí club</h3><input type="search" id="cq" placeholder="Buscar club, ciudad o liga…" value="${esc(filtro||'')}" style="margin:6px 0 4px"><div class="small mut">★ para tenerlo arriba.</div><div id="clubLista">${cuerpo}</div>`);
   if(!yaAbierto){let t;$('#cq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>elegirClub(e.target.value),200)}}
-  $('#addClub').onclick=formClub;
+  $('#addClub').onclick=formClub;$('#tempB').onclick=()=>{closeSheet();temporada()};
   document.querySelectorAll('#clubLista [data-c]').forEach(e=>e.onclick=ev=>{
     if(ev.target.dataset.f){const f2=ev.target.dataset.f;S.favs=S.favs.includes(f2)?S.favs.filter(x=>x!==f2):[...S.favs,f2];save();elegirClub($('#cq')?.value);return}
     S.club=e.dataset.c;if(S.rival===S.club)S.rival=null;closeSheet();render();scrollTo(0,0)});
