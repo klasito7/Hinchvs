@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T18:04:38.731445+00:00",
+ "actualizado": "2026-12-10T07:46:42.082727+00:00",
  "videos": [
   {
    "id": "2VHLmxxDU-4",
@@ -7,7 +7,7 @@
    "fecha": "2026-12-09T18:00:05+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=2VHLmxxDU-4! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -17,7 +17,7 @@
    "fecha": "2026-12-09T16:42:27+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=bw0X2GLEyQc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -27,7 +27,7 @@
    "fecha": "2026-12-09T15:10:49+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=ozpFbyAzTuA! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -37,7 +37,7 @@
    "fecha": "2026-12-09T15:04:23+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=SqZgHB8H-c8! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -47,7 +47,7 @@
    "fecha": "2026-12-08T22:17:28+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 2,
+   "intentos": 3,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=TCZJ07xmS08! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -57,7 +57,7 @@
    "fecha": "2026-12-08T19:29:12+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 2,
+   "intentos": 3,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=gJeGIDnbtSI! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -67,7 +67,7 @@
    "fecha": "2026-12-08T17:06:01+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=N94X6LR9OM0! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -77,7 +77,7 @@
    "fecha": "2026-12-08T16:57:58+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=SofO8v9beBY! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -87,7 +87,7 @@
    "fecha": "2026-12-08T15:06:15+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=4B6jLvMUYWg! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -97,8 +97,8 @@
    "fecha": "2026-12-08T13:08:52+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=D_hzPl5pf4g! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -107,7 +107,7 @@
    "fecha": "2026-12-08T03:30:15+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=axKPTIS_ygs! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -117,7 +117,7 @@
    "fecha": "2026-12-08T03:15:38+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=FWoLnW9Z2y8! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -127,7 +127,7 @@
    "fecha": "2026-12-08T03:01:30+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=1dOrpx59A2I! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -187,8 +187,8 @@
    "fecha": "2026-12-07T15:23:43+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=lxFh6bUjhXM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -197,8 +197,8 @@
    "fecha": "2026-12-07T15:23:01+00:00",
    "canal": "canalla amuerte",
    "club": "central",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=rtxO_QGLpdw! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -217,8 +217,8 @@
    "fecha": "2026-12-07T13:54:28+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=kWdFU9h7MPg! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -770,26 +770,6 @@
    "intentos": 8,
    "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=fLH38JWSM98! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
-  },
-  {
-   "id": "yH6uQ0MnSrM",
-   "titulo": "ENRIQUE SACCO EN VIVO - Campanas Del Infierno 09/11/2026",
-   "fecha": "2026-11-10T03:12:57+00:00",
-   "canal": "Campanas Del Infierno",
-   "club": "independiente",
-   "intentos": 8,
-   "estado": "sin_texto",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=yH6uQ0MnSrM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
-  },
-  {
-   "id": "02sJY66sVzE",
-   "titulo": "Consuman a la gente de Central, no consuman a los porteños o hinchas de otros equipos. ",
-   "fecha": "2026-11-09T18:52:14+00:00",
-   "canal": "canalla amuerte",
-   "club": "central",
-   "intentos": 8,
-   "estado": "sin_texto",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=02sJY66sVzE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   }
  ]
 }
