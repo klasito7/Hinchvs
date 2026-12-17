@@ -1,6 +1,16 @@
 {
- "actualizado": "2026-12-16T23:11:29.381757+00:00",
+ "actualizado": "2026-12-17T06:03:58.540576+00:00",
  "videos": [
+  {
+   "id": "_L8xa_0dCTk",
+   "titulo": "VÉLEZ, EL ÚLTIMO GRAN CAMPEÓN",
+   "fecha": "2026-12-17T01:23:43+00:00",
+   "canal": "Yo Fortin",
+   "club": "velez",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=_L8xa_0dCTk! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
   {
    "id": "fFMSZUYPLec",
    "titulo": "🔴 Muy Independiente | EN VIVO - 16/12/26",
@@ -27,7 +37,7 @@
    "fecha": "2026-12-15T21:48:49+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=M4V4QCuMaBw! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -87,7 +97,7 @@
    "fecha": "2026-12-15T13:15:28+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=NNbNQOaUVdY! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
