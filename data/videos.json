@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T05:36:47.852657+00:00",
+ "actualizado": "2026-12-18T12:58:15.945481+00:00",
  "videos": [
   {
    "id": "aCvoWYHxZfI",
@@ -7,9 +7,9 @@
    "fecha": "2026-12-18T01:34:32+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=aCvoWYHxZfI! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=aCvoWYHxZfI! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "hJjB-G4k-8U",
@@ -17,9 +17,9 @@
    "fecha": "2026-12-18T01:00:04+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=hJjB-G4k-8U! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=hJjB-G4k-8U! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "iSgTEYXI-20",
@@ -27,9 +27,9 @@
    "fecha": "2026-12-17T15:05:24+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=iSgTEYXI-20! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=iSgTEYXI-20! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "b74D-rj_7WE",
@@ -37,7 +37,7 @@
    "fecha": "2026-12-17T15:00:52+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=b74D-rj_7WE! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -47,9 +47,9 @@
    "fecha": "2026-12-17T01:23:43+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=_L8xa_0dCTk! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=_L8xa_0dCTk! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "E7Jc8b_3UJY",
@@ -57,9 +57,9 @@
    "fecha": "2026-12-16T23:16:21+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=E7Jc8b_3UJY! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=E7Jc8b_3UJY! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "fFMSZUYPLec",
@@ -67,9 +67,9 @@
    "fecha": "2026-12-16T15:10:07+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=fFMSZUYPLec! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "intentos": 8,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=fFMSZUYPLec! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "M4V4QCuMaBw",
@@ -87,9 +87,9 @@
    "fecha": "2026-12-15T21:36:57+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 7,
-   "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=wDbSmcJBV0g! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "intentos": 8,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=wDbSmcJBV0g! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "hQNRz7yce54",
@@ -97,9 +97,9 @@
    "fecha": "2026-12-15T19:58:39+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=hQNRz7yce54! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "intentos": 8,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=hQNRz7yce54! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "q2MaolgaLus",
@@ -107,9 +107,9 @@
    "fecha": "2026-12-15T19:55:27+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 7,
-   "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=q2MaolgaLus! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "intentos": 8,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=q2MaolgaLus! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "0Al61Ucvn6w",
@@ -117,9 +117,9 @@
    "fecha": "2026-12-15T18:24:30+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=0Al61Ucvn6w! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "intentos": 8,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=0Al61Ucvn6w! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "sNJmQ9D-12I",
@@ -127,9 +127,9 @@
    "fecha": "2026-12-15T15:08:28+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=sNJmQ9D-12I! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "intentos": 8,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=sNJmQ9D-12I! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "NNbNQOaUVdY",
@@ -147,9 +147,9 @@
    "fecha": "2026-12-15T03:19:47+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 7,
+   "intentos": 8,
    "estado": "sin_texto",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=V5U2ZmQDuTQ! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=V5U2ZmQDuTQ! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "NG00IhXpaCc",
@@ -167,9 +167,9 @@
    "fecha": "2026-12-14T15:00:06+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 7,
+   "intentos": 8,
    "estado": "sin_texto",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=stTdl-u4BUY! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=stTdl-u4BUY! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "XeWq78mpW5Q",
