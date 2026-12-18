@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T19:04:10.290955+00:00",
+ "actualizado": "2026-12-18T23:49:22.784393+00:00",
  "videos": [
   {
    "id": "b74D-rj_7WE",
@@ -7,7 +7,7 @@
    "fecha": "2026-12-18T15:07:10+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=b74D-rj_7WE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -17,7 +17,7 @@
    "fecha": "2026-12-18T15:02:25+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=0MJS36XY1gI! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -27,7 +27,7 @@
    "fecha": "2026-12-18T01:34:32+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=aCvoWYHxZfI! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -37,7 +37,7 @@
    "fecha": "2026-12-18T01:00:04+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=hJjB-G4k-8U! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -57,8 +57,8 @@
    "fecha": "2026-12-17T01:23:43+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=_L8xa_0dCTk! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -67,7 +67,7 @@
    "fecha": "2026-12-16T23:16:21+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=E7Jc8b_3UJY! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
