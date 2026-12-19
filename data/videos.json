@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T23:49:22.784393+00:00",
+ "actualizado": "2026-12-19T05:24:09.128730+00:00",
  "videos": [
   {
    "id": "b74D-rj_7WE",
@@ -37,7 +37,7 @@
    "fecha": "2026-12-18T01:00:04+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=hJjB-G4k-8U! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
