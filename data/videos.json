@@ -1,14 +1,34 @@
 {
- "actualizado": "2026-12-19T12:23:31.522017+00:00",
+ "actualizado": "2026-12-19T18:34:20.520160+00:00",
  "videos": [
+  {
+   "id": "mW5CXQkusvQ",
+   "titulo": "¿HABEMUS DT? / Información y opinión de Nico Brusco",
+   "fecha": "2026-12-19T16:21:58+00:00",
+   "canal": "Muy CAI",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=mW5CXQkusvQ! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "tdX3sXqpasE",
+   "titulo": "Almirón no va a México y crecen sus chances de continuar en Central",
+   "fecha": "2026-12-19T14:10:21+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=tdX3sXqpasE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
   {
    "id": "b74D-rj_7WE",
    "titulo": "🔴 Muy Independiente | EN VIVO - 18/12/26",
    "fecha": "2026-12-18T15:07:10+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=b74D-rj_7WE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -17,7 +37,7 @@
    "fecha": "2026-12-18T15:02:25+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=0MJS36XY1gI! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -27,7 +47,7 @@
    "fecha": "2026-12-18T01:34:32+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=aCvoWYHxZfI! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -37,7 +57,7 @@
    "fecha": "2026-12-18T01:00:04+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=hJjB-G4k-8U! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
