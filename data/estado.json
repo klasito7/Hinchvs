@@ -1,5 +1,5 @@
 {
- "corrida": "2026-12-19T05:24:03.770193+00:00",
+ "corrida": "2026-12-19T12:23:12.731468+00:00",
  "canales": [
   {
    "canal": "@yofortin_",
@@ -14,19 +14,19 @@
    "canal": "@eldiariodecentral",
    "club": "central",
    "id": "UC85npwJWyP7o9QyCnzFwulA",
-   "ok": false,
-   "videos": 0,
+   "ok": true,
+   "videos": 6,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC85npwJWyP7o9QyCnzFwulA"
+   "error": null
   },
   {
    "canal": "@canallaamuerteok",
    "club": "central",
    "id": "UCjKaq8kLYWGlUoF6zj1cAMA",
-   "ok": false,
-   "videos": 0,
+   "ok": true,
+   "videos": 5,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCjKaq8kLYWGlUoF6zj1cAMA"
+   "error": null
   },
   {
    "canal": "@GallegoVeloso",
@@ -41,28 +41,28 @@
    "canal": "@campanasdelinfierno",
    "club": "independiente",
    "id": "UCXseIIG7PfeMnZ6JryqOhkg",
-   "ok": false,
-   "videos": 0,
+   "ok": true,
+   "videos": 6,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCXseIIG7PfeMnZ6JryqOhkg"
+   "error": null
   },
   {
    "canal": "@muycai",
    "club": "independiente",
    "id": "UCakYe1P-halMxM747KHAhZA",
-   "ok": false,
-   "videos": 0,
+   "ok": true,
+   "videos": 6,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCakYe1P-halMxM747KHAhZA"
+   "error": null
   },
   {
    "canal": "@sangreverde",
    "club": "aldosivi",
    "id": "UC8fd5H3RSAHhv2WbYe4fT4g",
-   "ok": false,
+   "ok": true,
    "videos": 0,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC8fd5H3RSAHhv2WbYe4fT4g"
+   "error": null
   },
   {
    "canal": "@lavozdealdosivi",
