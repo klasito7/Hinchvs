@@ -1,13 +1,33 @@
 {
- "actualizado": "2026-12-21T05:50:55.545712+00:00",
+ "actualizado": "2026-12-21T15:36:54.649543+00:00",
  "videos": [
+  {
+   "id": "0MJS36XY1gI",
+   "titulo": "🔴 Muy Independiente | EN VIVO - 21/12/26",
+   "fecha": "2026-12-21T15:06:45+00:00",
+   "canal": "Muy CAI",
+   "club": "independiente",
+   "intentos": 8,
+   "estado": "sin_texto",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=0MJS36XY1gI! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "eYNFSx2CTIw",
+   "titulo": "🔴 Muy Independiente | EN VIVO - 22/12/26",
+   "fecha": "2026-12-21T15:02:09+00:00",
+   "canal": "Muy CAI",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=eYNFSx2CTIw! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
   {
    "id": "mW5CXQkusvQ",
    "titulo": "¿HABEMUS DT? / Información y opinión de Nico Brusco",
    "fecha": "2026-12-19T16:21:58+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=mW5CXQkusvQ! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -17,8 +37,8 @@
    "fecha": "2026-12-19T14:10:21+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=tdX3sXqpasE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
@@ -30,16 +50,6 @@
    "intentos": 8,
    "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=b74D-rj_7WE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
-  },
-  {
-   "id": "0MJS36XY1gI",
-   "titulo": "🔴 Muy Independiente | EN VIVO - 21/12/26",
-   "fecha": "2026-12-18T15:02:25+00:00",
-   "canal": "Muy CAI",
-   "club": "independiente",
-   "intentos": 8,
-   "estado": "sin_texto",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=0MJS36XY1gI! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "aCvoWYHxZfI",
