@@ -1,6 +1,36 @@
 {
- "actualizado": "2026-12-21T15:36:54.649543+00:00",
+ "actualizado": "2026-12-21T23:09:55.264289+00:00",
  "videos": [
+  {
+   "id": "ZjIcol8waBI",
+   "titulo": "[DOMINICO] ⚒️ Sergio Agüero se reunió con ingenieros en el predio Los detalles en #MuyCAIRadio.",
+   "fecha": "2026-12-21T16:05:30+00:00",
+   "canal": "Muy CAI",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=ZjIcol8waBI! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "vUeSJiI0M8Q",
+   "titulo": "[OPINIÓN] 🎙️La mirada de Renato sobre la llegada de Gustavo Álvarez a #Independiente",
+   "fecha": "2026-12-21T16:02:16+00:00",
+   "canal": "Muy CAI",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=vUeSJiI0M8Q! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "UWCtzWI7Id0",
+   "titulo": "Ferrari renunció en Central y se va a trabajar a River",
+   "fecha": "2026-12-21T15:49:51+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=UWCtzWI7Id0! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
   {
    "id": "0MJS36XY1gI",
    "titulo": "🔴 Muy Independiente | EN VIVO - 21/12/26",
@@ -17,7 +47,7 @@
    "fecha": "2026-12-21T15:02:09+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=eYNFSx2CTIw! This is most likely caused by:\n\nThe video is unplayable for the foll | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -27,8 +57,8 @@
    "fecha": "2026-12-19T16:21:58+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 7,
-   "estado": "pendiente",
+   "intentos": 8,
+   "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=mW5CXQkusvQ! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
