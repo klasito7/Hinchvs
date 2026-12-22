@@ -1,50 +1,50 @@
 {
- "corrida": "2026-12-22T06:52:29.888516+00:00",
+ "corrida": "2026-12-22T15:59:57.231990+00:00",
  "canales": [
   {
    "canal": "@yofortin_",
    "club": "velez",
    "id": "UCvrYZjNFY_pZzRkhW_kwGDg",
-   "ok": false,
-   "videos": 0,
+   "ok": true,
+   "videos": 6,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCvrYZjNFY_pZzRkhW_kwGDg"
+   "error": null
   },
   {
    "canal": "@eldiariodecentral",
    "club": "central",
    "id": "UC85npwJWyP7o9QyCnzFwulA",
-   "ok": false,
-   "videos": 0,
+   "ok": true,
+   "videos": 6,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC85npwJWyP7o9QyCnzFwulA"
+   "error": null
   },
   {
    "canal": "@canallaamuerteok",
    "club": "central",
    "id": "UCjKaq8kLYWGlUoF6zj1cAMA",
-   "ok": false,
-   "videos": 0,
+   "ok": true,
+   "videos": 5,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCjKaq8kLYWGlUoF6zj1cAMA"
+   "error": null
   },
   {
    "canal": "@GallegoVeloso",
    "club": "huracan",
    "id": "UCNxkHdN7DK-sZce9LCcIJJA",
-   "ok": false,
-   "videos": 0,
+   "ok": true,
+   "videos": 2,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCNxkHdN7DK-sZce9LCcIJJA"
+   "error": null
   },
   {
    "canal": "@campanasdelinfierno",
    "club": "independiente",
    "id": "UCXseIIG7PfeMnZ6JryqOhkg",
-   "ok": false,
-   "videos": 0,
+   "ok": true,
+   "videos": 6,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCXseIIG7PfeMnZ6JryqOhkg"
+   "error": null
   },
   {
    "canal": "@muycai",
@@ -59,19 +59,19 @@
    "canal": "@sangreverde",
    "club": "aldosivi",
    "id": "UC8fd5H3RSAHhv2WbYe4fT4g",
-   "ok": false,
+   "ok": true,
    "videos": 0,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC8fd5H3RSAHhv2WbYe4fT4g"
+   "error": null
   },
   {
    "canal": "@lavozdealdosivi",
    "club": "aldosivi",
    "id": "UCEozF2FEQRSL-af9ZLgihWw",
-   "ok": false,
+   "ok": true,
    "videos": 0,
    "con_texto": 0,
-   "error": "feed: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCEozF2FEQRSL-af9ZLgihWw"
+   "error": null
   }
  ]
 }
