@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T19:58:23.863288+00:00",
+ "actualizado": "2026-12-26T00:10:50.507349+00:00",
  "videos": [
   {
    "id": "PMNvJSX8sgc",
@@ -7,7 +7,7 @@
    "fecha": "2026-12-24T17:04:29+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=PMNvJSX8sgc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -17,7 +17,7 @@
    "fecha": "2026-12-24T16:05:59+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=CFjg3b6Wrao! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -27,7 +27,7 @@
    "fecha": "2026-12-24T15:59:16+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=h3oxw5QkXs0! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -37,7 +37,7 @@
    "fecha": "2026-12-24T14:56:53+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=vksmUBwKTDY! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -47,7 +47,7 @@
    "fecha": "2026-12-23T23:25:25+00:00",
    "canal": "Yo Fortin",
    "club": "velez",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=5WO67B2IXNU! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
