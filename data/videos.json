@@ -1,6 +1,16 @@
 {
- "actualizado": "2026-12-28T19:12:45.122400+00:00",
+ "actualizado": "2026-12-29T03:05:48.979475+00:00",
  "videos": [
+  {
+   "id": "mg6OtTZ6SZc",
+   "titulo": "PRETEMPORADA CON BAJAS Y PUESTOS A REFORZAR - Campanas del Infierno 28/12/26",
+   "fecha": "2026-12-28T23:25:36+00:00",
+   "canal": "Campanas Del Infierno",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=mg6OtTZ6SZc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
   {
    "id": "PMNvJSX8sgc",
    "titulo": "El orgullo de ser hincha de Central ",
@@ -1210,16 +1220,6 @@
    "intentos": 8,
    "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=cBzhbQX6PWM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
-  },
-  {
-   "id": "GbAI4Jvrzns",
-   "titulo": "VÉLEZ PERDIÓ POR PENALES ANTE INDEPENDIENTE Y QUEDÓ AFUERA DEL CAMPEONATO  / REACCIÓN DEL 1-1",
-   "fecha": "2026-11-29T02:23:10+00:00",
-   "canal": "Yo Fortin",
-   "club": "velez",
-   "intentos": 8,
-   "estado": "sin_texto",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=GbAI4Jvrzns! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   }
  ]
 }
