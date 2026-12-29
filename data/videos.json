@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-29T03:05:48.979475+00:00",
+ "actualizado": "2026-12-29T12:44:37.597219+00:00",
  "videos": [
   {
    "id": "mg6OtTZ6SZc",
    "titulo": "PRETEMPORADA CON BAJAS Y PUESTOS A REFORZAR - Campanas del Infierno 28/12/26",
-   "fecha": "2026-12-28T23:25:36+00:00",
+   "fecha": "2026-12-29T03:16:06+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=mg6OtTZ6SZc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -1210,16 +1210,6 @@
    "intentos": 8,
    "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=fBQaLp4vay4! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
-  },
-  {
-   "id": "cBzhbQX6PWM",
-   "titulo": "VÉLEZ LE REGALÓ LOS PENALES A INDEPENDIENTE",
-   "fecha": "2026-11-29T12:28:52+00:00",
-   "canal": "Yo Fortin",
-   "club": "velez",
-   "intentos": 8,
-   "estado": "sin_texto",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=cBzhbQX6PWM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   }
  ]
 }
