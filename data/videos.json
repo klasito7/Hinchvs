@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T02:50:11.927719+00:00",
+ "actualizado": "2026-12-30T12:01:19.681273+00:00",
  "videos": [
   {
    "id": "5gsej7km2oQ",
@@ -7,7 +7,7 @@
    "fecha": "2026-12-30T02:13:15+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=5gsej7km2oQ! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -17,7 +17,7 @@
    "fecha": "2026-12-29T23:40:08+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=7wPWl--gu78! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -27,7 +27,7 @@
    "fecha": "2026-12-29T03:16:06+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=mg6OtTZ6SZc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -1160,16 +1160,6 @@
    "intentos": 3,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=i0nh_dxFgac! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
-  },
-  {
-   "id": "FA0dauFub80",
-   "titulo": "Arranca como favorito, pero no puede relajarse",
-   "fecha": "2026-11-30T03:11:47+00:00",
-   "canal": "El diario de Central ",
-   "club": "central",
-   "intentos": 3,
-   "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=FA0dauFub80! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   }
  ]
 }
