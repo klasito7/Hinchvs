@@ -1,15 +1,45 @@
 {
- "actualizado": "2026-12-30T19:43:59.078748+00:00",
+ "actualizado": "2026-12-31T01:11:10.783512+00:00",
  "videos": [
+  {
+   "id": "-AXMEosZcQg",
+   "titulo": "Lo mejor es esperar",
+   "fecha": "2026-12-30T21:42:43+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=-AXMEosZcQg! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "B2IlCgqqGME",
+   "titulo": "🤣🔥 La INCREÍBLE ANÉCDOTA de PABLO GRILLO con EL BOCHA.",
+   "fecha": "2026-12-30T21:23:20+00:00",
+   "canal": "Campanas Del Infierno",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=B2IlCgqqGME! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "ZNxHxzf3wMA",
+   "titulo": "Repaso de un año inolvidable",
+   "fecha": "2026-12-30T21:07:41+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=ZNxHxzf3wMA! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
   {
    "id": "AAWfkGswy94",
    "titulo": "Agustín Marchesín refuerzo de INDEPENDIENTE",
    "fecha": "2026-12-30T19:05:49+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=AAWfkGswy94! This is most likely caused by:\n\nRequest to YouTube failed: 403 Clien | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=AAWfkGswy94! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "UZx5JsD8HVk",
@@ -17,9 +47,9 @@
    "fecha": "2026-12-30T17:09:11+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=UZx5JsD8HVk! This is most likely caused by:\n\nRequest to YouTube failed: 403 Clien | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=UZx5JsD8HVk! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "9IevUn5oemc",
@@ -27,9 +57,9 @@
    "fecha": "2026-12-30T12:18:38+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=9IevUn5oemc! This is most likely caused by:\n\nRequest to YouTube failed: 403 Clien | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=9IevUn5oemc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "Sbv3PFQLxik",
@@ -37,9 +67,9 @@
    "fecha": "2026-12-30T12:18:01+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 1,
+   "intentos": 2,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=Sbv3PFQLxik! This is most likely caused by:\n\nRequest to YouTube failed: 403 Clien | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=Sbv3PFQLxik! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "5gsej7km2oQ",
@@ -47,9 +77,9 @@
    "fecha": "2026-12-30T02:13:15+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=5gsej7km2oQ! This is most likely caused by:\n\nRequest to YouTube failed: 403 Clien | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=5gsej7km2oQ! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "7wPWl--gu78",
@@ -57,9 +87,9 @@
    "fecha": "2026-12-29T23:40:08+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 3,
+   "intentos": 4,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=7wPWl--gu78! This is most likely caused by:\n\nRequest to YouTube failed: 403 Clien | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=7wPWl--gu78! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "mg6OtTZ6SZc",
@@ -67,9 +97,9 @@
    "fecha": "2026-12-29T03:16:06+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 6,
+   "intentos": 7,
    "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=mg6OtTZ6SZc! This is most likely caused by:\n\nRequest to YouTube failed: 403 Clien | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=mg6OtTZ6SZc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
   {
    "id": "PMNvJSX8sgc",
