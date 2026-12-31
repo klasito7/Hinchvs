@@ -1,5 +1,5 @@
 {
- "corrida": "2026-12-31T09:36:49.695959+00:00",
+ "corrida": "2026-12-31T18:00:48.180505+00:00",
  "canales": [
   {
    "canal": "@yofortin_",
@@ -43,7 +43,7 @@
    "id": "UCXseIIG7PfeMnZ6JryqOhkg",
    "ok": true,
    "videos": 6,
-   "con_texto": 0,
+   "con_texto": 1,
    "error": null
   },
   {
