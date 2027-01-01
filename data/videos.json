@@ -1,13 +1,33 @@
 {
- "actualizado": "2027-01-01T07:06:01.036261+00:00",
+ "actualizado": "2027-01-01T16:53:06.524830+00:00",
  "videos": [
+  {
+   "id": "5GjEtDXSp2E",
+   "titulo": "CAMPANAS DEL INFIERNO | ULTIMO PROGRAMA - ACTUALIDAD DE INDEPENDIENTE",
+   "fecha": "2027-01-01T13:00:13+00:00",
+   "canal": "Campanas Del Infierno",
+   "club": "independiente",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=5GjEtDXSp2E! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
+  {
+   "id": "SDDIwc7prmE",
+   "titulo": "¡Feliz año nuevo para todos los Canallas!",
+   "fecha": "2027-01-01T04:06:26+00:00",
+   "canal": "El diario de Central ",
+   "club": "central",
+   "intentos": 1,
+   "estado": "pendiente",
+   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=SDDIwc7prmE! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
+  },
   {
    "id": "ZNxHxzf3wMA",
    "titulo": "Repaso de un año inolvidable",
    "fecha": "2026-12-31T13:31:51+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=ZNxHxzf3wMA! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -27,7 +47,7 @@
    "fecha": "2026-12-30T23:00:39+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 2,
+   "intentos": 3,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=LWt4VqiUNMw! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -37,7 +57,7 @@
    "fecha": "2026-12-30T21:42:43+00:00",
    "canal": "El diario de Central ",
    "club": "central",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=-AXMEosZcQg! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -47,7 +67,7 @@
    "fecha": "2026-12-30T21:23:20+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 4,
+   "intentos": 5,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=B2IlCgqqGME! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -57,7 +77,7 @@
    "fecha": "2026-12-30T19:05:49+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=AAWfkGswy94! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -67,7 +87,7 @@
    "fecha": "2026-12-30T17:09:11+00:00",
    "canal": "Muy CAI",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=UZx5JsD8HVk! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -77,7 +97,7 @@
    "fecha": "2026-12-30T12:18:38+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=9IevUn5oemc! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -87,7 +107,7 @@
    "fecha": "2026-12-30T12:18:01+00:00",
    "canal": "Campanas Del Infierno",
    "club": "independiente",
-   "intentos": 5,
+   "intentos": 6,
    "estado": "pendiente",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=Sbv3PFQLxik! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   },
@@ -1160,26 +1180,6 @@
    "intentos": 8,
    "estado": "sin_texto",
    "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=USmxTYwtwck! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
-  },
-  {
-   "id": "X8kidpIV1tM",
-   "titulo": "Almirón piensa como rearmar la defensa ",
-   "fecha": "2026-12-02T16:15:24+00:00",
-   "canal": "El diario de Central ",
-   "club": "central",
-   "intentos": 8,
-   "estado": "sin_texto",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=X8kidpIV1tM! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
-  },
-  {
-   "id": "BDQDS2puwBk",
-   "titulo": "🔴 Muy Independiente | MASTRÁNGELO VS. RIVER | EN VIVO - 02/12/26",
-   "fecha": "2026-12-02T15:09:10+00:00",
-   "canal": "Muy CAI",
-   "club": "independiente",
-   "intentos": 4,
-   "estado": "pendiente",
-   "error": "texto_api: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=BDQDS2puwBk! This is most likely caused by:\n\nYouTube is blocking requests from yo | texto_ytdlp: yt-dlp no bajó subtítulos | texto_gemini: sin GEMINI_API_KEY"
   }
  ]
 }
